@@ -7,8 +7,7 @@ from assets.asset_map import AssetID, AssetMap
 import service_locater as di
 from const import SoundID
 from helper import upper_str, upper_int_spaced, upper_int_zeroed, format_leftright
-from entity import Party, PlayerSprite, EntityParam, Character, EquipSlot
-from skill import SkillID
+from entity import Party, PlayerSprite, Character
 from field_map import MapGraph
 from . import BaseScene
 
@@ -243,23 +242,24 @@ class SceneDataLoad(SceneBaseSavedata):
         di.ref.pt.load_party(savedata["pt"])
 
         # キャラクタ情報の生成とデータ反映
-        char_x = 112  # 初期X座標(多分中央から動く事ない)
-        char_y = 112  # 初期Y座標
+        # char_x = 112  # 初期X座標(多分中央から動く事ない)
+        # char_y = 112  # 初期Y座標
 
         for char_id, memdata in savedata["chars"].items():
-            # キャラクタ
-            sprite = PlayerSprite(char_x, char_y, memdata[0]["sprite_type"])
-            params = EntityParam(**memdata[1])
-            char = Character(params, sprite, int(char_id), memdata[0]["sprite_type"])
-            # キャラクタ装備
-            for slot, pool_id in savedata["equips"][char_id].items():
-                if pool_id is None:
-                    continue
-                pooled = di.ref.pl_item.get(pool_id)
-                char.equipments._equipped_items[EquipSlot(slot)] = (pool_id, pooled)  # type: ignore
-            # キャラクタスキル
-            for skill_id in savedata["skills"][char_id]:
-                char.skills.learn_skill(SkillID(skill_id))
+            # # キャラクタ
+            # sprite = PlayerSprite(char_x, char_y, memdata[0]["sprite_type"])
+            # params = EntityParam(**memdata[1])
+            # char = Character(params, sprite, int(char_id), memdata[0]["sprite_type"])
+            # # キャラクタ装備
+            # for slot, pool_id in savedata["equips"][char_id].items():
+            #     if pool_id is None:
+            #         continue
+            #     pooled = di.ref.pl_item.get(pool_id)
+            #     char.equipments._equipped_items[EquipSlot(slot)] = (pool_id, pooled)  # type: ignore
+            # # キャラクタスキル
+            # for skill_id in savedata["skills"][char_id]:
+            #     char.skills.learn_skill(SkillID(skill_id))
+            char = Character.load_character(char_id, memdata, savedata["equips"][char_id], savedata["skills"][char_id])
             # リセット済Partyへキャラクタを追加
             di.ref.pt.add_ptmember(char)
 

@@ -445,7 +445,7 @@ class MenuSellItems(MenuItemBase):
                 pool_item=di.ref.pl_item,
             )
             di.ref.cmdmgr.push_command(cmd)
-            di.ref.cmdmgr.set_on_empty(self.update_menu)
+            di.ref.cmdmgr.set_on_empty([self.update_menu])
             self.ans["answer"] = None
             return
 

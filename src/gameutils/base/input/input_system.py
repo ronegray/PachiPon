@@ -458,7 +458,7 @@ def _generate_handler(key_code: int, input_sign: int = 1) -> InputHandler:
         )
 
 
-def save_config():
+def save_keyconfig():
     """jsonファイルとして設定を保存"""
     key_config_data = {"pad": get_keymap("pad"), "kbd": get_keymap("kbd")}
     path = check_file(ResourcePath.CONFIG_KEYS, "w")

@@ -13,7 +13,6 @@ from const import SoundID, FOOD_UNITS, APP_FPS
 from helper import diceroll
 from event import EventID
 from field_map import PointPlaceType, EventPoint
-from item import ItemState
 from . import CommandBaseSequence, SeqSubCmd, effect_command as efx_cmd
 
 # ロギング設定
@@ -53,6 +52,8 @@ class KickEvent(CommandBaseSequence):
         effect = di.ref.efxdice
         roll_frames = 60
         yield ["何が起こるか", "　おたのしみ！"]
+        save_windowmode = self.display_info.target.window_mode
+        self.display_info.target.window_mode = "hold"
         effect.start(dices, roll_frames, final_value)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
@@ -61,6 +62,7 @@ class KickEvent(CommandBaseSequence):
             effect.update()
             self.display_info.graphic_command = effect.get_draw_commands()
             yield [SeqSubCmd.WAIT, 0]
+        self.display_info.target.window_mode = save_windowmode
         yield [f"出た目は・・・　{effect.total}"]
 
         yield from self.wait_finish()
@@ -202,7 +204,7 @@ class ShopPurchase(CommandBaseSequence):
 
             # 購入処理
             pt.spend_gold(item_def.price)
-            func_add_pool(item_def.def_id, ItemState.BAG)
+            func_add_pool(item_def.def_id)
 
         else:
             match eventpoint.point_type:

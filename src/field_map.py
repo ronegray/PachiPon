@@ -394,7 +394,12 @@ class MapGraph:
     def save_event(self) -> dict:
         """セーブデータに保存するパラメタを辞書形式で返す"""
         return {
-            point_id: {"ready_count": eventpoint.ready_count, "dice_values": eventpoint.dice_values}
+            point_id: {"ready_count": eventpoint.ready_count,
+                       "dice_values": eventpoint.dice_values,
+                       "opened": [evid.name for evid, evstat
+                                  in eventpoint.event_list.event_stat.items()
+                                  if evstat.is_opened]
+                        }
             for point_id, eventpoint in self.points.items()
         }
 
@@ -405,3 +410,6 @@ class MapGraph:
             if self.points[key].ready_count != 0:
                 self.points[key].is_ready = False
             self.points[key].dice_values = param["dice_values"]
+            for evname in param.get("opened", []):
+                self.points[key].event_list.event_stat[EventID[evname]].is_opened = True
+

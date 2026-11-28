@@ -666,7 +666,7 @@ class SceneFixedBattle(BaseScene):
           - コマンド数が揃ったらエネミー側コマンドと行動順を決定してコマンドスタック追加
           - 固定バトルは退却不能
         """
-        if self.is_battle_over:
+        if self.is_battle_over and di.ref.cmdmgr.is_empty:
             # 戦闘限定デバフの解除
             [member.clear_battle_debuff() for member in di.ref.pt.get_active_member()]
             # 指定イベントがある場合は勝利後イベントへ
@@ -682,7 +682,7 @@ class SceneFixedBattle(BaseScene):
                     )
                 )
                 # 経験値取得＆レベルアップ処理シーンへ遷移
-                di.ref.cmdmgr.set_on_empty(di.ref.scnmgr.next_scene("afterbattle"))
+                di.ref.cmdmgr.set_on_empty([lambda: di.ref.scnmgr.next_scene("afterbattle")])
             else:
                 di.ref.scnmgr.next_scene("afterbattle")
             return

@@ -145,7 +145,27 @@ class Character(EntityBase):
 
         return [type_dict, param_dict]
 
-    def load_character(self, params: list[dict]) -> None:
+    # def load_character(self, params: list[dict]) -> None:
+    #     """キャラクタ単位のパラメタをロードデータから反映"""
+        # self.sprite_type = params[0]["sprite_type"]
+        # self.param = EntityParam(**params[1])
+    @classmethod
+    def load_character(cls, char_id:int, memdata: list[dict], equips: dict, skills: set) -> "Character":
         """キャラクタ単位のパラメタをロードデータから反映"""
-        self.sprite_type = params[0]["sprite_type"]
-        self.param = EntityParam(**params[1])
+        # キャラクタ情報の生成とデータ反映
+        char_x = 112  # 初期X座標(多分中央から動く事ない)
+        char_y = 112  # 初期Y座標
+        sprite = PlayerSprite(char_x, char_y, memdata[0]["sprite_type"])
+        char_param = EntityParam(**memdata[1])
+        char = cls(char_param, sprite, int(char_id), memdata[0]["sprite_type"])
+        # キャラクタ装備
+        for slot, pool_id in equips.items():
+            if pool_id is None:
+                continue
+            pooled = di.ref.pl_item.get(pool_id)
+            char.equipments._equipped_items[EquipSlot(slot)] = (pool_id, pooled)  # type: ignore
+        # キャラクタスキル
+        for skill_id in list(skills):
+            char.skills.learn_skill(SkillID(skill_id))
+        
+        return char

@@ -24,9 +24,9 @@ class EntityParam:
     mp: int = 0
 
     def __post_init__(self):
-        """初期化後はHP・MPは最大値に設定"""
-        self.hp = self.max_hp
-        self.mp = self.max_mp
+        """初期化時はHP・MPは最大値に設定"""
+        self.hp = self.max_hp if self.hp == 0 else self.hp
+        self.mp = self.max_mp if self.mp == 0 else self.mp
 
 
 class EnemySize(IntEnum):

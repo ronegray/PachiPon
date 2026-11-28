@@ -1,0 +1,198 @@
+{
+    "pad": {
+        "up": [
+            {
+                "code": 1342177809,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177793,
+                "input_sign": -1
+            }
+        ],
+        "down": [
+            {
+                "code": 1342177810,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177793,
+                "input_sign": 1
+            }
+        ],
+        "left": [
+            {
+                "code": 1342177811,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177792,
+                "input_sign": -1
+            }
+        ],
+        "right": [
+            {
+                "code": 1342177812,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177792,
+                "input_sign": 1
+            }
+        ],
+        "cancel": [
+            {
+                "code": 1342177799,
+                "input_sign": 1
+            }
+        ],
+        "action": [
+            {
+                "code": 1342177800,
+                "input_sign": 1
+            }
+        ],
+        "menu": [
+            {
+                "code": 1342177800,
+                "input_sign": 1
+            }
+        ],
+        "start": [
+            {
+                "code": 1342177804,
+                "input_sign": 1
+            }
+        ],
+        "select": [
+            {
+                "code": 1342177802,
+                "input_sign": 1
+            }
+        ],
+        "LS": [
+            {
+                "code": 1342177807,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177811,
+                "input_sign": 1
+            }
+        ],
+        "RS": [
+            {
+                "code": 1342177808,
+                "input_sign": 1
+            },
+            {
+                "code": 1342177812,
+                "input_sign": 1
+            }
+        ],
+        "decide": [
+            {
+                "code": 1342177798,
+                "input_sign": 1
+            }
+        ]
+    },
+    "kbd": {
+        "up": [
+            {
+                "code": 1073741906,
+                "input_sign": 1
+            },
+            {
+                "code": 119,
+                "input_sign": 1
+            }
+        ],
+        "down": [
+            {
+                "code": 1073741905,
+                "input_sign": 1
+            },
+            {
+                "code": 115,
+                "input_sign": 1
+            }
+        ],
+        "left": [
+            {
+                "code": 1073741904,
+                "input_sign": 1
+            },
+            {
+                "code": 97,
+                "input_sign": 1
+            }
+        ],
+        "right": [
+            {
+                "code": 1073741903,
+                "input_sign": 1
+            },
+            {
+                "code": 100,
+                "input_sign": 1
+            }
+        ],
+        "decide": [
+            {
+                "code": 122,
+                "input_sign": 1
+            }
+        ],
+        "cancel": [
+            {
+                "code": 120,
+                "input_sign": 1
+            }
+        ],
+        "action": [
+            {
+                "code": 99,
+                "input_sign": 1
+            }
+        ],
+        "menu": [
+            {
+                "code": 118,
+                "input_sign": 1
+            }
+        ],
+        "start": [
+            {
+                "code": 13,
+                "input_sign": 1
+            }
+        ],
+        "select": [
+            {
+                "code": 1342177281,
+                "input_sign": 1
+            }
+        ],
+        "LS": [
+            {
+                "code": 1073742049,
+                "input_sign": 1
+            },
+            {
+                "code": 1073741904,
+                "input_sign": 1
+            }
+        ],
+        "RS": [
+            {
+                "code": 1073742053,
+                "input_sign": 1
+            },
+            {
+                "code": 1073741903,
+                "input_sign": 1
+            }
+        ]
+    }
+}

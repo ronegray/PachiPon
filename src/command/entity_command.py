@@ -57,8 +57,10 @@ class CharacterInitialHPMP(CommandBaseEntity):
     def _sequence(self) -> Generator[list, None, None]:
         effect = di.ref.efxdice
         roll_frames = 60
-        yield ["初期ＨＰとＭＰの最大値を決定します", "ＨＰサイコロの数は、２＋耐久ボーナス値"]
-        dices = 2 + self.ctx.actor.bonus_end
+        yield ["初期ＨＰとＭＰの最大値を決定します",
+               "ＨＰはサイコロと耐久で決まります",
+               "耐久ボーナス値でサイコロが増えます"]
+        dices = 1 + self.ctx.actor.bonus_end
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
@@ -71,7 +73,8 @@ class CharacterInitialHPMP(CommandBaseEntity):
         self.ctx.actor.param.max_hp = max_hp
         self.ctx.actor.param.hp = max_hp
 
-        yield ["", "ＭＰサイコロの数は、１＋魔力ボーナス値"]
+        yield ["", "ＭＰはサイコロと魔力で決まります",
+               "魔力ボーナス値でサイコロが増えます"]
         dices = 1 + self.ctx.actor.bonus_arc
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:
@@ -80,7 +83,7 @@ class CharacterInitialHPMP(CommandBaseEntity):
             effect.update()
             self.display_info.graphic_command = effect.get_draw_commands()
             yield [SeqSubCmd.WAIT, 0]
-        max_mp = effect.total + self.ctx.actor.bonus_arc
+        max_mp = effect.total + self.ctx.actor.arcane
         yield [f"最大ＭＰは {max_mp} になりました"]
         self.ctx.actor.param.max_mp = max_mp
         self.ctx.actor.param.mp = max_mp

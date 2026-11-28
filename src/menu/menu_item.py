@@ -243,13 +243,14 @@ class MenuUseItem(MenuItemBase):
             self.itemlist_index = len(self.item_list) - 1
         self.menu_shape = [1, len(self.item_list[self.itemlist_index])]
 
-    def get_item_desc(self) -> list[str]:
-        target_item = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
-        if target_item is None:
+    def get_item_desc(self) -> list[str]:  
+        if self.target_item[0]["args"][0] == "":
             desc = "対象を持っていない"
         else:
+            target_item = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
             desc = target_item.description
         return [desc]
+
 
     def exec_menu(self) -> ExecResult:
         """選択メニュー項目の処理を実行"""
@@ -397,9 +398,10 @@ class MenuShowEquips(MenuItemBase):
         self.menu_shape = [1, len(self.item_list[self.itemlist_index])]
 
     def get_item_desc(self) -> list[str]:
-        item_def = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
-        if item_def is None:
+        if self.target_item[0]["args"][0] == "":
             return ["対象を持っていない"]
+
+        item_def = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
         match item_def.item_type:
             case ItemType.WEAPON:
                 expect_dmg = item_def.hitdice * 4

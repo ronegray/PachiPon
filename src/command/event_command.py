@@ -327,7 +327,6 @@ def holy_field(cmd: PlayEvent) -> Generator[list, None, None]:
 
 def get_item_flow(cmd: PlayEvent, item_id_list: list[ItemID]) -> Generator[list, None, None]:
     """装備品ランダム獲得イベントフロー"""
-    yield from cmd.play_event_message()
     item_idx = diceroll(cmd.event.event_value) - cmd.event.event_value
     get_item_id = item_id_list[item_idx]
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.ITEM_GET]
@@ -477,7 +476,7 @@ def grail(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_GRAIL)
+    yield from start_battle(cmd, 1, "TOAD", GET_GRAIL)
 
 
 def satan(cmd: PlayEvent) -> Generator[list, None, None]:

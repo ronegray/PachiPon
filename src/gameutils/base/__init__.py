@@ -22,7 +22,7 @@ from .input import (
     listener,
     is_pressed,
     get_keymap,
-    save_config,
+    save_keyconfig,
     load_keyconfig,
 )
 from .text import FONT_SIZE_NAME, FontManager, shadowed_text

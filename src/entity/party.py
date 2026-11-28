@@ -175,9 +175,8 @@ class Party:
         from entity import EntityParam, PlayerSprite, PlayerSpriteType
 
         # ID生成
-        candidate_id_list = list(range(1, 10))
-        member_id_list = set([mem.chara_id for mem in self._member_list])
-        newbie_char_id = max(char_id for char_id in candidate_id_list if char_id not in member_id_list)
+        member_id_set = {mem.chara_id for mem in self._member_list}
+        newbie_char_id = next(char_id for char_id in range(1,6) if char_id not in member_id_set)
         # スプライトタイプ選択
         newbie_sprite_type = choice(list(PlayerSpriteType))
         if newbie_sprite_type == PlayerSpriteType.HERO:

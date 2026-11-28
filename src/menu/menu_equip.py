@@ -380,9 +380,9 @@ class MenuEquip(Menu):
         self.cursor_position = [0, 0]
 
     def get_item_desc(self) -> list[str]:
-        item_def = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
-        if item_def is None:
+        if self.target_item[0]["args"][0] == "":
             return ["何も持っていない"]
+        item_def = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
         match item_def.item_type:
             case ItemType.CONSUME:
                 return [f"{item_def.description}"]

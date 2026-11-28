@@ -125,7 +125,7 @@ class SceneCharaMake(BaseScene):
                 di.ref.pt.set_field_sprite()
                 # 初期HPMPイベントコマンドの実行と待機後遷移
                 di.ref.cmdmgr.push_command(cmd)
-                di.ref.cmdmgr.set_on_empty(lambda: di.ref.scnmgr.change_scene("opening"))
+                di.ref.cmdmgr.set_on_empty([lambda: di.ref.scnmgr.change_scene("opening")])
 
     def draw(self):
         """描画処理"""

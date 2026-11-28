@@ -6,6 +6,6 @@ from .input_system import (
     listener,
     is_pressed,
     get_keymap,
-    save_config,
+    save_keyconfig,
     load_keyconfig,
 )

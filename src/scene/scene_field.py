@@ -212,7 +212,8 @@ class SceneField(BaseScene):
             # イベント起動
             cmd = s_cmd.KickEvent(self.message_window, current_point=self.current_point)
             di.ref.cmdmgr.push_command(cmd)
-            di.ref.cmdmgr.set_on_empty(self.update_eventpoint_info)
+            di.ref.cmdmgr.set_on_empty([lambda w=self.message_window: setattr(w, "window_mode", "once"),
+                                        self.update_eventpoint_info])
             return
 
         # キャラクターのスプライトを更新（非移動時もアニメーション等のために必要）

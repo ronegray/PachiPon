@@ -62,7 +62,7 @@ class MenuLevelup(Menu):
         status_lines += f"\n魔　力： {
             format_leftright(
                 upper_int_spaced(member.arcane, 3),
-                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+                f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
                 18,
             )
         }"

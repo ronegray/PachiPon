@@ -22,6 +22,7 @@ from gameutils.base import (
     listener,
     keybind,
     unbind_action,
+    save_keyconfig
 )
 from gameutils.lib import (
     Window,
@@ -302,6 +303,7 @@ class MenuAssignKey(Menu):
                 items = self.build_config_info()
                 self.build_menu_items(items)
                 self.is_keylisten = False
+                save_keyconfig()
             return WindowAction.CONTINUE
 
         """キー入力に応じたカーソル移動とインデックス制御"""
