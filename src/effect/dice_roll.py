@@ -6,7 +6,7 @@ from typing import Callable
 import pyxel as px
 import service_locater as di
 from assets.asset_map import AssetMap, AssetID
-from gameutils.base import is_pressed
+from gameutils.base.input.input_system import is_pressed
 from const import DICEROLL_FRAME, SoundID  # , SE_CH
 
 

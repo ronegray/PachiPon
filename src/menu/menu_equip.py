@@ -9,18 +9,18 @@ import logging
 import pyxel as px
 from const import SoundID
 import service_locater as di
-from gameutils.base import shadowed_text
-from gameutils.lib import (
+from gameutils.base.text.text_manager import shadowed_text
+from gameutils.lib.window.window_base import (
     Menu,
     Window,
     ExecResult,
     RsltPush,
     RsltPop,
     RsltContinue,
-    WindowAction,
 )
-from item import ItemState, ItemType
-from entity import EquipSlot
+from gameutils.lib.window.window_protocol import WindowAction
+from item.item_protocol import ItemState, ItemType
+from entity.equipments import EquipSlot
 from helper import upper_int_spaced, format_leftright
 
 
@@ -90,8 +90,12 @@ class MenuSelectEquipSlot(Menu):
         status_lines = f"{param.name}"
         status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
         status_lines += f"\n経験値： {upper_int_spaced(param.exp, 6)}"
-        status_lines += f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        status_lines += f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        status_lines += (
+            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+        )
+        status_lines += (
+            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        )
         status_lines += f"\n筋　力： {
             format_leftright(
                 upper_int_spaced(member.strength, 3),
@@ -269,7 +273,9 @@ class MenuEquip(Menu):
         if self.inventory_count <= 0:
             return RsltContinue()
         elif self.slot_filter == ItemType.CONSUME:
-            result = self.member.equipments.equip_on_consume(self.slot, selected_item.action_args[0])
+            result = self.member.equipments.equip_on_consume(
+                self.slot, selected_item.action_args[0]
+            )
             if result is False:
                 # フィールドメッセージウインドウの情報を元に同サイズのウインドウを生成
                 scn = di.ref.scnmgr.get_now_scene()
@@ -328,7 +334,8 @@ class MenuEquip(Menu):
             self.item_list = [[[{"id": "該当なし", "action": "None", "args": [""]}]]]
         else:
             self.item_list = [
-                filteredlist[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                filteredlist[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -359,7 +366,8 @@ class MenuEquip(Menu):
                 if val > 0
             ]
             self.item_list = [
-                tmp_item_list[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                tmp_item_list[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -390,9 +398,7 @@ class MenuEquip(Menu):
                 expect_dmg = item_def.hitdice * 4
                 perf_txt = f"攻撃:{upper_int_spaced(expect_dmg, 2)}"
             case ItemType.GUARDER:
-                perf_txt = (
-                    f"防御:{upper_int_spaced(item_def.defvalue, 2)} 魔法阻害:{upper_int_spaced(item_def.magpenalty, 1)}"
-                )
+                perf_txt = f"防御:{upper_int_spaced(item_def.defvalue, 2)} 魔法阻害:{upper_int_spaced(item_def.magpenalty, 1)}"
             case ItemType.ORNAMENT:
                 perf_txt = "特殊な効果をもつ飾り"
             case _:

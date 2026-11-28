@@ -2,19 +2,15 @@
 キャラクター本体モジュール
 """
 from dataclasses import asdict
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetMap, AssetID
-from item import PooledItem, WeaponType, ItemID, ItemState
+from item.item_protocol import PooledItem, WeaponType, ItemID, ItemState
 
-from . import (
-    EntityBase,
-    EntityParam,
-    PlayerSprite,
-    PlayerSpriteType,
-    Equips,
-    EquipSlot,
-)
-from skill import SkillID
+from entity.entity_base import EntityBase
+from entity.entity_param import EntityParam
+from entity.equipments import Equips, EquipSlot
+from entity.player_sprite import PlayerSprite, PlayerSpriteType
+from skill.skill_protocol import SkillID
 import service_locater as di
 
 
@@ -147,10 +143,12 @@ class Character(EntityBase):
 
     # def load_character(self, params: list[dict]) -> None:
     #     """キャラクタ単位のパラメタをロードデータから反映"""
-        # self.sprite_type = params[0]["sprite_type"]
-        # self.param = EntityParam(**params[1])
+    # self.sprite_type = params[0]["sprite_type"]
+    # self.param = EntityParam(**params[1])
     @classmethod
-    def load_character(cls, char_id:int, memdata: list[dict], equips: dict, skills: set) -> "Character":
+    def load_character(
+        cls, char_id: int, memdata: list[dict], equips: dict, skills: set
+    ) -> "Character":
         """キャラクタ単位のパラメタをロードデータから反映"""
         # キャラクタ情報の生成とデータ反映
         char_x = 112  # 初期X座標(多分中央から動く事ない)
@@ -167,5 +165,5 @@ class Character(EntityBase):
         # キャラクタスキル
         for skill_id in list(skills):
             char.skills.learn_skill(SkillID(skill_id))
-        
+
         return char

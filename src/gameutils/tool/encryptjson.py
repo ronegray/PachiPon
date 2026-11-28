@@ -9,7 +9,7 @@
 from gzip import compress
 from pathlib import Path
 from hashlib import sha256
-from ..base import check_file, read_json, write_bin
+from gameutils.base.file.file_system import check_file, read_json, write_bin
 
 
 def encrypt_json(filename):

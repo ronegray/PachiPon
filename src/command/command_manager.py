@@ -3,7 +3,8 @@ CommandProtocolのみを相手にするスタック型Invoker
 """
 
 from typing import Callable
-from . import CommandProtocol, DisplayInfo, CommandPhase
+from command.command_base import CommandProtocol
+from command.command_protocol import DisplayInfo, CommandPhase
 
 
 def _render(display_info: DisplayInfo) -> None:

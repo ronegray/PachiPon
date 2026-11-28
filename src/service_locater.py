@@ -17,15 +17,18 @@ logger = logging.getLogger(__name__)
 if TYPE_CHECKING:
     from config import ApplicationConfig
     from flag import FlagManager
-    from command import CommandManager
-    from scene import SceneManager
-    from event import EventRepository
+    from command.command_manager import CommandManager
+    from scene.scene_manager import SceneManager
+    from event.event_repository import EventRepository
     from field_map import MapGraph
-    from entity import Party, EnemyRepository  # , Character
-    from gameutils.base import SoundManager
-    from item import ItemRepository, ItemPool, StackPool
-    from skill import SkillRepository
-    from effect import EffectRepository, DiceRollEffect
+    from entity.enemy_repository import EnemyRepository
+    from entity.party import Party
+    from gameutils.base.sound.sound_manager import SoundManager
+    from item.item_pool import ItemPool, StackPool
+    from item.item_repository import ItemRepository
+    from skill.skill_repository import SkillRepository
+    from effect.dice_roll import DiceRollEffect
+    from effect.effect_repository import EffectRepository
 
 
 class ServiceKey(Enum):

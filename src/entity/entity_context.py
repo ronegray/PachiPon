@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
-from command import CommandContext
-from scene import SITUATION
-from . import EntityBase
+from command.command_protocol import CommandContext
+from scene.scene_protocol import SITUATION
+from entity.entity_base import EntityBase
 
 
 @dataclass

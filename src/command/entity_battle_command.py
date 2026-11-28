@@ -15,11 +15,13 @@ from typing import Generator, cast
 from random import choice
 from const import SoundID
 from helper import upper_int, diceroll
-from entity import Enemy, EntityBase, Character
-from skill import DebuffType, SkillDef, SkillID
-from item import ItemDef
+from entity.character import Character
+from entity.enemy import Enemy
+from entity.entity_base import EntityBase
+from skill.skill_protocol import DebuffType, SkillDef, SkillID
+from item.item_protocol import ItemDef
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
+from command.command_base import SeqSubCmd, CommandBaseAction
 from .effect_command import (
     efx_diceroll,
     efx_physical_attack,

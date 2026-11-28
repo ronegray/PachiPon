@@ -11,10 +11,11 @@ from typing import Generator, cast
 import pyxel as px
 from const import SoundID
 from helper import upper_int
-from entity import Enemy, Party
-from skill import DebuffType
+from entity.enemy import Enemy
+from entity.party import Party
+from skill.skill_protocol import DebuffType
 import service_locater as di
-from . import CommandBaseEntity, SeqSubCmd
+from command.command_base import CommandBaseEntity, SeqSubCmd
 from .effect_command import efx_diceroll
 
 
@@ -57,9 +58,11 @@ class CharacterInitialHPMP(CommandBaseEntity):
     def _sequence(self) -> Generator[list, None, None]:
         effect = di.ref.efxdice
         roll_frames = 60
-        yield ["初期ＨＰとＭＰの最大値を決定します",
-               "ＨＰはサイコロと耐久で決まります",
-               "耐久ボーナス値でサイコロが増えます"]
+        yield [
+            "初期ＨＰとＭＰの最大値を決定します",
+            "ＨＰはサイコロと耐久で決まります",
+            "耐久ボーナス値でサイコロが増えます",
+        ]
         dices = 1 + self.ctx.actor.bonus_end
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:
@@ -73,8 +76,7 @@ class CharacterInitialHPMP(CommandBaseEntity):
         self.ctx.actor.param.max_hp = max_hp
         self.ctx.actor.param.hp = max_hp
 
-        yield ["", "ＭＰはサイコロと魔力で決まります",
-               "魔力ボーナス値でサイコロが増えます"]
+        yield ["", "ＭＰはサイコロと魔力で決まります", "魔力ボーナス値でサイコロが増えます"]
         dices = 1 + self.ctx.actor.bonus_arc
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:

@@ -10,13 +10,9 @@ import service_locater as di
 from const import APP_WIDTH, APP_HEIGHT
 from .scene_base import BaseScene
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import (
-    check_file,
-    read_json,
-    FontManager,
-    shadowed_text,
-    is_pressed,
-)
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.base.input.input_system import is_pressed
+from gameutils.base.text.text_manager import FontManager, shadowed_text
 
 
 logger = logging.getLogger(__name__)

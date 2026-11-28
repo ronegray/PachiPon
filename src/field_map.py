@@ -11,10 +11,10 @@ from typing import Literal
 from enum import IntEnum  # , auto
 import pyxel as px
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 import service_locater as di
 from helper import diceroll_values
-from event import EventList, EventType, EventStat, Event, EventID, FixedEventMap
+from event.event_protocol import EventList, EventType, EventStat, Event, EventID, FixedEventMap
 
 
 # ルート方向指定子
@@ -221,7 +221,9 @@ class EventPoint:
             # 脅威度
             upper = route.threat // 10
             lower = route.threat % 10
-            px.blt(info_x + pad, info_y + pad + 1, 0, upper * pad, 0, pad, pad, colkey=px.COLOR_BLACK)
+            px.blt(
+                info_x + pad, info_y + pad + 1, 0, upper * pad, 0, pad, pad, colkey=px.COLOR_BLACK
+            )
             px.blt(
                 info_x + pad * 2,
                 info_y + pad + 1,
@@ -370,7 +372,10 @@ class MapGraph:
         draw_target_points = []
         for point in self.points.values():
             # 描画範囲にあるポイントに対してのみ描画処理を実行
-            if offset_x <= point.x <= self.map_img_width and offset_y <= point.y <= self.map_img_height:
+            if (
+                offset_x <= point.x <= self.map_img_width
+                and offset_y <= point.y <= self.map_img_height
+            ):
                 # 線（Route）の描画
                 for route in point.routes:
                     target_point = self.get_point(route.to_id)
@@ -394,12 +399,15 @@ class MapGraph:
     def save_event(self) -> dict:
         """セーブデータに保存するパラメタを辞書形式で返す"""
         return {
-            point_id: {"ready_count": eventpoint.ready_count,
-                       "dice_values": eventpoint.dice_values,
-                       "opened": [evid.name for evid, evstat
-                                  in eventpoint.event_list.event_stat.items()
-                                  if evstat.is_opened]
-                        }
+            point_id: {
+                "ready_count": eventpoint.ready_count,
+                "dice_values": eventpoint.dice_values,
+                "opened": [
+                    evid.name
+                    for evid, evstat in eventpoint.event_list.event_stat.items()
+                    if evstat.is_opened
+                ],
+            }
             for point_id, eventpoint in self.points.items()
         }
 
@@ -412,4 +420,3 @@ class MapGraph:
             self.points[key].dice_values = param["dice_values"]
             for evname in param.get("opened", []):
                 self.points[key].event_list.event_stat[EventID[evname]].is_opened = True
-

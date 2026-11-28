@@ -5,12 +5,14 @@
 
 import logging
 import pyxel as px
-from gameutils.base import check_file, read_json, FontManager, shadowed_text
-from gameutils.lib import Menu, Window, WindowAction
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.base.text.text_manager import FontManager, shadowed_text
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import WindowAction
 from const import APP_FPS, SoundID
 from assets.asset_map import AssetID, AssetMap
 import service_locater as di
-from entity import EntityParam
+from entity.entity_param import EntityParam
 
 
 # ロギング設定

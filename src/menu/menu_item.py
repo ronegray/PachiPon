@@ -8,19 +8,20 @@ import pyxel as px
 from const import SoundID
 
 import service_locater as di
-from gameutils.lib import Window, Menu, ExecResult, RsltPush, RsltDiscard, RsltContinue
-from helper import upper_int_spaced, format_leftright
-from item import (
-    ItemType,
-    ItemID,
-    ItemDef,
-    ItemState,
-    ItemTargetType,
-    StackPool,
+from gameutils.lib.window.window_base import (
+    Window,
+    Menu,
+    ExecResult,
+    RsltPush,
+    RsltDiscard,
+    RsltContinue,
 )
-from entity import EntityContext
+from helper import upper_int_spaced, format_leftright
+from item.item_pool import StackPool
+from item.item_protocol import ItemType, ItemID, ItemDef, ItemState, ItemTargetType
+from entity.entity_context import EntityContext
 import command.action_command as act_cmd
-from command import CommandPackage, CommandBaseAction
+from command.command_base import CommandPackage, CommandBaseAction
 
 
 # ロギング設定
@@ -235,7 +236,8 @@ class MenuUseItem(MenuItemBase):
                 if val > 0
             ]
             self.item_list = [
-                tmp_item_list[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                tmp_item_list[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -243,14 +245,13 @@ class MenuUseItem(MenuItemBase):
             self.itemlist_index = len(self.item_list) - 1
         self.menu_shape = [1, len(self.item_list[self.itemlist_index])]
 
-    def get_item_desc(self) -> list[str]:  
+    def get_item_desc(self) -> list[str]:
         if self.target_item[0]["args"][0] == "":
             desc = "対象を持っていない"
         else:
             target_item = di.ref.itemrps.get_def(self.target_item[0]["args"][0])
             desc = target_item.description
         return [desc]
-
 
     def exec_menu(self) -> ExecResult:
         """選択メニュー項目の処理を実行"""
@@ -278,7 +279,7 @@ class MenuUseItem(MenuItemBase):
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        from menu import MenuSelectFieldTarget
+        from menu.menu_fieldtarget import MenuSelectFieldTarget
 
         # コマンドパッケージに選択内容登録
         if item_def.effect_id == "learn_skill":
@@ -347,10 +348,13 @@ class MenuShowKeyItem(MenuItemBase):
 
         self.inventory_count = len(filteredlist)
         if self.inventory_count <= 0:
-            self.item_list = [[[{"id": "該当なし", "action": "None", "args": "対象を持っていない"}]]]
+            self.item_list = [
+                [[{"id": "該当なし", "action": "None", "args": "対象を持っていない"}]]
+            ]
         else:
             self.item_list = [
-                filteredlist[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                filteredlist[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -389,7 +393,8 @@ class MenuShowEquips(MenuItemBase):
             self.item_list = [[[{"id": "該当なし", "action": "None", "args": [""]}]]]
         else:
             self.item_list = [
-                filteredlist[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                filteredlist[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -407,9 +412,7 @@ class MenuShowEquips(MenuItemBase):
                 expect_dmg = item_def.hitdice * 4
                 perf_txt = f"攻撃:{upper_int_spaced(expect_dmg, 2)}"
             case ItemType.GUARDER:
-                perf_txt = (
-                    f"防御:{upper_int_spaced(item_def.defvalue, 2)} 魔法阻害:{upper_int_spaced(item_def.magpenalty, 1)}"
-                )
+                perf_txt = f"防御:{upper_int_spaced(item_def.defvalue, 2)} 魔法阻害:{upper_int_spaced(item_def.magpenalty, 1)}"
             case ItemType.ORNAMENT:
                 perf_txt = "特殊な効果をもつ飾り"
             case _:

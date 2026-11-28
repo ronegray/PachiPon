@@ -9,19 +9,23 @@
 import logging
 from random import choice
 import pyxel as px
-from gameutils.base import check_file
-from gameutils.lib import Window
+from gameutils.base.file.file_system import check_file
+from gameutils.lib.window.window_base import Window
 from const import ENEMY_ID_BASE
 import service_locater as di
 from helper import diceroll
 from field_map import Route
-from entity import Enemy, EntityParam, EnemyParam, BaseSprite, ActionPattern, Character
-from skill import SkillID, DebuffType, SkillTargetType
-from . import BaseScene
+from entity.base_sprite import BaseSprite
+from entity.character import Character
+from entity.enemy import Enemy
+from entity.entity_param import EntityParam, EnemyParam, ActionPattern
+from skill.skill_protocol import SkillID, DebuffType, SkillTargetType
+from scene.scene_base import BaseScene
 import command.entity_command as ent_cmd
 from command.system_command import PartyDefeated
 import command.entity_battle_command as btl_cmd
-from entity import EntityBase, EntityContext
+from entity.entity_base import EntityBase
+from entity.entity_context import EntityContext
 
 
 # ロギング設定
@@ -189,7 +193,9 @@ class SceneBattle(BaseScene):
             if member.is_alive:
                 # イニシアチブデバフが掛かってる時は強制的に0値
                 initiative = (
-                    0 if member.debuff_list.get(DebuffType.INITIATIVE_ZERO, None) else diceroll(2) + member.bonus_spd
+                    0
+                    if member.debuff_list.get(DebuffType.INITIATIVE_ZERO, None)
+                    else diceroll(2) + member.bonus_spd
                 )
                 self.initiative_dict[member.chara_id] = initiative
 
@@ -278,7 +284,9 @@ class SceneBattle(BaseScene):
                 # イニシアチブ値の計算
                 self.calc_initiative()
                 # イニシアチブ値の大きいコマンドがスタック上位に来るようpush
-                initiative_list = [k for k, _ in sorted(self.initiative_dict.items(), key=lambda item: item[1])]
+                initiative_list = [
+                    k for k, _ in sorted(self.initiative_dict.items(), key=lambda item: item[1])
+                ]
                 # ターンの最後（＝コマンドスタックリストの戦闘）にデバフ抵抗ロールを実行
                 di.ref.cmdmgr.push_command(
                     ent_cmd.DebuffRecoverCheck(
@@ -401,7 +409,9 @@ class SceneBattle(BaseScene):
         """サブシーンへの戦闘関連データ受け渡し用"""
         member_list = di.ref.pt.get_allmember()
         member = [
-            member for member in member_list if member.chara_id not in self.battle_commands.keys() and member.is_alive
+            member
+            for member in member_list
+            if member.chara_id not in self.battle_commands.keys() and member.is_alive
         ]
         actor = target = member[0]
 
@@ -601,7 +611,9 @@ class SceneFixedBattle(BaseScene):
             if member.is_alive:
                 # イニシアチブデバフが掛かってる時は強制的に0値
                 initiative = (
-                    0 if member.debuff_list.get(DebuffType.INITIATIVE_ZERO, None) else diceroll(2) + member.bonus_spd
+                    0
+                    if member.debuff_list.get(DebuffType.INITIATIVE_ZERO, None)
+                    else diceroll(2) + member.bonus_spd
                 )
                 self.initiative_dict[member.chara_id] = initiative
 
@@ -674,7 +686,10 @@ class SceneFixedBattle(BaseScene):
                 di.ref.cmdmgr.push_command(
                     self.afterbattle_evt_cmd(
                         self.build_context(
-                            di.ref.pt.get_member(), self.enemy_list[0], di.ref.pt.get_allmember(), self.enemy_list
+                            di.ref.pt.get_member(),
+                            self.enemy_list[0],
+                            di.ref.pt.get_allmember(),
+                            self.enemy_list,
                         ),
                         self.message_window,
                         bgimage=self.bgimage,
@@ -708,7 +723,9 @@ class SceneFixedBattle(BaseScene):
             # パーティメンバーが全員死亡したら初期ポイントへ連行
             if di.ref.pt.get_active_member_count() < 1:
                 di.ref.cmdmgr.push_command(
-                    PartyDefeated(self.message_window, bgimage=self.bgimage, enemies=self.enemy_list)
+                    PartyDefeated(
+                        self.message_window, bgimage=self.bgimage, enemies=self.enemy_list
+                    )
                 )
                 return
             # コマンドリストにアクティブメンバー数のコマンドが揃うまでループ
@@ -720,7 +737,9 @@ class SceneFixedBattle(BaseScene):
                 # イニシアチブ値の計算
                 self.calc_initiative()
                 # イニシアチブ値の大きいコマンドがスタック上位に来るようpush
-                initive_list = [k for k, _ in sorted(self.initiative_dict.items(), key=lambda item: item[1])]
+                initive_list = [
+                    k for k, _ in sorted(self.initiative_dict.items(), key=lambda item: item[1])
+                ]
                 # ターンの最後（＝コマンドスタックリストの戦闘）にデバフ抵抗ロールを実行
                 di.ref.cmdmgr.push_command(
                     ent_cmd.DebuffRecoverCheck(
@@ -845,7 +864,9 @@ class SceneFixedBattle(BaseScene):
         """サブシーンへの戦闘関連データ受け渡し用"""
         member_list = di.ref.pt.get_allmember()
         member = [
-            member for member in member_list if member.chara_id not in self.battle_commands.keys() and member.is_alive
+            member
+            for member in member_list
+            if member.chara_id not in self.battle_commands.keys() and member.is_alive
         ]
         actor = target = member[0]
 

@@ -5,9 +5,9 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetID, AssetMap
-from . import GuardType, WeakType, ActionPattern, EnemySize
+from entity.entity_param import GuardType, WeakType, ActionPattern, EnemySize
 
 # ロギング設定
 logger = logging.getLogger(__name__)

@@ -8,13 +8,13 @@
 import logging
 import pyxel as px
 from const import APP_WIDTH, APP_HEIGHT
-from gameutils.lib import Window
+from gameutils.lib.window.window_base import Window
 import service_locater as di
-from event import EventType, EventID
+from event.event_protocol import EventType, EventID
 from field_map import EventPoint
 from command.event_command import PlayEvent, MeetAlly
-from entity import EntityContext
-from . import BaseScene
+from entity.entity_context import EntityContext
+from scene.scene_base import BaseScene
 # ロギング設定
 logger = logging.getLogger(__name__)
 

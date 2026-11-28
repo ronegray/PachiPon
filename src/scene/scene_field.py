@@ -10,15 +10,16 @@ import logging
 import pyxel as px
 import service_locater as di
 from const import FIELD_MESSAGE_HEIGHT, APP_WIDTH, APP_HEIGHT
-from gameutils.base import is_pressed
-from gameutils.lib import Window, WindowAction
+from gameutils.base.input.input_system import is_pressed
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 from field_map import EventPoint, PointPlaceType
-from entity import EntityContext
-from command import CommandPackage
+from entity.entity_context import EntityContext
+from command.command_base import CommandPackage
 import command.system_command as s_cmd
 from helper import format_leftright
-from menu import MenuField
-from . import BaseScene
+from menu.menu_field import MenuField
+from scene.scene_base import BaseScene
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ class SceneField(BaseScene):
         evstate_size = (APP_WIDTH, 8 + 16 + 8)  # 下枠+文字サイズ+上枠
         self.eventpoint_state_window = Window("basic", *evstate_pos, *evstate_size, "once")
         # オートセーブ用オブジェクト
-        from . import SceneDataSave
+        from scene.scene_savedata import SceneDataSave
 
         self.autosave: SceneDataSave = SceneDataSave()
         # ウインドウ表示抑止フラグ
@@ -70,22 +71,22 @@ class SceneField(BaseScene):
     def update_eventpoint_info(self):
         """イベントポイントウインドウの内容更新"""
         self.eventpoint_info_window.clear_message()
-        self.eventpoint_info_window.add_message(
-            (
-                self.current_point.name
-            )
-        )
+        self.eventpoint_info_window.add_message((self.current_point.name))
         self.eventpoint_state_window.set_message(
             [f"イベントタイプ：{PointPlaceType(self.current_point.point_type).name}"]
         )
         if self.current_point.is_ready:
-            self.eventpoint_state_window.add_message("イベント実行準備が完了しています（決定ボタンで実行）")
+            self.eventpoint_state_window.add_message(
+                "イベント実行準備が完了しています（決定ボタンで実行）"
+            )
         else:
             self.eventpoint_state_window.add_message(
                 f"イベント実行準備中です（あと{self.current_point.ready_count}ターン）"
             )
         for _, val in self.current_point.get_eventpoint_info().items():
-            self.eventpoint_info_window.add_message(format_leftright(val["name"], f"[{val['threshold']:>2}]", 21))
+            self.eventpoint_info_window.add_message(
+                format_leftright(val["name"], f"[{val['threshold']:>2}]", 21)
+            )
         logger.debug(self.eventpoint_info_window.message_list)
         return
 
@@ -206,14 +207,20 @@ class SceneField(BaseScene):
                 if di.ref.pt.get_pt_efx("unlock_key"):
                     di.ref.pt.remove_pt_efx("unlock_key")
                 else:
-                    cmd = s_cmd.CommonFieldMessage(self.message_window, msg_list=["どうやら、鍵がかかっているようだ"])
+                    cmd = s_cmd.CommonFieldMessage(
+                        self.message_window, msg_list=["どうやら、鍵がかかっているようだ"]
+                    )
                     di.ref.cmdmgr.push_command(cmd)
                     return
             # イベント起動
             cmd = s_cmd.KickEvent(self.message_window, current_point=self.current_point)
             di.ref.cmdmgr.push_command(cmd)
-            di.ref.cmdmgr.set_on_empty([lambda w=self.message_window: setattr(w, "window_mode", "once"),
-                                        self.update_eventpoint_info])
+            di.ref.cmdmgr.set_on_empty(
+                [
+                    lambda w=self.message_window: setattr(w, "window_mode", "once"),
+                    self.update_eventpoint_info,
+                ]
+            )
             return
 
         # キャラクターのスプライトを更新（非移動時もアニメーション等のために必要）

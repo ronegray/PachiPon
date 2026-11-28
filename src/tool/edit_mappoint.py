@@ -5,7 +5,7 @@ from datetime import datetime  # noqa E401 E402
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + "/..")  # noqa E401 E402
 import pyxel as px  # noqa E401 E402
-from gameutils.base import check_file, read_json, write_json  # noqa E401 E402
+from gameutils.base.file.file_system import check_file, read_json, write_json
 
 MAP_DATA_PATH = "../assets/data/map_data.json"
 EVENTPOINTS_PATH = "../assets/data/eventpoints.json"
@@ -96,7 +96,7 @@ EVENT_ID_NAMES = [
 EVENT_TYPES = ["NORMAL", "SAFETY", "GAMBLE", "BATTLE"]
 
 try:
-    from event import EventID, EventType  # ゲーム本体が実際にimportしているモジュール名
+    from event.event_protocol import EventID, EventType
 except Exception:
     try:
         from event_protocol import (

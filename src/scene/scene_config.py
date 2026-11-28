@@ -10,10 +10,12 @@ import logging
 from dataclasses import asdict
 import pyxel as px
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import get_keymap, check_file, write_json
-from gameutils.lib import Window, WindowAction
+from gameutils.base.file.file_system import check_file, write_json
+from gameutils.base.input.input_system import get_keymap
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
-from menu import MenuSelectConfigTarget
+from menu.menu_config import MenuSelectConfigTarget
 from config import (
     CONF_VOLUME,
     CONF_DISP_SIZE,
@@ -21,7 +23,7 @@ from config import (
     ASSIGNABLE_KEY_ACTIONS,
     KEYNAME_MAP,
 )
-from . import BaseScene
+from scene.scene_base import BaseScene
 
 
 # ロギング設定

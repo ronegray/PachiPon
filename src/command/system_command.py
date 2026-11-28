@@ -8,12 +8,13 @@ import logging
 from typing import Generator
 import pyxel as px
 import service_locater as di
-from gameutils.base import is_pressed
+from gameutils.base.input.input_system import is_pressed
 from const import SoundID, FOOD_UNITS, APP_FPS
 from helper import diceroll
-from event import EventID
+from event.event_protocol import EventID
 from field_map import PointPlaceType, EventPoint
-from . import CommandBaseSequence, SeqSubCmd, effect_command as efx_cmd
+from command.command_base import CommandBaseSequence, SeqSubCmd
+import command.effect_command as efx_cmd
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -183,13 +184,12 @@ class ShopPurchase(CommandBaseSequence):
     """ショップ購入対応（スタック／インスタンス共用）"""
 
     def _sequence(self) -> Generator[list, None, None]:
-
         pt = self.kwargs["party"]
         item_def = self.kwargs["item_def"]
         func_add_pool = self.kwargs["func_add_pool"]
 
         eventpoint = pt.get_current_point()
-        
+
         # 所持金チェック
         if pt._pt_golds >= item_def.price:
             match eventpoint.point_type:

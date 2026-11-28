@@ -4,7 +4,7 @@ scene系基底クラスおよびシーンスタックマネージャ
 
 from abc import ABC, abstractmethod
 from typing import Literal
-from gameutils.lib.window import WindowManager
+from gameutils.lib.window.window_manager import WindowManager
 
 
 SITUATION = Literal["field", "battle", "system"]

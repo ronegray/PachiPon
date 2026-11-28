@@ -7,13 +7,14 @@ import logging
 from typing import Generator, TYPE_CHECKING
 import pyxel as px
 from const import SoundID, APP_FPS
-from item import WeaponType
-from skill import SkillID, SkillType
+from item.item_protocol import WeaponType
+from skill.skill_protocol import SkillID, SkillType
 import service_locater as di
-from . import DisplayInfo, CommandBaseSequence, SeqSubCmd
+from command.command_base import CommandBaseSequence, SeqSubCmd
+from command.command_protocol import DisplayInfo
 
 if TYPE_CHECKING:
-    from entity import EntityBase
+    from entity.entity_base import EntityBase
 
 # ロギング設定
 logger = logging.getLogger(__name__)

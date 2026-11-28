@@ -14,7 +14,7 @@ Windowパッケージが必要とする入力関数をラップするインタ�
 
 from dataclasses import dataclass, field
 import pyxel as px
-from gameutils import InputHandler, INPUT_MODE
+from gameutils.input_protocol import InputHandler, INPUT_MODE
 
 _ANALOG_THRESHOLD_XY = 0x3FFF  # アナログレバー閾値
 _HOLD_FRAMES = 9  # キーリピートまでの長押しフレーム数

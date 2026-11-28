@@ -4,11 +4,12 @@
 
 import logging
 import pyxel as px
-from gameutils.lib import Window, WindowAction
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
 from field_map import PointPlaceType
-from menu import MenuSelectShopCategory
-from . import BaseScene
+from menu.menu_shop import MenuSelectShopCategory
+from scene.scene_base import BaseScene
 
 # ロギング設定
 logger = logging.getLogger(__name__)

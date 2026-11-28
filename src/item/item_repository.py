@@ -5,10 +5,10 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetID, AssetMap
 from const import CELL_PRICE_MULTIPLIER
-from . import ItemID, ItemType, ItemDef, ItemTargetType, ItemRank
+from item.item_protocol import ItemID, ItemType, ItemDef, ItemTargetType, ItemRank
 
 # ロギング設定
 logger = logging.getLogger(__name__)

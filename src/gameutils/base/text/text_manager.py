@@ -8,7 +8,7 @@
 from dataclasses import dataclass
 import pyxel as px
 from ...libconfig import ResourcePath
-from . import FONT_SIZE_NAME
+from gameutils.base.text.text_protocol import FONT_SIZE_NAME
 
 
 @dataclass
