@@ -6,18 +6,10 @@ import logging
 import pyxel as px
 from const import SoundID
 import service_locater as di
-from gameutils.lib import (
-    Window,
-    Menu,
-    MenuYesNo,
-    ExecResult,
-    RsltPush,
-    RsltContinue,
-    RsltDiscard,
-)
+from gameutils.lib.window.window_base import Window, Menu, MenuYesNo, ExecResult, RsltPush, RsltContinue, RsltDiscard
 from helper import upper_int_spaced, format_leftright
-from item import ItemType, ItemState
-from entity import Party
+from item.item_protocol import ItemType, ItemState
+from entity.party import Party
 from field_map import PointPlaceType
 import command.system_command as s_cmd
 

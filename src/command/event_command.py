@@ -8,14 +8,15 @@ from random import choice
 from typing import Generator, Callable
 import pyxel as px
 import service_locater as di
-from gameutils.lib import WindowAction, Menu, Window, MENU_WINDOW_TYPE
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
 from helper import diceroll, upper_int_spaced, format_leftright
 from flag import FlagID
-from item import ItemID
-from event import Event, EventID, EventType
+from item.item_protocol import ItemID
+from event.event_protocol import Event, EventID, EventType
 from field_map import EventPoint
-from . import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
+from command.command_base import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
 
 # ロギング設定
 logger = logging.getLogger(__name__)

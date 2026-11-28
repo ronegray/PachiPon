@@ -5,7 +5,7 @@ import pyxel as px
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Callable
-from .. import check_file, read_json, read_string
+from gameutils.base.file.file_system import check_file, read_json, read_string
 from ...libconfig import ResourcePath
 
 # ===================== 定数 =====================

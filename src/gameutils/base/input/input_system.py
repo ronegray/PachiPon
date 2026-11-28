@@ -7,15 +7,9 @@
 """
 from dataclasses import dataclass, field
 import pyxel as px
-from gameutils import (
-    ResourcePath,
-    INPUT_MODE,
-    TARGET_DEVICE,
-    ACTION_NAME,
-    is_action_name,
-    InputHandler,
-)
-from ..file import check_file, write_json, read_json
+from gameutils.input_protocol import INPUT_MODE, TARGET_DEVICE, ACTION_NAME, is_action_name, InputHandler
+from gameutils.libconfig import ResourcePath
+from gameutils.base.file.file_system import check_file, write_json, read_json
 
 
 # 入力関連定数

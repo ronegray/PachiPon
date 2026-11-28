@@ -9,19 +9,23 @@
 import logging
 from random import choice
 import pyxel as px
-from gameutils.base import check_file
-from gameutils.lib import Window
+from gameutils.base.file.file_system import check_file
+from gameutils.lib.window.window_base import Window
 from const import ENEMY_ID_BASE
 import service_locater as di
 from helper import diceroll
 from field_map import Route
-from entity import Enemy, EntityParam, EnemyParam, BaseSprite, ActionPattern, Character
-from skill import SkillID, DebuffType, SkillTargetType
-from . import BaseScene
+from entity.base_sprite import BaseSprite
+from entity.character import Character
+from entity.enemy import Enemy
+from entity.entity_param import EntityParam, EnemyParam, ActionPattern
+from skill.skill_protocol import SkillID, DebuffType, SkillTargetType
+from scene.scene_base import BaseScene
 import command.entity_command as ent_cmd
 from command.system_command import PartyDefeated
 import command.entity_battle_command as btl_cmd
-from entity import EntityBase, EntityContext
+from entity.entity_base import EntityBase
+from entity.entity_context import EntityContext
 
 
 # ロギング設定

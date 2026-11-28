@@ -2,9 +2,11 @@
 エネミーモジュール
 """
 from const import WEAK_SKILL_RATE
-from . import EntityBase, BaseSprite, EntityParam, EnemyParam, GuardType
-from item import WeaponType
-from skill import SkillType
+from entity.base_sprite import BaseSprite
+from entity.entity_base import EntityBase
+from entity.entity_param import EntityParam, EnemyParam, GuardType
+from item.item_protocol import WeaponType
+from skill.skill_protocol import SkillType
 
 
 class Enemy(EntityBase):

@@ -5,11 +5,13 @@ import sys
 from typing import Generator, Callable
 from dataclasses import dataclass, field
 from const import SoundID
-from entity import Enemy, WeakType, EntityBase
-from skill import SkillDef, DebuffType
+from entity.enemy import Enemy
+from entity.entity_base import EntityBase
+from entity.entity_param import WeakType
+from skill.skill_protocol import SkillDef, DebuffType
 from helper import upper_int
 from .entity_battle_command import CastSpellBattle
-from . import SeqSubCmd, CommandBaseAction
+from command.command_base import SeqSubCmd, CommandBaseAction
 from .effect_command import efx_skill_attack
 
 

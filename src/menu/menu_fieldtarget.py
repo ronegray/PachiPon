@@ -1,8 +1,9 @@
 import logging
 import pyxel as px
-from gameutils.lib import Menu, MENU_ITEM_LIST, ExecResult, RsltDiscard, RsltContinue
-from entity import EntityContext, EntityBase
-from skill import SkillTargetType
+from gameutils.lib.window.window_base import Menu, MENU_ITEM_LIST, ExecResult, RsltDiscard, RsltContinue
+from entity.entity_base import EntityBase
+from entity.entity_context import EntityContext
+from skill.skill_protocol import SkillTargetType
 
 
 # ロギング設定

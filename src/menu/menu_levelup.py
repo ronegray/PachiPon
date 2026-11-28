@@ -4,15 +4,9 @@
 
 import logging
 from helper import upper_int_spaced, format_leftright
-from gameutils.lib import (
-    Menu,
-    Window,
-    MenuYesNo,
-    WindowAction,
-    ExecResult,
-    RsltPush,
-)
-from entity import Character
+from gameutils.lib.window.window_base import Menu, Window, MenuYesNo, ExecResult, RsltPush
+from gameutils.lib.window.window_protocol import WindowAction
+from entity.character import Character
 
 
 # ロギング設定

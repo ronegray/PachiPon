@@ -6,7 +6,7 @@
 import pyxel as px
 import service_locater as di
 from .scene_base import BaseScene
-from gameutils.base import is_pressed
+from gameutils.base.input.input_system import is_pressed
 from assets.asset_map import AssetID, AssetMap
 
 

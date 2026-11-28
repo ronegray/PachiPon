@@ -7,7 +7,7 @@
 from enum import IntEnum
 import pyxel as px
 from const import APP_FPS
-from entity import BaseSprite
+from entity.base_sprite import BaseSprite
 from assets.asset_map import AssetID, AssetMap
 
 

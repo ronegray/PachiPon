@@ -8,20 +8,12 @@
 import logging
 from typing import Generator
 import pyxel as px
-from gameutils.lib import (
-    Menu,
-    Window,
-    ExecResult,
-    RsltContinue,
-    RsltPush,
-    RsltPop,
-    RsltDiscard,
-)
+from gameutils.lib.window.window_base import Menu, Window, ExecResult, RsltContinue, RsltPush, RsltPop, RsltDiscard
 from const import SoundID
 from helper import upper_int, format_leftright
-from entity import EntityContext
-from skill import SkillDef, SkillTargetType
-from command import CommandPackage, CommandBaseAction
+from entity.entity_context import EntityContext
+from skill.skill_protocol import SkillDef, SkillTargetType
+from command.command_base import CommandPackage, CommandBaseAction
 
 
 # ロギング設定
@@ -225,7 +217,7 @@ class MenuSelectSkillBattle(Menu):
             case "field":
                 return RsltContinue()
             case "battle":
-                from menu import MenuSelectBattleTarget
+                from menu.menu_battle import MenuSelectBattleTarget
 
                 # コマンドパッケージに選択内容登録
                 from command.entity_battle_command import CastSpellBattle
@@ -451,7 +443,7 @@ class MenuSelectSkillField(Menu):
             self.windows["sub"].set_message(["ＭＰが足りません"])
             return RsltContinue()
 
-        from menu import MenuSelectFieldTarget
+        from menu.menu_fieldtarget import MenuSelectFieldTarget
 
         # コマンドパッケージに選択内容登録
         self.command_package.selected_action = CastSpellField

@@ -15,24 +15,10 @@ from config import (
     ASSIGNABLE_KEY_ACTIONS,
     KEYCODE_UNASSIGNABLE,
 )
-from gameutils.base import (
-    BGM_CHANNELS,
-    SE_INSTANT_CH,
-    SE_SUSTAIN_CH,
-    listener,
-    keybind,
-    unbind_action,
-)
-from gameutils.lib import (
-    Window,
-    Menu,
-    MenuYesNo,
-    MENU_ITEM_LIST,
-    WindowAction,
-    ExecResult,
-    RsltPush,
-    RsltPop,
-)
+from gameutils.base.input.input_system import listener, keybind, unbind_action
+from gameutils.base.sound.sound_manager import BGM_CHANNELS, SE_INSTANT_CH, SE_SUSTAIN_CH
+from gameutils.lib.window.window_base import Window, Menu, MenuYesNo, MENU_ITEM_LIST, ExecResult, RsltPush, RsltPop
+from gameutils.lib.window.window_protocol import WindowAction
 
 
 # ロギング設定

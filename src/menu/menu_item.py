@@ -8,19 +8,13 @@ import pyxel as px
 from const import SoundID
 
 import service_locater as di
-from gameutils.lib import Window, Menu, ExecResult, RsltPush, RsltDiscard, RsltContinue
+from gameutils.lib.window.window_base import Window, Menu, ExecResult, RsltPush, RsltDiscard, RsltContinue
 from helper import upper_int_spaced, format_leftright
-from item import (
-    ItemType,
-    ItemID,
-    ItemDef,
-    ItemState,
-    ItemTargetType,
-    StackPool,
-)
-from entity import EntityContext
+from item.item_pool import StackPool
+from item.item_protocol import ItemType, ItemID, ItemDef, ItemState, ItemTargetType
+from entity.entity_context import EntityContext
 import command.action_command as act_cmd
-from command import CommandPackage, CommandBaseAction
+from command.command_base import CommandPackage, CommandBaseAction
 
 
 # ロギング設定
@@ -277,7 +271,7 @@ class MenuUseItem(MenuItemBase):
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        from menu import MenuSelectFieldTarget
+        from menu.menu_fieldtarget import MenuSelectFieldTarget
 
         # コマンドパッケージに選択内容登録
         if item_def.effect_id == "learn_skill":

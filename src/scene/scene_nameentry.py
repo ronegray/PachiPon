@@ -6,8 +6,8 @@ import logging
 import pyxel as px
 from const import BASE_PARAM
 from assets.asset_map import AssetID, AssetMap
-from menu import MenuNameEntry
-from entity import EntityParam
+from menu.menu_nameentry import MenuNameEntry
+from entity.entity_param import EntityParam
 from .scene_base import BaseScene
 
 logger = logging.getLogger(__name__)

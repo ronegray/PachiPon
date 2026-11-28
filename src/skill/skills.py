@@ -8,8 +8,9 @@
 import logging
 from dataclasses import dataclass
 from helper import diceroll
-from scene import SITUATION
-from . import SkillID, SkillDef, SkillRepository
+from scene.scene_protocol import SITUATION
+from skill.skill_protocol import SkillID, SkillDef
+from skill.skill_repository import SkillRepository
 
 # ロギング設定
 logger = logging.getLogger(__name__)

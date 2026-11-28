@@ -5,7 +5,7 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetID, AssetMap
 from .event_protocol import EventType, EventID, Event
 

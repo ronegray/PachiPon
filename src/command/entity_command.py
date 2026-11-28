@@ -11,10 +11,11 @@ from typing import Generator, cast
 import pyxel as px
 from const import SoundID
 from helper import upper_int
-from entity import Enemy, Party
-from skill import DebuffType
+from entity.enemy import Enemy
+from entity.party import Party
+from skill.skill_protocol import DebuffType
 import service_locater as di
-from . import CommandBaseEntity, SeqSubCmd
+from command.command_base import CommandBaseEntity, SeqSubCmd
 from .effect_command import efx_diceroll
 
 

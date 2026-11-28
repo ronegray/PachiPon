@@ -11,10 +11,10 @@ from typing import Literal
 from enum import IntEnum  # , auto
 import pyxel as px
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 import service_locater as di
 from helper import diceroll_values
-from event import EventList, EventType, EventStat, Event, EventID, FixedEventMap
+from event.event_protocol import EventList, EventType, EventStat, Event, EventID, FixedEventMap
 
 
 # ルート方向指定子

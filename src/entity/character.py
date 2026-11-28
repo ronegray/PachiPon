@@ -2,19 +2,15 @@
 キャラクター本体モジュール
 """
 from dataclasses import asdict
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetMap, AssetID
-from item import PooledItem, WeaponType, ItemID, ItemState
+from item.item_protocol import PooledItem, WeaponType, ItemID, ItemState
 
-from . import (
-    EntityBase,
-    EntityParam,
-    PlayerSprite,
-    PlayerSpriteType,
-    Equips,
-    EquipSlot,
-)
-from skill import SkillID
+from entity.entity_base import EntityBase
+from entity.entity_param import EntityParam
+from entity.equipments import Equips, EquipSlot
+from entity.player_sprite import PlayerSprite, PlayerSpriteType
+from skill.skill_protocol import SkillID
 import service_locater as di
 
 

@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from const import SoundID
 from helper import upper_int, diceroll
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
-from item import ItemDef
+from command.command_base import SeqSubCmd, CommandBaseAction
+from item.item_protocol import ItemDef
 
 
 @dataclass

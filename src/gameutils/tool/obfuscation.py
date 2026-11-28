@@ -13,7 +13,7 @@ from hashlib import sha256
 from gzip import compress, decompress
 from struct import pack, unpack
 from pyxel import Image
-from ..base import check_file, read_json, read_bin, write_bin
+from gameutils.base.file.file_system import check_file, read_json, read_bin, write_bin
 
 
 def _data_writer(data: bytes, filepath: Path, suffix_name: str = ".bin") -> bool:

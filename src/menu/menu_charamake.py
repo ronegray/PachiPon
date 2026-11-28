@@ -7,17 +7,11 @@ import pyxel as px
 import service_locater as di
 from const import SoundID, BONUS_POINT, BASE_PARAM, INITIAL_MAX_PARAM
 from helper import upper_int_spaced, format_leftright
-from gameutils.base import check_file, read_json
-from gameutils.lib import (
-    Menu,
-    Window,
-    MenuYesNo,
-    WindowAction,
-    ExecResult,
-    RsltPush,
-)
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.lib.window.window_base import Menu, Window, MenuYesNo, ExecResult, RsltPush
+from gameutils.lib.window.window_protocol import WindowAction
 from assets.asset_map import AssetID, AssetMap
-from entity import Character
+from entity.character import Character
 
 
 # ロギング設定

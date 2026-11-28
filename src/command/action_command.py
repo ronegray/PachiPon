@@ -10,12 +10,14 @@ CommandProtocol
 import logging
 from typing import Generator
 from const import SoundID
-from gameutils.lib import Menu, Window, WindowAction
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import WindowAction
 
-from skill import SkillDef
-from item import StackPool, ItemDef
+from skill.skill_protocol import SkillDef
+from item.item_pool import StackPool
+from item.item_protocol import ItemDef
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
+from command.command_base import SeqSubCmd, CommandBaseAction
 
 
 # ロギング設定

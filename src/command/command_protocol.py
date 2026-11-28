@@ -10,7 +10,7 @@ Commandクラス自身および利用側の処理で必要とする取り決め�
 from dataclasses import dataclass, field
 from enum import IntEnum, auto
 from typing import Callable
-from gameutils.lib import Window
+from gameutils.lib.window.window_base import Window
 
 
 class CommandPhase(IntEnum):

@@ -10,15 +10,16 @@ import logging
 import pyxel as px
 import service_locater as di
 from const import FIELD_MESSAGE_HEIGHT, APP_WIDTH, APP_HEIGHT
-from gameutils.base import is_pressed
-from gameutils.lib import Window, WindowAction
+from gameutils.base.input.input_system import is_pressed
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 from field_map import EventPoint, PointPlaceType
-from entity import EntityContext
-from command import CommandPackage
+from entity.entity_context import EntityContext
+from command.command_base import CommandPackage
 import command.system_command as s_cmd
 from helper import format_leftright
-from menu import MenuField
-from . import BaseScene
+from menu.menu_field import MenuField
+from scene.scene_base import BaseScene
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ class SceneField(BaseScene):
         evstate_size = (APP_WIDTH, 8 + 16 + 8)  # 下枠+文字サイズ+上枠
         self.eventpoint_state_window = Window("basic", *evstate_pos, *evstate_size, "once")
         # オートセーブ用オブジェクト
-        from . import SceneDataSave
+        from scene.scene_savedata import SceneDataSave
 
         self.autosave: SceneDataSave = SceneDataSave()
         # ウインドウ表示抑止フラグ

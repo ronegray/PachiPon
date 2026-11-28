@@ -6,13 +6,8 @@
 import logging
 from dataclasses import dataclass
 from enum import StrEnum
-from item import (
-    ItemID,
-    ItemType,
-    ItemState,
-    PooledItem,
-)
-from skill import SkillID
+from item.item_protocol import ItemID, ItemType, ItemState, PooledItem
+from skill.skill_protocol import SkillID
 import service_locater as di
 from const import SoundID
 

@@ -5,7 +5,7 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from .skill_protocol import SkillID, SkillDef, SkillType, SkillTargetType
 from assets.asset_map import AssetID, AssetMap
 

@@ -8,15 +8,16 @@ from random import choice
 import pyxel as px
 from const import ENCOUNT_THRESHOLD, FIELD_MESSAGE_HEIGHT, INITIAL_FOODS, INITIAL_GOLD, BONUS_POINT
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import check_file, read_json
-from gameutils.lib import Window
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.lib.window.window_base import Window
 import service_locater as di
 from field_map import EventPoint, Route
 from helper import diceroll
-from item import ItemID, ItemDef, ItemType
+from item.item_protocol import ItemID, ItemDef, ItemType
 from command.system_command import FoodShortageMessage, FoodShortageEffect, CommonFieldMessage
 from field_map import MapGraph
-from . import Character, FieldSprite
+from entity.character import Character
+from entity.field_sprite import FieldSprite
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -96,7 +97,8 @@ class Party:
         # キャラクターの初期化
         char_x = 112  # 初期X座標(多分中央から動く事ない)
         char_y = 112  # 初期Y座標
-        from entity import EntityParam, PlayerSprite
+        from entity.entity_param import EntityParam
+        from entity.player_sprite import PlayerSprite
 
         hero = Character(
             chara_id=len(self._member_list),
@@ -172,7 +174,8 @@ class Party:
     def generate_ptmember(self) -> Character:
         """ランダムメンバーの生成"""
         char_x = char_y = 112
-        from entity import EntityParam, PlayerSprite, PlayerSpriteType
+        from entity.entity_param import EntityParam
+        from entity.player_sprite import PlayerSprite, PlayerSpriteType
 
         # ID生成
         candidate_id_list = list(range(1, 10))

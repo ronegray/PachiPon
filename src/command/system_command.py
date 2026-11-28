@@ -8,13 +8,14 @@ import logging
 from typing import Generator
 import pyxel as px
 import service_locater as di
-from gameutils.base import is_pressed
+from gameutils.base.input.input_system import is_pressed
 from const import SoundID, FOOD_UNITS, APP_FPS
 from helper import diceroll
-from event import EventID
+from event.event_protocol import EventID
 from field_map import PointPlaceType, EventPoint
-from item import ItemState
-from . import CommandBaseSequence, SeqSubCmd, effect_command as efx_cmd
+from item.item_protocol import ItemState
+from command.command_base import CommandBaseSequence, SeqSubCmd
+import command.effect_command as efx_cmd
 
 # ロギング設定
 logger = logging.getLogger(__name__)

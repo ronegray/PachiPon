@@ -9,18 +9,11 @@ import logging
 import pyxel as px
 from const import SoundID
 import service_locater as di
-from gameutils.base import shadowed_text
-from gameutils.lib import (
-    Menu,
-    Window,
-    ExecResult,
-    RsltPush,
-    RsltPop,
-    RsltContinue,
-    WindowAction,
-)
-from item import ItemState, ItemType
-from entity import EquipSlot
+from gameutils.base.text.text_manager import shadowed_text
+from gameutils.lib.window.window_base import Menu, Window, ExecResult, RsltPush, RsltPop, RsltContinue
+from gameutils.lib.window.window_protocol import WindowAction
+from item.item_protocol import ItemState, ItemType
+from entity.equipments import EquipSlot
 from helper import upper_int_spaced, format_leftright
 
 

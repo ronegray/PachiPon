@@ -1,5 +1,5 @@
 import pyxel as px
-from entity import BaseSprite
+from entity.base_sprite import BaseSprite
 from const import APP_FPS
 
 

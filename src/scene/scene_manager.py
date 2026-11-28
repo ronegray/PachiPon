@@ -6,7 +6,9 @@
   - 最終スタックの更新と描画
 """
 
-from . import SCENE_NAME, get_scene, BaseScene
+from scene.scene_base import BaseScene
+from scene.scene_repository import get_scene
+from scene.scene_protocol import SCENE_NAME
 
 
 class SceneManager:

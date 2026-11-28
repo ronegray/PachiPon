@@ -7,13 +7,9 @@ import logging
 import service_locater as di
 from const import SoundID
 from helper import upper_int_spaced, format_leftright
-from gameutils.lib import (
-    Menu,
-    Window,
-    MENU_WINDOW_TYPE,
-    WindowAction,
-)
-from entity import EquipSlot
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import MENU_WINDOW_TYPE, WindowAction
+from entity.equipments import EquipSlot
 
 # ロギング設定
 logger = logging.getLogger(__name__)

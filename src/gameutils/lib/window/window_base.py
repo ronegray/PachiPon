@@ -17,10 +17,13 @@ from dataclasses import dataclass, field
 from typing import Callable, Any
 from itertools import zip_longest
 import pyxel as px
-from ...base import check_file, read_json, FONT_SIZE_NAME, FontManager
-from . import WINDOW_MODE, MENU_WINDOW_TYPE, WindowAction, SE_CHANNEL
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.base.text.text_manager import FontManager
+from gameutils.base.text.text_protocol import FONT_SIZE_NAME
+from gameutils.lib.window.window_protocol import WINDOW_MODE, MENU_WINDOW_TYPE, WindowAction, SE_CHANNEL
 from ._wrapper_input import WindowInputWrapper, set_default_pyxel_input
-from gameutils import ResourcePath, InputHandler, INPUT_MODE
+from gameutils.input_protocol import InputHandler, INPUT_MODE
+from gameutils.libconfig import ResourcePath
 
 
 class WindowInputHandler:

@@ -5,7 +5,7 @@
 import logging
 from typing import cast
 import pyxel as px
-from gameutils.lib import (
+from gameutils.lib.window.window_base import (
     Menu,
     Window,
     MENU_ITEM_LIST,
@@ -14,11 +14,14 @@ from gameutils.lib import (
     RsltPush,
     RsltDiscard,
 )
-from entity import EntityContext, EntityBase, Character, EquipSlot
-from skill import SkillTargetType
-from item import ItemTargetType
+from entity.character import Character
+from entity.entity_base import EntityBase
+from entity.entity_context import EntityContext
+from entity.equipments import EquipSlot
+from skill.skill_protocol import SkillTargetType
+from item.item_protocol import ItemTargetType
 import command.entity_battle_command as btl_cmd
-from command import CommandPackage
+from command.command_base import CommandPackage
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -112,7 +115,7 @@ class MenuBattle(Menu):
 
     def select_skill(self):
         """スキル選択メニューを開く"""
-        from menu import MenuSelectSkillBattle
+        from menu.menu_skill import MenuSelectSkillBattle
 
         return RsltPush(
             MenuSelectSkillBattle,
@@ -373,7 +376,7 @@ class MenuSelectItem(Menu):
         eq_slot, _, plent = self.target_item[0]["args"]
         item_def = plent.ins.param  # type: ignore
 
-        from menu import MenuSelectBattleTarget
+        from menu.menu_battle import MenuSelectBattleTarget
 
         # コマンドパッケージに選択内容登録
         from command.entity_battle_command import UseItemBattle

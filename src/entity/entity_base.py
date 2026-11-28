@@ -11,9 +11,11 @@
 import logging
 from abc import ABC, abstractmethod
 from helper import diceroll
-from skill import Skills, SkillDef, SkillType, DebuffType
-from item import WeaponType
-from . import EntityParam, BaseSprite
+from skill.skill_protocol import SkillDef, SkillType, DebuffType
+from skill.skills import Skills
+from item.item_protocol import WeaponType
+from entity.base_sprite import BaseSprite
+from entity.entity_param import EntityParam
 
 
 # ロギング設定

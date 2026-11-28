@@ -6,11 +6,12 @@ import logging
 from enum import IntEnum, auto
 import pyxel as px
 from const import SoundID
-from gameutils.lib import MenuYesNo
+from gameutils.lib.window.window_base import MenuYesNo
 import service_locater as di
 import command.entity_command as en_cmd
-from menu import MenuLevelup
-from . import BaseScene, SceneBattle, SceneFixedBattle
+from menu.menu_levelup import MenuLevelup
+from scene.scene_base import BaseScene
+from scene.scene_battle import SceneBattle, SceneFixedBattle
 
 # ロギング設定
 logger = logging.getLogger(__name__)

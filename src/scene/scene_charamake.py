@@ -5,14 +5,16 @@
 import logging
 import pyxel as px
 from helper import upper_int_spaced, format_leftright
-from gameutils.lib import Window
+from gameutils.lib.window.window_base import Window
 from assets.asset_map import AssetID, AssetMap
 import service_locater as di
-from entity import PlayerSprite, PlayerSpriteType, Character, EntityContext
-from menu import MenuCharaMake
+from entity.character import Character
+from entity.entity_context import EntityContext
+from entity.player_sprite import PlayerSprite, PlayerSpriteType
+from menu.menu_charamake import MenuCharaMake
 import command.entity_command as en_cmd
 
-from . import BaseScene
+from scene.scene_base import BaseScene
 
 # ロギング設定
 logger = logging.getLogger(__name__)

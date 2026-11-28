@@ -1,14 +1,7 @@
 import logging
 from collections import defaultdict, deque
 import service_locater as di
-from . import (
-    ItemID,
-    ItemType,
-    ItemState,
-    ItemInstance,
-    PoolEntry,
-    PooledItem,
-)
+from item.item_protocol import ItemID, ItemType, ItemState, ItemInstance, PoolEntry, PooledItem
 
 
 # ロギング設定

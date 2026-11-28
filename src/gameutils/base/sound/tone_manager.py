@@ -1,6 +1,6 @@
 from dataclasses import dataclass, asdict
 from enum import IntEnum
-from .. import check_file, read_json, write_json
+from gameutils.base.file.file_system import check_file, read_json, write_json
 import pyxel as px
 
 

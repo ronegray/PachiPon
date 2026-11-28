@@ -10,11 +10,12 @@ from typing import Generator, TYPE_CHECKING
 from dataclasses import dataclass, field
 from enum import StrEnum
 import service_locater as di
-from gameutils.lib import Window, WindowAction
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 
 from const import SoundID
 from config import CONF_TEXT_SPEED
-from . import CommandPhase, DisplayInfo
+from command.command_protocol import CommandPhase, DisplayInfo
 
 
 # ロギング設定
@@ -22,9 +23,9 @@ logger = logging.getLogger(__name__)
 
 
 if TYPE_CHECKING:
-    from entity import EntityContext  # , EntityBase
-    from skill import SkillTargetType
-    from item import ItemTargetType
+    from entity.entity_context import EntityContext
+    from skill.skill_protocol import SkillTargetType
+    from item.item_protocol import ItemTargetType
 
 
 class CommandProtocol(ABC):
