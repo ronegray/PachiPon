@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/11/29 10:21:13.68",
+    "savetime": "2026/11/29 19:04:29.77",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -858,9 +858,9 @@
     },
     "flags": [],
     "pt": {
-        "turns": 29,
-        "foods": 68,
-        "golds": 57,
+        "turns": 33,
+        "foods": 60,
+        "golds": 60,
         "point": "p09",
         "ptefx": []
     },
@@ -871,17 +871,17 @@
             },
             {
                 "name": "\u30c6\u30b9\u30bf\u30fc\uff11",
-                "strength": 12,
+                "strength": 13,
                 "arcane": 9,
                 "endurance": 12,
                 "speed": 11,
                 "luck": 6,
-                "max_hp": 61,
-                "max_mp": 42,
-                "level": 8,
-                "exp": 47,
-                "hp": 61,
-                "mp": 20
+                "max_hp": 68,
+                "max_mp": 45,
+                "level": 9,
+                "exp": 48,
+                "hp": 14,
+                "mp": 23
             }
         ],
         "9": [
@@ -898,7 +898,7 @@
                 "max_hp": 32,
                 "max_mp": 41,
                 "level": 8,
-                "exp": 39,
+                "exp": 40,
                 "hp": 32,
                 "mp": 38
             }
