@@ -125,8 +125,16 @@ class Party:
 
     @property
     def average_level(self) -> float:
-        members = max(1, self.get_active_member_count())
+        """平均レベル"""
+        members = self.get_member_count()
         levels = [mem.param.level for mem in self.get_allmember()]
+        return sum(levels) / members
+
+    @property
+    def average_level_active(self) -> float:
+        """生存者平均レベル"""
+        members = max(1, self.get_active_member_count())
+        levels = [mem.param.level for mem in self.get_active_member()]
         return sum(levels) / members
 
     def get_party_speed(self) -> float:
@@ -475,7 +483,8 @@ class Party:
         """食事処理"""
         is_foods = self._pt_foods > 0
         actives = self.get_active_member()
-        comsume_foods = px.ceil(sum([mem.param.level for mem in actives]) / 10)
+        # comsume_foods = px.ceil(sum([mem.param.level for mem in actives]) / 10)
+        comsume_foods = px.ceil(self.average_level_active / 10)
         self._pt_foods -= comsume_foods
         # 減少によりフードが0以下になった場合
         if self._pt_foods <= 0:
@@ -483,8 +492,6 @@ class Party:
             cmd1 = FoodShortageEffect(self.dummy_window)
             self.cmdmgr.push_command(cmd1)
             for mem in actives:
-                # mem.decrease_hp(mem.param.hp // 10)
-                # mem.decrease_mp(mem.param.mp // 10)
                 hp_damage = self.field_damage(mem.param.hp, mem.param.hp // 10, True)
                 mem.decrease_hp(hp_damage)
                 mp_damage = self.field_damage(mem.param.mp, mem.param.mp // 10)
@@ -493,12 +500,17 @@ class Party:
                 # 0以下になった初回だけメッセージ表示
                 cmd2 = FoodShortageMessage(self.pt_msg_window)
                 self.cmdmgr.push_command(cmd2)
+        else:
+            for mem in actives:
+                mem.increase_hp(mem.bonus_end + comsume_foods)
+                mem.increase_mp(mem.bonus_arc + comsume_foods)
 
     def poison_damage(self) -> None:
         """毒チェック＆ダメージ処理"""
         actives = self.get_active_member()
         for mem in actives:
             poisoned = mem.debuff_list.get(DebuffType.POISON_DAMAGE, None)
+            poisoned = 10
             if poisoned:
                 hp_damage = self.field_damage(mem.param.hp, max(1, poisoned - mem.bonus_end), True)
                 cmd = CommonEffectWrapper(

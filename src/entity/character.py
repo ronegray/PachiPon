@@ -142,10 +142,6 @@ class Character(EntityBase):
 
         return [type_dict, param_dict]
 
-    # def load_character(self, params: list[dict]) -> None:
-    #     """キャラクタ単位のパラメタをロードデータから反映"""
-    # self.sprite_type = params[0]["sprite_type"]
-    # self.param = EntityParam(**params[1])
     @classmethod
     def load_character(
         cls, char_id: int, memdata: list[dict], equips: dict, skills: set
