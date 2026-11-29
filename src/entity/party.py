@@ -8,15 +8,16 @@ from random import choice
 import pyxel as px
 from const import ENCOUNT_THRESHOLD, FIELD_MESSAGE_HEIGHT, INITIAL_FOODS, INITIAL_GOLD, BONUS_POINT
 from assets.asset_map import AssetID, AssetMap
-from gameutils.base import check_file, read_json
-from gameutils.lib import Window
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.lib.window.window_base import Window
 import service_locater as di
 from field_map import EventPoint, Route
 from helper import diceroll
-from item import ItemID, ItemDef, ItemType
+from item.item_protocol import ItemID, ItemDef, ItemType
 from command.system_command import FoodShortageMessage, FoodShortageEffect, CommonFieldMessage
 from field_map import MapGraph
-from . import Character, FieldSprite
+from entity.character import Character
+from entity.field_sprite import FieldSprite
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -96,7 +97,8 @@ class Party:
         # キャラクターの初期化
         char_x = 112  # 初期X座標(多分中央から動く事ない)
         char_y = 112  # 初期Y座標
-        from entity import EntityParam, PlayerSprite
+        from entity.entity_param import EntityParam
+        from entity.player_sprite import PlayerSprite
 
         hero = Character(
             chara_id=len(self._member_list),
@@ -172,12 +174,12 @@ class Party:
     def generate_ptmember(self) -> Character:
         """ランダムメンバーの生成"""
         char_x = char_y = 112
-        from entity import EntityParam, PlayerSprite, PlayerSpriteType
+        from entity.entity_param import EntityParam
+        from entity.player_sprite import PlayerSprite, PlayerSpriteType
 
         # ID生成
-        candidate_id_list = list(range(1, 10))
-        member_id_list = set([mem.chara_id for mem in self._member_list])
-        newbie_char_id = max(char_id for char_id in candidate_id_list if char_id not in member_id_list)
+        member_id_set = {mem.chara_id for mem in self._member_list}
+        newbie_char_id = next(char_id for char_id in range(1, 6) if char_id not in member_id_set)
         # スプライトタイプ選択
         newbie_sprite_type = choice(list(PlayerSpriteType))
         if newbie_sprite_type == PlayerSpriteType.HERO:
@@ -191,7 +193,9 @@ class Party:
             newbie_name = "Ｊ・ｄｏｅ"
         # キャラクタレベル
         average_lv = px.ceil(self.average_level)
-        newbie_lv = average_lv + choice([-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2])
+        newbie_lv = average_lv + choice(
+            [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2]
+        )
         # パラメータ設定
         bp = BONUS_POINT + newbie_lv - 1
         half_bp = bp // 2
@@ -295,6 +299,7 @@ class Party:
         dy = target_y - self._world_y
         distance = hypot(dx, dy)
         encount_interval = distance // (to_route.cost + 1)
+        move_counter = to_route.cost
         encounts = 0
         current_count = 0
 
@@ -309,6 +314,7 @@ class Party:
                     encounts += 1
                     self._pt_is_encount = True
                 current_count = 0
+                move_counter -= 1
                 self.have_food()
                 yield
             else:

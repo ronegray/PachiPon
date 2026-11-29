@@ -8,16 +8,16 @@
   - ウインドウとメニューのキー操作を外部から上書き可能(自作inputモジュールを想定)
 """
 
-from . import (
+from gameutils.lib.window.window_base import (
     Window,
     Menu,
-    WindowAction,
     RsltContinue,
     RsltDiscard,
     RsltPop,
     RsltPush,
     RsltReplace,
 )
+from gameutils.lib.window.window_protocol import WindowAction
 
 
 class WindowManager:

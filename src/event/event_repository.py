@@ -5,7 +5,7 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetID, AssetMap
 from .event_protocol import EventType, EventID, Event
 
@@ -50,7 +50,9 @@ class EventRepository:
                 # データ不備時の救済措置
                 event_text = event_message.get(id_str, {}).get(type_str)
                 if event_text is None:
-                    logger.warning(f"キー[{event_type,event_id}]に該当するメッセージデータがありません")
+                    logger.warning(
+                        f"キー[{event_type, event_id}]に該当するメッセージデータがありません"
+                    )
                     event_text = {}
                 event_obj = Event(
                     event_type=event_type,

@@ -1,6 +1,6 @@
 [project]
 name = "pachipon"
-version = "0.1.0"
+version = "0.1.1"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -12,9 +12,9 @@ dependencies = [
     "ruff>=0.15.15",
 ]
 [tool.ruff]
-line-length = 120
+line-length = 100
 [tool.ruff.lint]
-ignore = ["RUF012","I001"]
+ignore = ["B030","BLE001","LOG014","SIM102","SIM210","PLR1722","SIM101","SIM118","SIM103","C403","PERF102","RUF012","PIE810","PYI034","I001","UP043","UP035","PIE808","PYI013","UP006","RET501","PLR1730","PLR2044","UP034"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401","F811"]
 [tool.pyright]

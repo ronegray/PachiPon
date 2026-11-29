@@ -3,6 +3,7 @@ Command系基底クラス
 
 コマンド関連クラスの契約となる抽象クラス
 """
+
 from __future__ import annotations
 import logging
 from abc import ABC, abstractmethod
@@ -10,11 +11,12 @@ from typing import Generator, TYPE_CHECKING
 from dataclasses import dataclass, field
 from enum import StrEnum
 import service_locater as di
-from gameutils.lib import Window, WindowAction
+from gameutils.lib.window.window_base import Window
+from gameutils.lib.window.window_protocol import WindowAction
 
 from const import SoundID
 from config import CONF_TEXT_SPEED
-from . import CommandPhase, DisplayInfo
+from command.command_protocol import CommandPhase, DisplayInfo
 
 
 # ロギング設定
@@ -22,9 +24,9 @@ logger = logging.getLogger(__name__)
 
 
 if TYPE_CHECKING:
-    from entity import EntityContext  # , EntityBase
-    from skill import SkillTargetType
-    from item import ItemTargetType
+    from entity.entity_context import EntityContext
+    from skill.skill_protocol import SkillTargetType
+    from item.item_protocol import ItemTargetType
 
 
 class CommandProtocol(ABC):
@@ -33,12 +35,10 @@ class CommandProtocol(ABC):
     phase: CommandPhase
 
     @abstractmethod
-    def update(self) -> CommandPhase:
-        ...
+    def update(self) -> CommandPhase: ...
 
     @abstractmethod
-    def draw(self) -> DisplayInfo:
-        ...
+    def draw(self) -> DisplayInfo: ...
 
 
 class SeqSubCmd(StrEnum):
@@ -86,7 +86,10 @@ class CommandBaseSequence(CommandProtocol):
                 self.phase = CommandPhase.ACK
                 self._advance()
             case CommandPhase.ACK:
-                if self.display_info.target.update() == WindowAction.DISCARD or self.step_wait == -1:
+                if (
+                    self.display_info.target.update() == WindowAction.DISCARD
+                    or self.step_wait == -1
+                ):
                     self._advance()
                 self.step_wait -= 1
         return self.phase
@@ -144,8 +147,7 @@ class CommandBaseAction(CommandBaseEntity):
         yield from self._sequence_action()
 
     @abstractmethod
-    def _sequence_action(self) -> Generator[list, None, None]:
-        ...
+    def _sequence_action(self) -> Generator[list, None, None]: ...
 
 
 @dataclass

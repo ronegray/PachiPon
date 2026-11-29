@@ -9,7 +9,7 @@ import pyxel as px
 from const import APP_WIDTH, APP_HEIGHT, APP_VERSION
 import service_locater as di
 from .scene_base import BaseScene
-from menu import MenuTitle
+from menu.menu_title import MenuTitle
 from assets.asset_map import AssetID, AssetMap
 
 

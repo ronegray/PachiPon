@@ -7,17 +7,11 @@ import pyxel as px
 import service_locater as di
 from const import SoundID, BONUS_POINT, BASE_PARAM, INITIAL_MAX_PARAM
 from helper import upper_int_spaced, format_leftright
-from gameutils.base import check_file, read_json
-from gameutils.lib import (
-    Menu,
-    Window,
-    MenuYesNo,
-    WindowAction,
-    ExecResult,
-    RsltPush,
-)
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.lib.window.window_base import Menu, Window, MenuYesNo, ExecResult, RsltPush
+from gameutils.lib.window.window_protocol import WindowAction
 from assets.asset_map import AssetID, AssetMap
-from entity import Character
+from entity.character import Character
 
 
 # ロギング設定
@@ -59,7 +53,9 @@ class MenuCharaMake(Menu):
 
         # パラメータ項目説明ウインドウ
         param_w = 104
-        self.windows["sub2"] = Window("basic", self.x + self.width + offset, self.y, param_w, self.height, "once")
+        self.windows["sub2"] = Window(
+            "basic", self.x + self.width + offset, self.y, param_w, self.height, "once"
+        )
         self.set_description_string()
 
         # YesNoダイアログ応答内容
@@ -67,7 +63,9 @@ class MenuCharaMake(Menu):
 
     def set_bonuspoint_string(self) -> None:
         """残りボーナスポイント表示"""
-        self.windows["sub"].set_message([f"残りポイント：{upper_int_spaced(self.bonus_max - self.assigned, 2)}"])
+        self.windows["sub"].set_message(
+            [f"残りポイント：{upper_int_spaced(self.bonus_max - self.assigned, 2)}"]
+        )
 
     def set_description_string(self) -> None:
         """詳細ウインドウに表示する文字列を設定"""

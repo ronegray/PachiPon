@@ -6,10 +6,10 @@
 
 import logging
 import pyxel as px
-from gameutils.base import check_file
+from gameutils.base.file.file_system import check_file
 from assets.asset_map import AssetID, AssetMap
-from item import WeaponType
-from skill import SkillID
+from item.item_protocol import WeaponType
+from skill.skill_protocol import SkillID
 
 # ロギング設定
 logger = logging.getLogger(__name__)

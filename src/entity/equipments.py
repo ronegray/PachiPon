@@ -6,13 +6,8 @@
 import logging
 from dataclasses import dataclass
 from enum import StrEnum
-from item import (
-    ItemID,
-    ItemType,
-    ItemState,
-    PooledItem,
-)
-from skill import SkillID
+from item.item_protocol import ItemID, ItemType, ItemState, PooledItem
+from skill.skill_protocol import SkillID
 import service_locater as di
 from const import SoundID
 
@@ -55,22 +50,14 @@ class Equips:
         idx, plent = target
 
         # デバッグログ
-        logger.debug(
-            f"処理前個数：{
-                di.ref.pl_stack.count(plent.ins.param.def_id)
-            }"
-        )
+        logger.debug(f"処理前個数：{di.ref.pl_stack.count(plent.ins.param.def_id)}")
 
         if plent.stat == ItemState.BAG:
             di.ref.pl_stack.add(plent.ins.param.def_id, ItemState.BAG)
             di.ref.pl_item.destroy(idx)
 
             # デバッグログ
-            logger.debug(
-                f"処理後個数：{
-                    di.ref.pl_stack.count(plent.ins.param.def_id)
-                }"
-            )
+            logger.debug(f"処理後個数：{di.ref.pl_stack.count(plent.ins.param.def_id)}")
 
     def _convert_instance(self, def_id: ItemID) -> PooledItem:
         """スタックアイテムのインスタンス化（装備スロット定義時）"""
@@ -91,7 +78,9 @@ class Equips:
     def set_adjust_effect(self):
         """装備変更時の補正エフェクト適用"""
         self._effect_cache.clear()
-        targets = [pooled_item for pooled_item in self._equipped_items.values() if pooled_item is not None]
+        targets = [
+            pooled_item for pooled_item in self._equipped_items.values() if pooled_item is not None
+        ]
         efx_list = [
             [plent.ins.param.effect_id, plent.ins.param.effect_value]
             for _, plent in targets
@@ -182,7 +171,7 @@ class Equips:
                 return True
             else:
                 return False
-        except ValueError | IndexError:
+        except (ValueError, IndexError):
             return False
 
     def save_equip(self) -> dict:

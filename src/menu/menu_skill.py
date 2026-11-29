@@ -8,7 +8,7 @@
 import logging
 from typing import Generator
 import pyxel as px
-from gameutils.lib import (
+from gameutils.lib.window.window_base import (
     Menu,
     Window,
     ExecResult,
@@ -19,9 +19,9 @@ from gameutils.lib import (
 )
 from const import SoundID
 from helper import upper_int, format_leftright
-from entity import EntityContext
-from skill import SkillDef, SkillTargetType
-from command import CommandPackage, CommandBaseAction
+from entity.entity_context import EntityContext
+from skill.skill_protocol import SkillDef, SkillTargetType
+from command.command_base import CommandPackage, CommandBaseAction
 
 
 # ロギング設定
@@ -48,7 +48,9 @@ class MenuSelectSkillBattle(Menu):
         self.generate_item_list()
 
         menu_pos = (ref_window["x"], ref_window["y"])
-        menu_size = (ref_window["w"], ref_window["h"]) if self.ctx.situation == "battle" else (104, 144)
+        menu_size = (
+            (ref_window["w"], ref_window["h"]) if self.ctx.situation == "battle" else (104, 144)
+        )
         super().__init__("basic", *menu_pos, self.menu_shape, self.skill_list, *menu_size)
         self.cursor_row_offset += 2  # k8x12Sの縦長分対応
         # """使用するスキルを選択データ取得と表示ウインドウの再定義"""
@@ -102,7 +104,9 @@ class MenuSelectSkillBattle(Menu):
                 for skill_def in tmplist
             ]
             if len(tmp_item_list) <= 0:
-                self.skill_list = [[{"id": "該当なし", "action": "None", "args": ["習得していない"]}]]
+                self.skill_list = [
+                    [{"id": "該当なし", "action": "None", "args": ["習得していない"]}]
+                ]
             else:
                 if menu_cols > 1:
                     self.item_list_multicol(menu_cols, tmp_item_list)
@@ -225,7 +229,7 @@ class MenuSelectSkillBattle(Menu):
             case "field":
                 return RsltContinue()
             case "battle":
-                from menu import MenuSelectBattleTarget
+                from menu.menu_battle import MenuSelectBattleTarget
 
                 # コマンドパッケージに選択内容登録
                 from command.entity_battle_command import CastSpellBattle
@@ -451,7 +455,7 @@ class MenuSelectSkillField(Menu):
             self.windows["sub"].set_message(["ＭＰが足りません"])
             return RsltContinue()
 
-        from menu import MenuSelectFieldTarget
+        from menu.menu_fieldtarget import MenuSelectFieldTarget
 
         # コマンドパッケージに選択内容登録
         self.command_package.selected_action = CastSpellField

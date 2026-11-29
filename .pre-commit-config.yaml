@@ -1,7 +1,7 @@
 ﻿repos:
   # 1. 一般的なファイル修正（末尾の空白削除など）
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace  # 行末の無駄な空白を消す
       - id: end-of-file-fixer    # ファイル末尾を改行で終わらせる
@@ -9,7 +9,7 @@
 
   # 2. Pythonのコード整形 (Ruff) ※爆速なのでおすすめ
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.9
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [ --fix, --line-length=100 ]         # 自動修正可能なものは直す

@@ -6,11 +6,12 @@
 """
 
 import logging
-from gameutils.lib import WindowAction
+from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
-from . import BaseScene, SceneBattle, SceneFixedBattle
-from command import CommandPackage
-from menu import MenuBattle
+from scene.scene_base import BaseScene
+from scene.scene_battle import SceneBattle, SceneFixedBattle
+from command.command_base import CommandPackage
+from menu.menu_battle import MenuBattle
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -46,7 +47,6 @@ class SceneBattleMenu(BaseScene):
     def load_bgm(self) -> None:
         """シーン切替時のBGMロード"""
         """暫定処理：BGMロード"""
-        pass
 
     def update(self):
         """更新処理

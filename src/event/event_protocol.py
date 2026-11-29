@@ -84,7 +84,6 @@ class EventStat:
 
     threshold: int  # 最低目標値
     is_opened: bool = False  # 一度実施されたイベントは表示される
-    is_cleared: bool = False  # 一回性イベントが実施済かどうか
 
 
 @dataclass

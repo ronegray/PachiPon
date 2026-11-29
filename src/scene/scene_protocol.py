@@ -3,6 +3,7 @@
 
 - シーン遷移時の戻り値の指定パラメータを管理
 """
+
 from typing import Literal
 
 SITUATION = Literal["field", "battle", "system"]
@@ -12,7 +13,7 @@ SCENE_NAME = Literal[
     "splash",
     "title",
     "config",
-    "keyconfig",
+    # "keyconfig",
     "dataload",
     "datasave",
     "newgame",
@@ -21,11 +22,11 @@ SCENE_NAME = Literal[
     "opening",
     "map",
     "mapevent",
+    "shop",
     "battlesplash",
     "battle",
     "fixedbattle",
     "battlemenu",
     "afterbattle",
-    "shop",
     "ending",
 ]

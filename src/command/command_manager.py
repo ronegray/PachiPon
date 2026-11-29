@@ -3,7 +3,8 @@ CommandProtocolのみを相手にするスタック型Invoker
 """
 
 from typing import Callable
-from . import CommandProtocol, DisplayInfo, CommandPhase
+from command.command_base import CommandProtocol
+from command.command_protocol import DisplayInfo, CommandPhase
 
 
 def _render(display_info: DisplayInfo) -> None:
@@ -28,7 +29,7 @@ class CommandManager:
     """push/popのコマンドスタックを持つ、唯一の共通Invoker。"""
 
     _commands: list[CommandProtocol]
-    _on_empty: Callable | None
+    _on_empty: list[Callable] | None
 
     def __init__(self) -> None:
         CommandManager._commands = []
@@ -46,9 +47,9 @@ class CommandManager:
         """
         return len(self._commands) == 0
 
-    def set_on_empty(self, callback: Callable | None) -> None:
+    def set_on_empty(self, callbacks: list[Callable] | None) -> None:
         """スタックが空になった時に実行する関数を登録"""
-        self._on_empty = callback
+        self._on_empty = callbacks
 
     def push_command(self, command: CommandProtocol) -> None:
         """新しいCommandをスタックの最上段に積む。
@@ -60,6 +61,7 @@ class CommandManager:
     def clear_commands(self) -> None:
         """コマンドスタックのクリア"""
         self._commands.clear()
+        self._on_empty = None
 
     def update(self) -> None:
         """スタック最上段のみを1フレーム分進行させる。"""
@@ -68,7 +70,9 @@ class CommandManager:
         if self._commands[-1].update() == CommandPhase.FIN:
             self._commands.pop()
             if self._on_empty and self.is_empty:
-                self._on_empty()
+                # self._on_empty()
+                for cmd in self._on_empty:
+                    cmd()
                 self._on_empty = None
 
     def draw(self) -> None:

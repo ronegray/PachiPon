@@ -10,12 +10,14 @@ CommandProtocol
 import logging
 from typing import Generator
 from const import SoundID
-from gameutils.lib import Menu, Window, WindowAction
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import WindowAction
 
-from skill import SkillDef
-from item import StackPool, ItemDef
+from skill.skill_protocol import SkillDef
+from item.item_pool import StackPool
+from item.item_protocol import ItemDef
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
+from command.command_base import SeqSubCmd, CommandBaseAction
 
 
 # ロギング設定
@@ -40,7 +42,9 @@ class learn_skill(CommandBaseAction):
         # スキル選択メニュー
         pos_x, pos_y = 128, 16
         menu_width = 104
-        menu_select_learn_skill = Menu("basic", pos_x, pos_y, self.menu_shape, self.skill_list, menu_width)
+        menu_select_learn_skill = Menu(
+            "basic", pos_x, pos_y, self.menu_shape, self.skill_list, menu_width
+        )
         # スキル詳細ウインドウ
         info_height = 8 + (16 * 3) + 8  # 上枠＋フォント分16px + 下枠
         info_pos = (
@@ -86,7 +90,9 @@ class learn_skill(CommandBaseAction):
 
         self.item_count = len(tmplist)
         if self.item_count <= 0:
-            self.skill_list = [[{"id": "該当なし", "action": "None", "args": ["習得可能なスキルがない"]}]]
+            self.skill_list = [
+                [{"id": "該当なし", "action": "None", "args": ["習得可能なスキルがない"]}]
+            ]
         else:
             tmp_item_list = [
                 [
@@ -101,7 +107,9 @@ class learn_skill(CommandBaseAction):
                 if skill_id not in target.skills.get_learned_skill_id()
             ]
             if len(tmp_item_list) <= 0:
-                self.skill_list = [[{"id": "該当なし", "action": "None", "args": ["習得可能なスキルがない"]}]]
+                self.skill_list = [
+                    [{"id": "該当なし", "action": "None", "args": ["習得可能なスキルがない"]}]
+                ]
             else:
                 self.skill_list = tmp_item_list.copy()
 

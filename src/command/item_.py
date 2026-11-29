@@ -1,14 +1,15 @@
 """
 アイテム用ヘルパーコマンドモジュール
 """
+
 import sys
 from typing import Generator, Callable
 from dataclasses import dataclass, field
 from const import SoundID
 from helper import upper_int, diceroll
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
-from item import ItemDef
+from command.command_base import SeqSubCmd, CommandBaseAction
+from item.item_protocol import ItemDef
 
 
 @dataclass
@@ -18,8 +19,12 @@ class item_info_package:
     command: CommandBaseAction
     item_def: ItemDef
     consume: Callable
-    pre_effects: list[Callable[[], Generator[list, None, None]]] = field(default_factory=list)  # yield を伴う後処理
-    after_effects: list[Callable[[], Generator[list, None, None]]] = field(default_factory=list)  # yield を伴う後処理
+    pre_effects: list[Callable[[], Generator[list, None, None]]] = field(
+        default_factory=list
+    )  # yield を伴う後処理
+    after_effects: list[Callable[[], Generator[list, None, None]]] = field(
+        default_factory=list
+    )  # yield を伴う後処理
 
 
 def use_item(pkg: item_info_package) -> Generator[list, None, None]:
@@ -42,11 +47,11 @@ def potion_hp(cmd: CommandBaseAction) -> Generator[list, None, None]:
     # ファーストメッセージ
     yield [
         f"{cmd.ctx.actor.param.name}は　{cmd.local_target.param.name}に",
-        f"　{cmd.item_def.name} を 使用した", # type: ignore
+        f"　{cmd.item_def.name} を 使用した",  # type: ignore
     ]
 
     # 回復ロール
-    if cmd.item_def.effect_value: # type: ignore
+    if cmd.item_def.effect_value:  # type: ignore
         healing = cmd.local_target.param.max_hp
     else:
         healing = diceroll(cmd.ctx.actor.param.level)
@@ -63,11 +68,11 @@ def potion_mp(cmd: CommandBaseAction) -> Generator[list, None, None]:
     # ファーストメッセージ
     yield [
         f"{cmd.ctx.actor.param.name}は　{cmd.local_target.param.name}に",
-        f"　{cmd.item_def.name} を 使用した", # type: ignore
+        f"　{cmd.item_def.name} を 使用した",  # type: ignore
     ]
 
     # 回復ロール
-    if cmd.item_def.effect_value: # type: ignore
+    if cmd.item_def.effect_value:  # type: ignore
         healing = cmd.local_target.param.max_mp
     else:
         healing = diceroll(cmd.ctx.actor.param.level) // 2
@@ -85,16 +90,15 @@ def torchlight(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """たいまつ"""
 
     # ファーストメッセージ
-    yield [f"{cmd.item_def.name} を 使用した", " "] # type: ignore
-
+    yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
     # PT単位効果付与
-    di.ref.pt.set_pt_efx(cmd.item_def.effect_id) # type: ignore
+    di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [
         "パーティはダンジョン探索が可能になった",
         "ダンジョンのイベントポイントでイベント実行できます",
-        f"一度実行すると{cmd.item_def.name}の効果は消失します", # type: ignore
+        f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
     # キー待ち
@@ -105,15 +109,15 @@ def unlock_key(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """鍵"""
 
     # ファーストメッセージ
-    yield [f"{cmd.item_def.name} を 使用した", " "] # type: ignore
+    yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
     # PT単位効果付与
-    di.ref.pt.set_pt_efx(cmd.item_def.effect_id) # type: ignore
+    di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [
         "パーティはダンジョン探索が可能になった",
         "ダンジョンのイベントポイントでイベント実行できます",
-        f"一度実行すると{cmd.item_def.name}の効果は消失します", # type: ignore
+        f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
     # キー待ち
@@ -124,7 +128,7 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """戦闘離脱"""
 
     # PT単位効果付与
-    di.ref.pt.set_pt_efx(cmd.item_def.effect_id) # type: ignore
+    di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
     # di.ref.sndmgr.play_se_sustain(SoundID.USEITEM)
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     if cmd.ctx.situation == "battle":
@@ -133,8 +137,8 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
     else:
         yield [
             "パーティは次のエンカウント時に",
-            f"{cmd.item_def.name}の効果で戦闘を回避します", # type: ignore
-            f"一度エンカウントすると{cmd.item_def.name}の効果は消失します", # type: ignore
+            f"{cmd.item_def.name}の効果で戦闘を回避します",  # type: ignore
+            f"一度エンカウントすると{cmd.item_def.name}の効果は消失します",  # type: ignore
         ]
 
     # キー待ち
@@ -145,15 +149,15 @@ def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """マイナス選択肢でダイス振り直し"""
 
     # ファーストメッセージ
-    yield [f"{cmd.item_def.name} を 使用した", " "] # type: ignore
+    yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
     # PT単位効果付与
-    di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value)) # type: ignore
+    di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value))  # type: ignore
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [
         "次に発生するランダムイベントの候補から",
-        f"{upper_int(int(cmd.item_def.effect_value))}個のマイナス選択肢を除外します", # type: ignore
-        f"一度実行すると{cmd.item_def.name}の効果は消失します", # type: ignore
+        f"{upper_int(int(cmd.item_def.effect_value))}個のマイナス選択肢を除外します",  # type: ignore
+        f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
     # キー待ち
@@ -164,15 +168,15 @@ def dice_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """ダイスロール時のダイスをプラス"""
 
     # ファーストメッセージ
-    yield [f"{cmd.item_def.name} を 使用した", " "] # type: ignore
+    yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
     # PT単位効果付与
-    di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value)) # type: ignore
+    di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value))  # type: ignore
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [
         "次に行うダイスロール時に、一度だけ",
-        f"ダイスを{upper_int(int(cmd.item_def.effect_value))}個追加します", # type: ignore
-        f"一度実行すると{cmd.item_def.name}の効果は消失します", # type: ignore
+        f"ダイスを{upper_int(int(cmd.item_def.effect_value))}個追加します",  # type: ignore
+        f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
     # キー待ち
@@ -183,10 +187,10 @@ def food_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """食糧を追加"""
 
     # ファーストメッセージ
-    yield [f"{cmd.item_def.name} を 使用した", " "] # type: ignore
+    yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
     # PT単位効果付与
-    val = int(cmd.item_def.effect_value) # type: ignore
+    val = int(cmd.item_def.effect_value)  # type: ignore
     di.ref.pt.earn_foods(val)
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [f"食糧が{val}増えた！"]

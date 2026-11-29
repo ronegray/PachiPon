@@ -4,17 +4,11 @@
 
 import logging
 import pyxel as px
-from gameutils.lib import (
-    Menu,
-    Window,
-    ExecResult,
-    RsltPush,
-    RsltDiscard,
-)
+from gameutils.lib.window.window_base import Menu, Window, ExecResult, RsltPush, RsltDiscard
 import service_locater as di
-from entity import EntityContext
-from item import ItemPool, StackPool
-from command import CommandPackage
+from entity.entity_context import EntityContext
+from item.item_pool import ItemPool, StackPool
+from command.command_base import CommandPackage
 
 
 # ロギング設定
@@ -66,13 +60,13 @@ class MenuField(Menu):
 
     def show_status(self):
         """ステータスメニューを開く"""
-        from menu import MenuStatus
+        from menu.menu_status import MenuStatus
 
         return RsltPush(MenuStatus, self)
 
     def select_item_category(self):
         """アイテム表示メニューを開く"""
-        from menu import MenuSelectItemCategory
+        from menu.menu_item import MenuSelectItemCategory
 
         return RsltPush(
             MenuSelectItemCategory,
@@ -85,13 +79,13 @@ class MenuField(Menu):
     def equip_item(self):
         """装備選択メニューを開く"""
         print("equip_item")
-        from menu import MenuSelectEquipSlot
+        from menu.menu_equip import MenuSelectEquipSlot
 
         return RsltPush(MenuSelectEquipSlot, self)
 
     def select_skill(self):
         """スキル選択メニューを開く"""
-        from menu import MenuSelectSkillField
+        from menu.menu_skill import MenuSelectSkillField
 
         return RsltPush(
             MenuSelectSkillField,

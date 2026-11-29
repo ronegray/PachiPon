@@ -4,7 +4,7 @@ scene系基底クラスおよびシーンスタックマネージャ
 
 from abc import ABC, abstractmethod
 from typing import Literal
-from gameutils.lib.window import WindowManager
+from gameutils.lib.window.window_manager import WindowManager
 
 
 SITUATION = Literal["field", "battle", "system"]
@@ -21,12 +21,9 @@ class BaseScene(ABC):
 
     def load_bgm(self) -> None:
         """シーン切替時のBGMロード"""
-        pass
 
     @abstractmethod
-    def update(self) -> None:
-        ...
+    def update(self) -> None: ...
 
     @abstractmethod
-    def draw(self) -> None:
-        ...
+    def draw(self) -> None: ...

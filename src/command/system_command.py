@@ -8,13 +8,13 @@ import logging
 from typing import Generator
 import pyxel as px
 import service_locater as di
-from gameutils.base import is_pressed
+from gameutils.base.input.input_system import is_pressed
 from const import SoundID, FOOD_UNITS, APP_FPS
 from helper import diceroll
-from event import EventID
+from event.event_protocol import EventID
 from field_map import PointPlaceType, EventPoint
-from item import ItemState
-from . import CommandBaseSequence, SeqSubCmd, effect_command as efx_cmd
+from command.command_base import CommandBaseSequence, SeqSubCmd
+import command.effect_command as efx_cmd
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -53,6 +53,8 @@ class KickEvent(CommandBaseSequence):
         effect = di.ref.efxdice
         roll_frames = 60
         yield ["何が起こるか", "　おたのしみ！"]
+        save_windowmode = self.display_info.target.window_mode
+        self.display_info.target.window_mode = "hold"
         effect.start(dices, roll_frames, final_value)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
@@ -61,6 +63,7 @@ class KickEvent(CommandBaseSequence):
             effect.update()
             self.display_info.graphic_command = effect.get_draw_commands()
             yield [SeqSubCmd.WAIT, 0]
+        self.display_info.target.window_mode = save_windowmode
         yield [f"出た目は・・・　{effect.total}"]
 
         yield from self.wait_finish()
@@ -131,7 +134,7 @@ class PartyDefeated(CommandBaseSequence):
         # 全滅BGM再生
         di.ref.sndmgr.request_bgm("defeat")
         messages = [
-            ["やられたョ！", "　　♰ 全員　死亡 ♰ "],
+            ["やられたョ！", "　　＋ 全員　死亡 ＋ "],
             [SeqSubCmd.WAIT, 3],
             ["", "・・・慌てる事はありません"],
             [SeqSubCmd.WAIT, 2],
@@ -161,7 +164,7 @@ class PartyDefeated(CommandBaseSequence):
         di.ref.pt.spend_gold(offering_golds)
 
         # イベントポイントの待機化
-        penalty_turns = max(1, int(di.ref.pt.average_level // 10))
+        penalty_turns = max(3, int(di.ref.pt.average_level // 10))
         di.ref.map.defeated_penalty(penalty_turns)
 
         yield from self.wait_finish()
@@ -181,13 +184,12 @@ class ShopPurchase(CommandBaseSequence):
     """ショップ購入対応（スタック／インスタンス共用）"""
 
     def _sequence(self) -> Generator[list, None, None]:
-
         pt = self.kwargs["party"]
         item_def = self.kwargs["item_def"]
         func_add_pool = self.kwargs["func_add_pool"]
 
         eventpoint = pt.get_current_point()
-        
+
         # 所持金チェック
         if pt._pt_golds >= item_def.price:
             match eventpoint.point_type:
@@ -202,7 +204,7 @@ class ShopPurchase(CommandBaseSequence):
 
             # 購入処理
             pt.spend_gold(item_def.price)
-            func_add_pool(item_def.def_id, ItemState.BAG)
+            func_add_pool(item_def.def_id)
 
         else:
             match eventpoint.point_type:

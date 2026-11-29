@@ -5,17 +5,18 @@
 - 判定対象操作に対するキーの入力チェック
 - 設定の保存・呼び出し
 """
+
 from dataclasses import dataclass, field
 import pyxel as px
-from gameutils import (
-    ResourcePath,
+from gameutils.input_protocol import (
     INPUT_MODE,
     TARGET_DEVICE,
     ACTION_NAME,
     is_action_name,
     InputHandler,
 )
-from ..file import check_file, write_json, read_json
+from gameutils.libconfig import ResourcePath
+from gameutils.base.file.file_system import check_file, write_json, read_json
 
 
 # 入力関連定数
@@ -232,7 +233,9 @@ _bindings_pad: dict[str, list[KeyBinding]] = {}
 _bindings_kbd: dict[str, list[KeyBinding]] = {}
 
 
-def _resolve_bind_map(bind_target: TARGET_DEVICE, loaded_data: dict | None) -> dict[ACTION_NAME, list]:
+def _resolve_bind_map(
+    bind_target: TARGET_DEVICE, loaded_data: dict | None
+) -> dict[ACTION_NAME, list]:
     """デフォルト値とロード済みJSON(あれば)をマージした定義データを返す
 
     loaded_data が None の場合は素のデフォルト定義を返す。
@@ -279,7 +282,9 @@ def keybind(
                 return False
             target_bindings = _bindings_kbd
 
-    target_bindings.setdefault(action_name, []).append(KeyBinding(code=key_code, input_sign=input_sign))
+    target_bindings.setdefault(action_name, []).append(
+        KeyBinding(code=key_code, input_sign=input_sign)
+    )
     return True
 
 
@@ -458,7 +463,7 @@ def _generate_handler(key_code: int, input_sign: int = 1) -> InputHandler:
         )
 
 
-def save_config():
+def save_keyconfig():
     """jsonファイルとして設定を保存"""
     key_config_data = {"pad": get_keymap("pad"), "kbd": get_keymap("kbd")}
     path = check_file(ResourcePath.CONFIG_KEYS, "w")

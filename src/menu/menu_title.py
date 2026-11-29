@@ -3,12 +3,8 @@
 """
 
 import logging
-from gameutils.lib import (
-    Menu,
-    WindowAction,
-    ExecResult,
-    RsltContinue,
-)
+from gameutils.lib.window.window_base import Menu, ExecResult, RsltContinue
+from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
 
 # ロギング設定

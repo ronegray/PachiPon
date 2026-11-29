@@ -5,17 +5,18 @@
 import logging
 import sys
 from random import choice
-from typing import Generator, Callable
+from typing import Generator, Callable, Collection
 import pyxel as px
 import service_locater as di
-from gameutils.lib import WindowAction, Menu, Window, MENU_WINDOW_TYPE
+from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
 from helper import diceroll, upper_int_spaced, format_leftright
 from flag import FlagID
-from item import ItemID
-from event import Event, EventID, EventType
+from item.item_protocol import ItemID
+from event.event_protocol import Event, EventID, EventType
 from field_map import EventPoint
-from . import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
+from command.command_base import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -45,6 +46,7 @@ class PlayEvent(CommandBaseEntity):
         """メッセージ処理"""
         for msg in self.event.event_messages:
             yield [msg]
+
 
 #     # good
 
@@ -88,7 +90,11 @@ def increase_food(cmd: PlayEvent) -> Generator[list, None, None]:
 
 
 def flag_event_flow(
-    cmd: PlayEvent, flag: FlagID, item_id: ItemID, requires: list[FlagID] = [], recover_func: Callable | None = None
+    cmd: PlayEvent,
+    flag: FlagID,
+    item_id: ItemID,
+    requires: Collection[FlagID] = (),
+    recover_func: Callable | None = None,
 ) -> Generator[list, None, None]:
     """フラグイベント処理フロー"""
     condition = False
@@ -110,8 +116,8 @@ def flag_event_flow(
         di.ref.flgmgr.set_flag(flag)
         yield [f"{item_def.name}を手に入れた"]
     else:
-        item_def_a = di.ref.itemrps.get_def(ItemID[requires[0].name])
-        item_def_b = di.ref.itemrps.get_def(ItemID[requires[1].name])
+        item_def_a = di.ref.itemrps.get_def(ItemID[next(iter(requires)).name])
+        item_def_b = di.ref.itemrps.get_def(ItemID[next(iter(requires)).name])
         yield [f"{item_def_a.name}と{item_def_b.name}を", "手に入れたのち、再び訪れるがよい"]
 
 
@@ -173,7 +179,9 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         # さよならメンバー選択メニュー
         pos_x, pos_y = 128, 136
         menu_width = 104
-        menu_select_ally = Menu("basic", pos_x, pos_y, self.menu_shape, self.target_list, menu_width)
+        menu_select_ally = Menu(
+            "basic", pos_x, pos_y, self.menu_shape, self.target_list, menu_width
+        )
         menu_select_ally.cursor_row_offset = 2
         # サブウインドウ生成
         self.build_subwindow()
@@ -236,15 +244,19 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         status_lines = f"{param.name}"
         status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
         status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
-        status_lines += f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        status_lines += f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        status_lines += (
+            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+        )
+        status_lines += (
+            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        )
         status_lines += f"\n筋　力： {
-                format_leftright(
-                    upper_int_spaced(member.strength, 3),
-                    f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                    18,
-                )
-            }"
+            format_leftright(
+                upper_int_spaced(member.strength, 3),
+                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+                18,
+            )
+        }"
         status_lines += f"\n魔　力： {
             format_leftright(
                 upper_int_spaced(member.arcane, 3),
@@ -278,15 +290,21 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
 
 
 def flgevent2_d(self) -> Generator[list, None, None]:
-    yield from flag_event_flow(self, FlagID.DRAGONFANG, ItemID.DRAGONFANG, [FlagID.JADEEYE, FlagID.CROSS])
+    yield from flag_event_flow(
+        self, FlagID.DRAGONFANG, ItemID.DRAGONFANG, [FlagID.JADEEYE, FlagID.CROSS]
+    )
 
 
 def flgevent2_e(self) -> Generator[list, None, None]:
-    yield from flag_event_flow(self, FlagID.TARISMAN, ItemID.TARISMAN, [FlagID.CRYSTALROD, FlagID.CROSS])
+    yield from flag_event_flow(
+        self, FlagID.TARISMAN, ItemID.TARISMAN, [FlagID.CRYSTALROD, FlagID.CROSS]
+    )
 
 
 def flgevent2_f(self) -> Generator[list, None, None]:
-    yield from flag_event_flow(self, FlagID.HOLYSHROUD, ItemID.HOLYSHROUD, [FlagID.CRYSTALROD, FlagID.JADEEYE])
+    yield from flag_event_flow(
+        self, FlagID.HOLYSHROUD, ItemID.HOLYSHROUD, [FlagID.CRYSTALROD, FlagID.JADEEYE]
+    )
 
 
 def get_hipotion(cmd: PlayEvent) -> Generator[list, None, None]:
@@ -299,7 +317,11 @@ def get_hipotion(cmd: PlayEvent) -> Generator[list, None, None]:
 
 def flgevent3_g(cmd) -> Generator[list, None, None]:
     yield from flag_event_flow(
-        cmd, FlagID.SACREDWEAPON, ItemID.SACREDWEAPON, [FlagID.DRAGONFANG, FlagID.TARISMAN], sacred_field
+        cmd,
+        FlagID.SACREDWEAPON,
+        ItemID.SACREDWEAPON,
+        [FlagID.DRAGONFANG, FlagID.TARISMAN],
+        sacred_field,
     )
 
 
@@ -327,7 +349,6 @@ def holy_field(cmd: PlayEvent) -> Generator[list, None, None]:
 
 def get_item_flow(cmd: PlayEvent, item_id_list: list[ItemID]) -> Generator[list, None, None]:
     """装備品ランダム獲得イベントフロー"""
-    yield from cmd.play_event_message()
     item_idx = diceroll(cmd.event.event_value) - cmd.event.event_value
     get_item_id = item_id_list[item_idx]
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.ITEM_GET]
@@ -431,7 +452,9 @@ def lost_hipotion(cmd: PlayEvent) -> Generator[list, None, None]:
     yield from lost_bottle(cmd, [ItemID.HIHEALPOT, ItemID.HIMAGICPOT])
 
 
-def start_battle(cmd: PlayEvent, enemy_count: int, enemy_id: str, after_event=None) -> Generator[list, None, None]:
+def start_battle(
+    cmd: PlayEvent, enemy_count: int, enemy_id: str, after_event=None
+) -> Generator[list, None, None]:
     """固定バトルシーン遷移"""
     yield from cmd.wait_finish()
     di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
@@ -477,7 +500,7 @@ def grail(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_GRAIL)
+    yield from start_battle(cmd, 1, "TOAD", GET_GRAIL)
 
 
 def satan(cmd: PlayEvent) -> Generator[list, None, None]:
@@ -551,4 +574,3 @@ class SAVE_THE_PLANET(PlayEvent):
     def _sequence(self) -> Generator[list, None, None]:
         di.ref.scnmgr.change_scene("ending")
         yield [SeqSubCmd.WAIT, 0]
-

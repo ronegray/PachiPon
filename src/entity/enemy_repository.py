@@ -5,9 +5,9 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetID, AssetMap
-from . import GuardType, WeakType, ActionPattern, EnemySize
+from entity.entity_param import GuardType, WeakType, ActionPattern, EnemySize
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -60,7 +60,8 @@ class EnemyRepository:
                 "guardtype": getattr(GuardType, params.get("guardtype", "NONE")),
                 "weaktype": weaktype_overlap,
                 "action_pattern": [
-                    getattr(ActionPattern, str(action).upper()) for action in params.get("action_pattern", [])
+                    getattr(ActionPattern, str(action).upper())
+                    for action in params.get("action_pattern", [])
                 ],
                 "skills": params.get("skills", []),
             }

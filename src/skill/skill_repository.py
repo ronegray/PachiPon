@@ -5,7 +5,7 @@
 """
 
 import logging
-from gameutils.base import check_file, read_json
+from gameutils.base.file.file_system import check_file, read_json
 from .skill_protocol import SkillID, SkillDef, SkillType, SkillTargetType
 from assets.asset_map import AssetID, AssetMap
 
@@ -50,7 +50,6 @@ class SkillRepository:
                 )
             else:
                 print(f"Warning: EffectID.{efx_name} is not defined in EffectID enum.")
-        pass
 
     @classmethod
     def get_def(cls, def_id: SkillID) -> SkillDef | None:

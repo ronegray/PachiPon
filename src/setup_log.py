@@ -20,6 +20,5 @@ def setup_logging(log_level: int):
         handlers=[
             logging.FileHandler(LOG_FILENAME, encoding="utf-8"),  # ファイル出力
             logging.StreamHandler(),  # コンソール出力
-
         ],
     )

@@ -6,7 +6,7 @@ Pyxelアプリケーション本体モジュール
 
 import logging
 import pyxel as px
-from gameutils.lib import WindowSEHandler
+from gameutils.lib.window.window_base import WindowSEHandler
 from config import CONF_DISP_SIZE
 from const import APP_WIDTH, APP_HEIGHT, APP_TITLE, APP_FPS
 import service_locater as di

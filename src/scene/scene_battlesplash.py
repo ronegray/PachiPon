@@ -5,9 +5,9 @@
 
 import pyxel as px
 import service_locater as di
-from . import BaseScene
-from gameutils.base import is_pressed
-from gameutils.lib import Window
+from scene.scene_base import BaseScene
+from gameutils.base.input.input_system import is_pressed
+from gameutils.lib.window.window_base import Window
 from command.effect_command import CommonEffectWrapper, efx_encount_splash
 
 

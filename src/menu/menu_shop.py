@@ -6,7 +6,7 @@ import logging
 import pyxel as px
 from const import SoundID
 import service_locater as di
-from gameutils.lib import (
+from gameutils.lib.window.window_base import (
     Window,
     Menu,
     MenuYesNo,
@@ -16,8 +16,8 @@ from gameutils.lib import (
     RsltDiscard,
 )
 from helper import upper_int_spaced, format_leftright
-from item import ItemType, ItemState
-from entity import Party
+from item.item_protocol import ItemType, ItemState
+from entity.party import Party
 from field_map import PointPlaceType
 import command.system_command as s_cmd
 
@@ -118,8 +118,7 @@ class MenuItemBase(Menu):
         self.windows["sub"].update_row_max(6)
         self.set_description_string()
 
-    def generate_item_list(self):
-        ...
+    def generate_item_list(self): ...
 
     def change_target_item(self):
         """選択アイテムを示す内部情報の変更"""
@@ -132,8 +131,7 @@ class MenuItemBase(Menu):
         self.menu_shape[1] = len(self.menu_items)
         self.cursor_position = [0, 0]
 
-    def get_item_desc(self) -> list[str]:
-        ...
+    def get_item_desc(self) -> list[str]: ...
 
     def set_description_string(self):
         """詳細ウインドウに表示する文字列を設定"""
@@ -227,7 +225,9 @@ class MenuBuyConsume(MenuItemBase):
         tmp_item_list = [
             [
                 {
-                    "id": format_leftright(item_def.name, f"　{upper_int_spaced(item_def.price, 6)}Ｇ", 34),
+                    "id": format_leftright(
+                        item_def.name, f"　{upper_int_spaced(item_def.price, 6)}Ｇ", 34
+                    ),
                     "action": "none",
                     "args": [item_def],
                 }
@@ -237,7 +237,8 @@ class MenuBuyConsume(MenuItemBase):
         ]
         self.inventory_count = len(tmp_item_list)
         self.item_list = [
-            tmp_item_list[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+            tmp_item_list[i : i + self._list_rows]
+            for i in range(0, self.inventory_count, self._list_rows)
         ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -287,7 +288,9 @@ class MenuBuyFoods(MenuItemBase):
         selected_item = self.menu_items[pos_y][pos_x]
         logger.info(selected_item)
 
-        cmd = s_cmd.PurchaseFoods(self.message_window, party=self.pt, price=selected_item.action_args[0])
+        cmd = s_cmd.PurchaseFoods(
+            self.message_window, party=self.pt, price=selected_item.action_args[0]
+        )
         di.ref.cmdmgr.push_command(cmd)
         return RsltContinue()
 
@@ -305,7 +308,9 @@ class MenuBuyEquips(MenuItemBase):
         tmp_item_list = [
             [
                 {
-                    "id": format_leftright(item_def.name, f"　{upper_int_spaced(item_def.price, 6)}Ｇ", 34),
+                    "id": format_leftright(
+                        item_def.name, f"　{upper_int_spaced(item_def.price, 6)}Ｇ", 34
+                    ),
                     "action": "none",
                     "args": [item_def],
                 }
@@ -316,7 +321,8 @@ class MenuBuyEquips(MenuItemBase):
 
         self.inventory_count = len(tmp_item_list)
         self.item_list = [
-            tmp_item_list[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+            tmp_item_list[i : i + self._list_rows]
+            for i in range(0, self.inventory_count, self._list_rows)
         ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -400,7 +406,8 @@ class MenuSellItems(MenuItemBase):
             self.item_list = [[[{"id": "該当なし", "action": "None", "args": [None, None, None]}]]]
         else:
             self.item_list = [
-                filteredlist[i : i + self._list_rows] for i in range(0, self.inventory_count, self._list_rows)
+                filteredlist[i : i + self._list_rows]
+                for i in range(0, self.inventory_count, self._list_rows)
             ]
 
         # ページインデックスが範囲外にならないよう補正
@@ -430,7 +437,6 @@ class MenuSellItems(MenuItemBase):
         """売却後のメニュー項目更新用"""
         self.generate_item_list()
         self.build_menu_items(self.item_list[self.itemlist_index])
-        pass
 
     def individual_update(self):
         """Yes選択時は売却処理呼び出し"""
@@ -445,7 +451,7 @@ class MenuSellItems(MenuItemBase):
                 pool_item=di.ref.pl_item,
             )
             di.ref.cmdmgr.push_command(cmd)
-            di.ref.cmdmgr.set_on_empty(self.update_menu)
+            di.ref.cmdmgr.set_on_empty([self.update_menu])
             self.ans["answer"] = None
             return
 
@@ -475,9 +481,7 @@ class MenuSellItems(MenuItemBase):
                 ]
             case PointPlaceType.VILLAGE:
                 ask_message = [
-                    f"そうじゃなあ、{
-                        upper_int_spaced(selected_item.action_args[2], 6)
-                    }Ｇ",
+                    f"そうじゃなあ、{upper_int_spaced(selected_item.action_args[2], 6)}Ｇ",
                     "　なら買うてやろう",
                 ]
         return RsltPush(

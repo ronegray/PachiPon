@@ -15,11 +15,13 @@ from typing import Generator, cast
 from random import choice
 from const import SoundID
 from helper import upper_int, diceroll
-from entity import Enemy, EntityBase, Character
-from skill import DebuffType, SkillDef, SkillID
-from item import ItemDef
+from entity.character import Character
+from entity.enemy import Enemy
+from entity.entity_base import EntityBase
+from skill.skill_protocol import DebuffType, SkillDef, SkillID
+from item.item_protocol import ItemDef
 import service_locater as di
-from . import SeqSubCmd, CommandBaseAction
+from command.command_base import SeqSubCmd, CommandBaseAction
 from .effect_command import (
     efx_diceroll,
     efx_physical_attack,
@@ -263,7 +265,9 @@ class CastSpellBattle(CommandBaseBattle):
 
         return True
 
-    def damage_spell(self, actor: EntityBase, skill_def: SkillDef, target: EntityBase) -> Generator[list, None, bool]:
+    def damage_spell(
+        self, actor: EntityBase, skill_def: SkillDef, target: EntityBase
+    ) -> Generator[list, None, bool]:
         """スペルダメージ関連共通処理"""
         damage = int(
             (actor.damageroll_skill(skill_def) - target.suppress_damage_skill())
@@ -279,7 +283,9 @@ class CastSpellBattle(CommandBaseBattle):
         yield from self.apply_damage(target, damage)
         return True
 
-    def recover_spell(self, actor: EntityBase, skill_def: SkillDef, target: EntityBase) -> Generator[list, None, None]:
+    def recover_spell(
+        self, actor: EntityBase, skill_def: SkillDef, target: EntityBase
+    ) -> Generator[list, None, None]:
         """スペル回復関連共通処理"""
         healing = actor.damageroll_skill(skill_def)
 

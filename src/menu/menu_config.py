@@ -15,24 +15,18 @@ from config import (
     ASSIGNABLE_KEY_ACTIONS,
     KEYCODE_UNASSIGNABLE,
 )
-from gameutils.base import (
-    BGM_CHANNELS,
-    SE_INSTANT_CH,
-    SE_SUSTAIN_CH,
-    listener,
-    keybind,
-    unbind_action,
-)
-from gameutils.lib import (
+from gameutils.base.input.input_system import listener, keybind, unbind_action, save_keyconfig
+from gameutils.base.sound.sound_manager import BGM_CHANNELS, SE_INSTANT_CH, SE_SUSTAIN_CH
+from gameutils.lib.window.window_base import (
     Window,
     Menu,
     MenuYesNo,
     MENU_ITEM_LIST,
-    WindowAction,
     ExecResult,
     RsltPush,
     RsltPop,
 )
+from gameutils.lib.window.window_protocol import WindowAction
 
 
 # ロギング設定
@@ -145,8 +139,8 @@ class MenuConfigVolume(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -193,8 +187,8 @@ class MenuConfigDisplaySize(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -235,8 +229,8 @@ class MenuConfigTextSpeed(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -258,10 +252,7 @@ class MenuConfigTextSpeed(Menu):
 
 
 class MenuAssignKey(Menu):
-    ...
-
     def __init__(self, x: int, y: int, build_config_info: Callable):
-
         self.build_config_info = build_config_info
         item_list = self.build_config_info()
         row_offset = 2
@@ -302,6 +293,7 @@ class MenuAssignKey(Menu):
                 items = self.build_config_info()
                 self.build_menu_items(items)
                 self.is_keylisten = False
+                save_keyconfig()
             return WindowAction.CONTINUE
 
         """キー入力に応じたカーソル移動とインデックス制御"""

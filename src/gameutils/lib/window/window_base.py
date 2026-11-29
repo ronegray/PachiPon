@@ -17,10 +17,18 @@ from dataclasses import dataclass, field
 from typing import Callable, Any
 from itertools import zip_longest
 import pyxel as px
-from ...base import check_file, read_json, FONT_SIZE_NAME, FontManager
-from . import WINDOW_MODE, MENU_WINDOW_TYPE, WindowAction, SE_CHANNEL
+from gameutils.base.file.file_system import check_file, read_json
+from gameutils.base.text.text_manager import FontManager
+from gameutils.base.text.text_protocol import FONT_SIZE_NAME
+from gameutils.lib.window.window_protocol import (
+    WINDOW_MODE,
+    MENU_WINDOW_TYPE,
+    WindowAction,
+    SE_CHANNEL,
+)
 from ._wrapper_input import WindowInputWrapper, set_default_pyxel_input
-from gameutils import ResourcePath, InputHandler, INPUT_MODE
+from gameutils.input_protocol import InputHandler, INPUT_MODE
+from gameutils.libconfig import ResourcePath
 
 
 class WindowInputHandler:
@@ -40,6 +48,7 @@ class WindowInputHandler:
         呼び出し元（input_wiring.py等）が何を渡すか（input_system経由か、
         別のモック実装か）を本クラスは関知しない。
         """
+
         def default_handler_hold(mode: INPUT_MODE = "hold") -> bool:
             return False
 
@@ -292,7 +301,6 @@ class Window:
                 col=col,
                 font=self.font,
             )
-        return
 
     def set_message(self, message_text: list[str]) -> None:
         if self.window_mode == "menu":
@@ -327,7 +335,6 @@ class Window:
                     px.COLOR_WHITE,
                     font=self.font,
                 )
-        return
 
     def clear_message(self):
         self.message_list.clear()
@@ -347,8 +354,6 @@ class ExecResult:
     """exec_menuの戻り値基底クラス
     具象実装も本ファイルにて後述
     """
-
-    ...
 
 
 type MENU_ITEM_LIST = list[list[dict[str, Any]]]
@@ -465,7 +470,9 @@ class Menu:
         framesize = Window._chip_size * 2  # 左右または上下の枠サイズ合計
         # --- 幅(X座標)の計算と保持 ---
         offset_cursor = Window._chip_size + (Window._chip_size // 4)  # カーソルサイズ、文字との余白
-        offset_sepalete_col = 2 if self.font is None else self.font.text_width(" ") // 2  # 項目間余白
+        offset_sepalete_col = (
+            2 if self.font is None else self.font.text_width(" ") // 2
+        )  # 項目間余白
 
         # 文字列／カーソル表示用のpixelアドレスキャッシュ初期化
         self.column_x_pos = []
@@ -540,7 +547,6 @@ class Menu:
         """メニュー個別のupdateフレーム処理内容
         ※結果でupdateを抜けたい場合はupdateをオーバーライドする事
         """
-        pass
 
     def move_cursor(self) -> bool:
         """キー入力に応じたカーソル移動とインデックス制御"""
@@ -558,8 +564,7 @@ class Menu:
             return True
         return False
 
-    def exec_menu(self) -> ExecResult:
-        ...
+    def exec_menu(self) -> ExecResult: ...
 
     def draw(self):
         """描画"""
@@ -573,11 +578,12 @@ class Menu:
         """メニュー項目文字表示"""
         for row_idx, row in enumerate(self.menu_items):
             for col_idx, item in enumerate(row):
-                text_x = self.windows["main"].x + self.column_x_pos[col_idx] + Window._chip_size  # カーソルの右隣
+                text_x = (
+                    self.windows["main"].x + self.column_x_pos[col_idx] + Window._chip_size
+                )  # カーソルの右隣
                 text_y = self.windows["main"].y + self.row_y_pos[row_idx]
                 px.text(text_x, text_y, item.item_label, px.COLOR_WHITE, self.font)
         self.draw_cursor()
-
 
     def draw_cursor(self):
         """メニューカーソル表示"""
@@ -613,22 +619,16 @@ class RsltPop(ExecResult):
 class RsltDiscard(ExecResult):
     """exec_menu後にメニュースタックをクリアする時"""
 
-    pass
-
 
 @dataclass
 class RsltContinue(ExecResult):
     """そのまま続ける時"""
-
-    pass
 
 
 class RsltReplace(RsltPush):
     """exec_menu内で自身をPOP後次のメニューをpushする時
     マネージャ側でpop後pushの値を使って処理
     """
-
-    ...
 
 
 class MenuYesNo(Menu):
@@ -638,7 +638,10 @@ class MenuYesNo(Menu):
         # 戻り値搬送用
         self.ans: dict[str, bool] = ans
         # メッセージ用ウインドウの生成
-        msg_h = int((px.ceil(len(msg) * FontManager.get_fontdata("basic").height / 8)) * 8) + Window._chip_size * 2
+        msg_h = (
+            int((px.ceil(len(msg) * FontManager.get_fontdata("basic").height / 8)) * 8)
+            + Window._chip_size * 2
+        )
         message_pos = (0, px.height // 2 - msg_h // 2)
         message_size = (px.width, msg_h)
         self.message_window = Window("basic", *message_pos, *message_size, "once")
