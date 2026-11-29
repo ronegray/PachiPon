@@ -60,7 +60,8 @@ class EnemyRepository:
                 "guardtype": getattr(GuardType, params.get("guardtype", "NONE")),
                 "weaktype": weaktype_overlap,
                 "action_pattern": [
-                    getattr(ActionPattern, str(action).upper()) for action in params.get("action_pattern", [])
+                    getattr(ActionPattern, str(action).upper())
+                    for action in params.get("action_pattern", [])
                 ],
                 "skills": params.get("skills", []),
             }

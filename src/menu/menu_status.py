@@ -58,15 +58,19 @@ class MenuStatus(Menu):
         status_lines = f"{param.name}"
         status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
         status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
-        status_lines += f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        status_lines += f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        status_lines += (
+            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+        )
+        status_lines += (
+            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        )
         status_lines += f"\n筋　力： {
-                format_leftright(
-                    upper_int_spaced(member.strength, 3),
-                    f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                    18,
-                )
-            }"
+            format_leftright(
+                upper_int_spaced(member.strength, 3),
+                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+                18,
+            )
+        }"
         status_lines += f"\n魔　力： {
             format_leftright(
                 upper_int_spaced(member.arcane, 3),

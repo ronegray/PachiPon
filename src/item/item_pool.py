@@ -65,7 +65,9 @@ class ItemPool:
 
     def get_by_category(self, item_category: ItemID) -> dict[int, PoolEntry]:
         """指定したカテゴリ（アイテム種）のアイテムリストを取得する"""
-        return {uqid: pe for uqid, pe in self._items.items() if pe.ins.param.def_id == item_category}
+        return {
+            uqid: pe for uqid, pe in self._items.items() if pe.ins.param.def_id == item_category
+        }
 
     def save_item(self) -> dict:
         """セーブデータに保存するパラメタを辞書形式で返す"""

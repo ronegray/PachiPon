@@ -81,8 +81,8 @@ class SceneBaseSavedata(BaseScene):
                 charimg_size,
             )
 
-        turn = f"ターン：{upper_int_spaced(dat["pt"]["turns"], 4)}"
-        point = f"現在地：{di.ref.map.get_point(dat["pt"]["point"]).name}"  # type: ignore
+        turn = f"ターン：{upper_int_spaced(dat['pt']['turns'], 4)}"
+        point = f"現在地：{di.ref.map.get_point(dat['pt']['point']).name}"  # type: ignore
         str_line[2] = "　" * 9 + turn + "　　" + point
 
         self.savedatas[slot]["img"] = img
@@ -202,7 +202,6 @@ class SceneBaseSavedata(BaseScene):
             *self._img_cursor,
             colkey=px.COLOR_BLACK,
         )
-        return
 
 
 class SceneDataLoad(SceneBaseSavedata):
@@ -231,12 +230,13 @@ class SceneDataLoad(SceneBaseSavedata):
 
     def manupilate_data(self, savedata: dict):
         """データロード"""
+        # 積み残しコマンド情報のクリア
         di.ref.cmdmgr.clear_commands()
+        # アイテムデータの復旧
         di.ref.pl_stack.load_stack(savedata["pl_stack"], savedata.get("ver", 0))
         print(di.ref.pl_stack._stacks)
         di.ref.pl_item.load_item(savedata["pl_item"])
         print(di.ref.pl_item._items)
-
         # マップデータの初期化
         map = MapGraph()
         di.register(di.ServiceKey.MAPGRAPH, map)
@@ -277,6 +277,9 @@ class SceneDataLoad(SceneBaseSavedata):
         # イベントポイント状態の反映
         di.ref.map.load_event(savedata["events"])
 
+        # フラグデータの復旧
+        di.ref.flgmgr.load_flags(savedata.get("flags", []))
+
 
 class SceneDataSave(SceneBaseSavedata):
     _handle_autosave = False  # オートセーブスロットを見せない
@@ -304,6 +307,7 @@ class SceneDataSave(SceneBaseSavedata):
         savedatas["ver"] = 1
         savedatas["savetime"] = datetime.now().strftime("%Y/%m/%d %H:%M:%S.%f")[:-4]
         savedatas["events"] = di.ref.map.save_event()
+        savedatas["flags"] = di.ref.flgmgr.save_flags()
         savedatas["pt"] = di.ref.pt.save_party()
         savedatas["chars"] = {
             str(mem.chara_id): mem.save_character() for mem in di.ref.pt.get_allmember()

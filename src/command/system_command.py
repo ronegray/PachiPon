@@ -134,7 +134,7 @@ class PartyDefeated(CommandBaseSequence):
         # 全滅BGM再生
         di.ref.sndmgr.request_bgm("defeat")
         messages = [
-            ["やられたョ！", "　　♰ 全員　死亡 ♰ "],
+            ["やられたョ！", "　　＋ 全員　死亡 ＋ "],
             [SeqSubCmd.WAIT, 3],
             ["", "・・・慌てる事はありません"],
             [SeqSubCmd.WAIT, 2],
@@ -164,7 +164,7 @@ class PartyDefeated(CommandBaseSequence):
         di.ref.pt.spend_gold(offering_golds)
 
         # イベントポイントの待機化
-        penalty_turns = max(1, int(di.ref.pt.average_level // 10))
+        penalty_turns = max(3, int(di.ref.pt.average_level // 10))
         di.ref.map.defeated_penalty(penalty_turns)
 
         yield from self.wait_finish()

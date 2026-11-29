@@ -61,6 +61,7 @@ class CommandManager:
     def clear_commands(self) -> None:
         """コマンドスタックのクリア"""
         self._commands.clear()
+        self._on_empty = None
 
     def update(self) -> None:
         """スタック最上段のみを1フレーム分進行させる。"""

@@ -88,7 +88,6 @@ class SceneField(BaseScene):
                 format_leftright(val["name"], f"[{val['threshold']:>2}]", 21)
             )
         logger.debug(self.eventpoint_info_window.message_list)
-        return
 
     def load_bgm(self) -> None:
         """BGMロード"""

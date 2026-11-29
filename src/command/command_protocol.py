@@ -33,5 +33,3 @@ class DisplayInfo:
 
 class CommandContext:
     """コンテキストの型ベース用クラス"""
-
-    ...

@@ -36,6 +36,4 @@ class InputHandler(Protocol):
     __call__にデフォルト引数を持つProtocolとして定義する。
     """
 
-    def __call__(self, mode: INPUT_MODE = "once") -> bool:
-        ...
-
+    def __call__(self, mode: INPUT_MODE = "once") -> bool: ...

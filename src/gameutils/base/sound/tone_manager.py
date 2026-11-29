@@ -225,7 +225,9 @@ class ToneManager:
 
         target = ToneManager._tone_params.get(tone_index, None)
         if target is None:
-            ToneManager._tone_params[tone_index] = ToneParam(MODE_WAVETABLE, GAIN_WAVES, BITS_WAVES, [0])
+            ToneManager._tone_params[tone_index] = ToneParam(
+                MODE_WAVETABLE, GAIN_WAVES, BITS_WAVES, [0]
+            )
             target = ToneManager._tone_params[tone_index]
         self._validate_wavetable(target.sample_bits, target.wavetable)
         target.mode = tone_param.get("mode", MODE_WAVETABLE)
@@ -237,6 +239,6 @@ class ToneManager:
         """jsonファイルの書き込み"""
         path = check_file(filename, "w")
         if path is None:
-            raise IOError(f"ファイル出力に失敗しました：{filename}")
+            raise OSError(f"ファイル出力に失敗しました：{filename}")
         tone_data = ToneManager._tone_params[tone_index]
         write_json(path, asdict(tone_data))

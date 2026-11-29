@@ -113,8 +113,7 @@ class MenuItemBase(Menu):
         self.is_push_right: int = 0
         self.change_target_item()
 
-    def generate_item_list(self):
-        ...
+    def generate_item_list(self): ...
 
     def change_target_item(self):
         """選択アイテムを示す内部情報の変更"""
@@ -126,8 +125,7 @@ class MenuItemBase(Menu):
         self.menu_shape[1] = len(self.menu_items)
         self.cursor_position = [0, 0]
 
-    def get_item_desc(self) -> list[str]:
-        ...
+    def get_item_desc(self) -> list[str]: ...
 
     def set_description_string(self):
         """詳細ウインドウに表示する文字列を設定"""

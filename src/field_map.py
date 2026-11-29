@@ -112,7 +112,6 @@ class EventPoint:
                 is_first = False
             else:
                 self.event_list.event_stat[EventID[key]] = EventStat(ev_def["threshold"])
-        pass
 
     def add_route(self, route: Route) -> None:
         """イベントポイントにルートを結合"""

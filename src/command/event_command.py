@@ -5,7 +5,7 @@
 import logging
 import sys
 from random import choice
-from typing import Generator, Callable
+from typing import Generator, Callable, Collection
 import pyxel as px
 import service_locater as di
 from gameutils.lib.window.window_base import Menu, Window
@@ -93,7 +93,7 @@ def flag_event_flow(
     cmd: PlayEvent,
     flag: FlagID,
     item_id: ItemID,
-    requires: list[FlagID] = [],
+    requires: Collection[FlagID] = (),
     recover_func: Callable | None = None,
 ) -> Generator[list, None, None]:
     """フラグイベント処理フロー"""
@@ -116,8 +116,8 @@ def flag_event_flow(
         di.ref.flgmgr.set_flag(flag)
         yield [f"{item_def.name}を手に入れた"]
     else:
-        item_def_a = di.ref.itemrps.get_def(ItemID[requires[0].name])
-        item_def_b = di.ref.itemrps.get_def(ItemID[requires[1].name])
+        item_def_a = di.ref.itemrps.get_def(ItemID[next(iter(requires)).name])
+        item_def_b = di.ref.itemrps.get_def(ItemID[next(iter(requires)).name])
         yield [f"{item_def_a.name}と{item_def_b.name}を", "手に入れたのち、再び訪れるがよい"]
 
 
@@ -251,12 +251,12 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
             f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
         )
         status_lines += f"\n筋　力： {
-                format_leftright(
-                    upper_int_spaced(member.strength, 3),
-                    f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                    18,
-                )
-            }"
+            format_leftright(
+                upper_int_spaced(member.strength, 3),
+                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+                18,
+            )
+        }"
         status_lines += f"\n魔　力： {
             format_leftright(
                 upper_int_spaced(member.arcane, 3),

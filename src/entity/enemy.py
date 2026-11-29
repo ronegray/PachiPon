@@ -1,6 +1,7 @@
 """
 エネミーモジュール
 """
+
 from const import WEAK_SKILL_RATE
 from entity.base_sprite import BaseSprite
 from entity.entity_base import EntityBase

@@ -15,6 +15,7 @@ from field_map import EventPoint
 from command.event_command import PlayEvent, MeetAlly
 from entity.entity_context import EntityContext
 from scene.scene_base import BaseScene
+
 # ロギング設定
 logger = logging.getLogger(__name__)
 
@@ -30,7 +31,9 @@ class SceneFieldEvent(BaseScene):
         self.event_type = event.event_type  # type: ignore
 
         # イベントメッセージウインドウの生成
-        self.message_window = Window("large", 4, APP_HEIGHT // 2 - 4, APP_WIDTH - 8, APP_HEIGHT // 2, "once")
+        self.message_window = Window(
+            "large", 4, APP_HEIGHT // 2 - 4, APP_WIDTH - 8, APP_HEIGHT // 2, "once"
+        )
         self.message_window.update_row_max(6)
 
         # フィールドシーンからイベント情報を取得

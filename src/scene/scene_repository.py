@@ -5,6 +5,7 @@
 
 from typing import Type
 from .scene_protocol import SCENE_NAME
+
 # 個別シーン用モジュール
 from .scene_splash import SceneSplash
 from .scene_title import SceneTitle
@@ -24,23 +25,23 @@ from .scene_savedata import SceneDataLoad, SceneDataSave
 _registry: dict[SCENE_NAME, Type] = {}
 
 _registry["splash"] = SceneSplash
-_registry["title"] =  SceneTitle
-_registry["dataload"] =  SceneDataLoad
-_registry["config"] =  SceneConfig
-_registry["newgame"] =  SceneNameEntry
-_registry["charamake"] =  SceneCharaMake
-_registry["opening"] =  SceneOpening
-_registry["map"] =  SceneField
-_registry["mapevent"] =  SceneFieldEvent
-_registry["shop"] =  SceneShop
-_registry["battlesplash"] =  SceneBattleSplash
-_registry["battle"] =  SceneBattle
-_registry["fixedbattle"] =  SceneFixedBattle
-_registry["battlemenu"] =  SceneBattleMenu
-_registry["afterbattle"] =  SceneAfterBattle
-_registry["datasave"] =  SceneDataSave
-_registry["ending"] =  SceneSplash
+_registry["title"] = SceneTitle
+_registry["dataload"] = SceneDataLoad
+_registry["config"] = SceneConfig
+_registry["newgame"] = SceneNameEntry
+_registry["charamake"] = SceneCharaMake
+_registry["opening"] = SceneOpening
+_registry["map"] = SceneField
+_registry["mapevent"] = SceneFieldEvent
+_registry["shop"] = SceneShop
+_registry["battlesplash"] = SceneBattleSplash
+_registry["battle"] = SceneBattle
+_registry["fixedbattle"] = SceneFixedBattle
+_registry["battlemenu"] = SceneBattleMenu
+_registry["afterbattle"] = SceneAfterBattle
+_registry["datasave"] = SceneDataSave
+_registry["ending"] = SceneSplash
+
 
 def get_scene(name: SCENE_NAME) -> Type:
     return _registry[name]
-

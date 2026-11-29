@@ -12,7 +12,12 @@ import service_locater as di
 from const import APP_FPS
 from gameutils.base.file.file_system import check_file, read_json
 from gameutils.base.input.input_system import initialize_input, load_keyconfig
-from gameutils.base.sound.sound_manager import SoundManager, BGM_CHANNELS, SE_INSTANT_CH, SE_SUSTAIN_CH
+from gameutils.base.sound.sound_manager import (
+    SoundManager,
+    BGM_CHANNELS,
+    SE_INSTANT_CH,
+    SE_SUSTAIN_CH,
+)
 from gameutils.base.text.text_manager import FontManager
 from wiring_window_input import wire_window_input_from_input_system
 from config import ApplicationConfig, CONF_VOLUME  # , CONF_DISP_SIZE, CONF_TEXT_SPEED

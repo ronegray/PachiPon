@@ -50,7 +50,6 @@ class SkillRepository:
                 )
             else:
                 print(f"Warning: EffectID.{efx_name} is not defined in EffectID enum.")
-        pass
 
     @classmethod
     def get_def(cls, def_id: SkillID) -> SkillDef | None:

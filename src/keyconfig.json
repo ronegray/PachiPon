@@ -40,6 +40,12 @@
                 "input_sign": 1
             }
         ],
+        "decide": [
+            {
+                "code": 1342177798,
+                "input_sign": 1
+            }
+        ],
         "cancel": [
             {
                 "code": 1342177799,
@@ -47,12 +53,6 @@
             }
         ],
         "action": [
-            {
-                "code": 1342177800,
-                "input_sign": 1
-            }
-        ],
-        "menu": [
             {
                 "code": 1342177800,
                 "input_sign": 1
@@ -90,9 +90,9 @@
                 "input_sign": 1
             }
         ],
-        "decide": [
+        "menu": [
             {
-                "code": 1342177798,
+                "code": 1342177800,
                 "input_sign": 1
             }
         ]

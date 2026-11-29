@@ -3,6 +3,7 @@ Command系基底クラス
 
 コマンド関連クラスの契約となる抽象クラス
 """
+
 from __future__ import annotations
 import logging
 from abc import ABC, abstractmethod
@@ -34,12 +35,10 @@ class CommandProtocol(ABC):
     phase: CommandPhase
 
     @abstractmethod
-    def update(self) -> CommandPhase:
-        ...
+    def update(self) -> CommandPhase: ...
 
     @abstractmethod
-    def draw(self) -> DisplayInfo:
-        ...
+    def draw(self) -> DisplayInfo: ...
 
 
 class SeqSubCmd(StrEnum):
@@ -87,7 +86,10 @@ class CommandBaseSequence(CommandProtocol):
                 self.phase = CommandPhase.ACK
                 self._advance()
             case CommandPhase.ACK:
-                if self.display_info.target.update() == WindowAction.DISCARD or self.step_wait == -1:
+                if (
+                    self.display_info.target.update() == WindowAction.DISCARD
+                    or self.step_wait == -1
+                ):
                     self._advance()
                 self.step_wait -= 1
         return self.phase
@@ -145,8 +147,7 @@ class CommandBaseAction(CommandBaseEntity):
         yield from self._sequence_action()
 
     @abstractmethod
-    def _sequence_action(self) -> Generator[list, None, None]:
-        ...
+    def _sequence_action(self) -> Generator[list, None, None]: ...
 
 
 @dataclass

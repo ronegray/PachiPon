@@ -299,6 +299,7 @@ class Party:
         dy = target_y - self._world_y
         distance = hypot(dx, dy)
         encount_interval = distance // (to_route.cost + 1)
+        move_counter = to_route.cost
         encounts = 0
         current_count = 0
 
@@ -313,6 +314,7 @@ class Party:
                     encounts += 1
                     self._pt_is_encount = True
                 current_count = 0
+                move_counter -= 1
                 self.have_food()
                 yield
             else:

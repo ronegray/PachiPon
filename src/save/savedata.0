@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/11/28 12:55:51.68",
+    "savetime": "2026/11/29 10:21:13.68",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -20,9 +20,13 @@
         "p02": {
             "ready_count": 0,
             "dice_values": [
-                1
+                5
             ],
-            "opened": []
+            "opened": [
+                "DECREASE_MP",
+                "INCREASE_HP",
+                "INCREASE_GOLD"
+            ]
         },
         "p03": {
             "ready_count": 0,
@@ -36,14 +40,17 @@
             "dice_values": [
                 1
             ],
-            "opened": []
+            "opened": [
+                "DECREASE_GOLD",
+                "INCREASE_HP"
+            ]
         },
         "p05": {
             "ready_count": 0,
             "dice_values": [
-                4,
-                3,
-                5
+                1,
+                6,
+                2
             ],
             "opened": []
         },
@@ -66,9 +73,9 @@
         "p08": {
             "ready_count": 0,
             "dice_values": [
-                4,
+                6,
                 5,
-                3
+                6
             ],
             "opened": []
         },
@@ -99,9 +106,11 @@
         "p11": {
             "ready_count": 0,
             "dice_values": [
-                3
+                5
             ],
-            "opened": []
+            "opened": [
+                "INCREASE_GOLD"
+            ]
         },
         "p12": {
             "ready_count": 0,
@@ -199,16 +208,16 @@
         "p21": {
             "ready_count": 0,
             "dice_values": [
-                3
+                4
             ],
             "opened": []
         },
         "p22": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                1,
-                1
+                4,
+                3,
+                5
             ],
             "opened": []
         },
@@ -842,16 +851,17 @@
         "p92": {
             "ready_count": 0,
             "dice_values": [
-                1
+                3
             ],
             "opened": []
         }
     },
+    "flags": [],
     "pt": {
-        "turns": 1,
-        "foods": 99,
-        "golds": 55,
-        "point": "p02",
+        "turns": 29,
+        "foods": 68,
+        "golds": 57,
+        "point": "p09",
         "ptefx": []
     },
     "chars": {
@@ -862,16 +872,35 @@
             {
                 "name": "\u30c6\u30b9\u30bf\u30fc\uff11",
                 "strength": 12,
-                "arcane": 6,
+                "arcane": 9,
                 "endurance": 12,
-                "speed": 7,
+                "speed": 11,
                 "luck": 6,
-                "max_hp": 21,
-                "max_mp": 5,
-                "level": 1,
-                "exp": 1,
-                "hp": 21,
-                "mp": 5
+                "max_hp": 61,
+                "max_mp": 42,
+                "level": 8,
+                "exp": 47,
+                "hp": 61,
+                "mp": 20
+            }
+        ],
+        "9": [
+            {
+                "sprite_type": 4
+            },
+            {
+                "name": "\u30ea\u30a2\u30ce\u30f3",
+                "strength": 9,
+                "arcane": 17,
+                "endurance": 6,
+                "speed": 5,
+                "luck": 13,
+                "max_hp": 32,
+                "max_mp": 41,
+                "level": 8,
+                "exp": 39,
+                "hp": 32,
+                "mp": 38
             }
         ]
     },
@@ -883,10 +912,24 @@
             "3": null,
             "4": null,
             "5": null
+        },
+        "9": {
+            "0": 5,
+            "1": 6,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
         }
     },
     "skills": {
-        "0": []
+        "0": [
+            4449
+        ],
+        "9": [
+            4433,
+            4481
+        ]
     },
     "pl_item": {
         "0": {

@@ -5,6 +5,7 @@
 - 判定対象操作に対するキーの入力チェック
 - 設定の保存・呼び出し
 """
+
 from dataclasses import dataclass, field
 import pyxel as px
 from gameutils.input_protocol import (

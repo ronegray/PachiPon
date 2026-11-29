@@ -1,6 +1,7 @@
 """
 スキル用ヘルパーコマンドモジュール
 """
+
 import sys
 from typing import Generator, Callable
 from dataclasses import dataclass, field
@@ -21,8 +22,12 @@ class skill_info_package:
 
     command: CommandBaseAction
     skill_def: SkillDef
-    pre_effects: list[Callable[[], Generator[list, None, None]]] = field(default_factory=list)  # yield を伴う後処理
-    after_effects: list[Callable[[], Generator[list, None, None]]] = field(default_factory=list)  # yield を伴う後処理
+    pre_effects: list[Callable[[], Generator[list, None, None]]] = field(
+        default_factory=list
+    )  # yield を伴う後処理
+    after_effects: list[Callable[[], Generator[list, None, None]]] = field(
+        default_factory=list
+    )  # yield を伴う後処理
 
 
 def use_skill(pkg: skill_info_package) -> Generator[list, None, None]:
@@ -58,7 +63,9 @@ def cast_spell(self, skill_def: SkillDef) -> Generator[list, None, bool]:
     return True
 
 
-def recover_spell(self, actor: EntityBase, skill_def: SkillDef, target: EntityBase) -> Generator[list, None, None]:
+def recover_spell(
+    self, actor: EntityBase, skill_def: SkillDef, target: EntityBase
+) -> Generator[list, None, None]:
     """スペル回復関連共通処理"""
     healing = actor.damageroll_skill(skill_def)
 
@@ -100,32 +107,32 @@ def attack_spell_area(cmd: CastSpellBattle) -> Generator[list, None, None]:
 def recover_spell_single(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """単体回復呪文"""
     try:
-        cmd.resolve_singletarget(cmd.local_allies) # type: ignore
+        cmd.resolve_singletarget(cmd.local_allies)  # type: ignore
     except AttributeError:
         pass
     target = cmd.local_target
 
     # スキル共通処理
-    result = yield from cast_spell(cmd, cmd.skill_def) # type: ignore
+    result = yield from cast_spell(cmd, cmd.skill_def)  # type: ignore
     if result is False:
         return
 
     # 回復ロール
-    yield from recover_spell(cmd, cmd.ctx.actor, cmd.skill_def, target) # type: ignore
+    yield from recover_spell(cmd, cmd.ctx.actor, cmd.skill_def, target)  # type: ignore
 
 
 def recover_spell_area(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """全体回復呪文"""
 
     # スキル共通処理
-    result = yield from cmd.cast_spell(cmd.skill_def) # type: ignore
+    result = yield from cmd.cast_spell(cmd.skill_def)  # type: ignore
     if result is False:
         return
 
     # 回復ロール
     for target in cmd.local_allies:
         if target.is_alive:
-            yield from cmd.recover_spell(cmd.ctx.actor, cmd.skill_def, target) # type: ignore
+            yield from cmd.recover_spell(cmd.ctx.actor, cmd.skill_def, target)  # type: ignore
 
 
 def attack_disrupt_undead(cmd: CastSpellBattle) -> Generator[list, None, None]:
@@ -165,9 +172,14 @@ def debuff_dice_value(cmd: CastSpellBattle) -> Generator[list, None, None]:
     # 抵抗ロール（弱点属性の場合は必中）
     if (
         target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-        or target.registroll(DebuffType.REDUCE_DICEVALUE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+        or target.registroll(
+            DebuffType.REDUCE_DICEVALUE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+        )
+        is False
     ):
-        target.activate_debuff(DebuffType.REDUCE_DICEVALUE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+        target.activate_debuff(
+            DebuffType.REDUCE_DICEVALUE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+        )
         yield [f"{target.param.name}は　苦痛の呪いを受けた・・・"]
     else:
         yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
@@ -187,9 +199,14 @@ def debuff_continual_damage(cmd: CastSpellBattle) -> Generator[list, None, None]
         # 抵抗ロール（弱点属性の場合は必中）
         if (
             target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-            or target.registroll(DebuffType.POISON_DAMAGE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+            or target.registroll(
+                DebuffType.POISON_DAMAGE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+            )
+            is False
         ):
-            target.activate_debuff(DebuffType.POISON_DAMAGE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+            target.activate_debuff(
+                DebuffType.POISON_DAMAGE, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+            )
             yield [f"{target.param.name}は　毒を浴びてしまった・・・"]
         else:
             yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
@@ -211,7 +228,8 @@ def debuff_stone_statue(cmd: CastSpellBattle) -> Generator[list, None, None]:
     # 抵抗ロール（弱点属性の場合は必中）
     if (
         target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-        or target.registroll(DebuffType.STONE_HOLD, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+        or target.registroll(DebuffType.STONE_HOLD, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+        is False
     ):
         target.activate_debuff(DebuffType.STONE_HOLD, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
         yield [f"{target.param.name}は　石の像になった・・・"]
@@ -233,9 +251,12 @@ def debuff_sleep(cmd: CastSpellBattle) -> Generator[list, None, None]:
         # 抵抗ロール（弱点属性の場合は必中）
         if (
             target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-            or target.registroll(DebuffType.FALL_ASLEEP, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+            or target.registroll(DebuffType.FALL_ASLEEP, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+            is False
         ):
-            target.activate_debuff(DebuffType.FALL_ASLEEP, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+            target.activate_debuff(
+                DebuffType.FALL_ASLEEP, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+            )
             yield [f"{target.param.name}は　眠りにおちた・・・"]
         else:
             yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
@@ -257,7 +278,8 @@ def debuff_cast_penalty(cmd: CastSpellBattle) -> Generator[list, None, None]:
     # 抵抗ロール（弱点属性の場合は必中）
     if (
         target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-        or target.registroll(DebuffType.DISTURB_MIND, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+        or target.registroll(DebuffType.DISTURB_MIND, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+        is False
     ):
         target.activate_debuff(DebuffType.DISTURB_MIND, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
         yield [f"{target.param.name}は　集中を乱された・・・"]
@@ -281,7 +303,8 @@ def debuff_charm(cmd: CastSpellBattle) -> Generator[list, None, None]:
     # 抵抗ロール（弱点属性の場合は必中）
     if (
         target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-        or target.registroll(DebuffType.CHARM_PERSON, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+        or target.registroll(DebuffType.CHARM_PERSON, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+        is False
     ):
         target.activate_debuff(DebuffType.CHARM_PERSON, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
         yield [f"{target.param.name}は　魅了された・・・"]
@@ -307,9 +330,14 @@ def attack_initiative_zero(cmd: CastSpellBattle) -> Generator[list, None, None]:
         # 抵抗ロール（弱点属性の場合は必中）
         if (
             target.calc_weak_rate(cmd.skill_def.skill_type) > 1.0
-            or target.registroll(DebuffType.INITIATIVE_ZERO, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc) is False
+            or target.registroll(
+                DebuffType.INITIATIVE_ZERO, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+            )
+            is False
         ):
-            target.activate_debuff(DebuffType.INITIATIVE_ZERO, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc)
+            target.activate_debuff(
+                DebuffType.INITIATIVE_ZERO, cmd.skill_def.dc + cmd.ctx.actor.bonus_arc
+            )
             yield [f"{target.param.name}は　吹っ飛ばされた！"]
 
 

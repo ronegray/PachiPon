@@ -1,6 +1,7 @@
 """
 キャラクター本体モジュール
 """
+
 from dataclasses import asdict
 from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetMap, AssetID

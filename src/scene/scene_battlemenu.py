@@ -47,7 +47,6 @@ class SceneBattleMenu(BaseScene):
     def load_bgm(self) -> None:
         """シーン切替時のBGMロード"""
         """暫定処理：BGMロード"""
-        pass
 
     def update(self):
         """更新処理

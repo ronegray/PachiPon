@@ -62,7 +62,9 @@ class ItemRepository:
     def get_def_by_type(self, item_type: ItemType) -> dict[ItemID, ItemDef]:
         """指定されたアイテムタイプのアイテム定義を取得する"""
         result = {
-            item_id: item_def for item_id, item_def in self._master_def.items() if item_def.item_type == item_type
+            item_id: item_def
+            for item_id, item_def in self._master_def.items()
+            if item_def.item_type == item_type
         }
         return result
 

@@ -19,6 +19,7 @@ input_system は window パッケージを知らない。両者の存在を知�
 
 # NOTE: 実際のパッケージ構成に合わせて import パスを調整すること。
 """
+
 from typing import get_args
 from gameutils.input_protocol import INPUT_MODE, ACTION_NAME, InputHandler
 from gameutils.lib.window.window_base import WindowInputHandler

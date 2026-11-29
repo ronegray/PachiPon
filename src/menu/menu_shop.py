@@ -118,8 +118,7 @@ class MenuItemBase(Menu):
         self.windows["sub"].update_row_max(6)
         self.set_description_string()
 
-    def generate_item_list(self):
-        ...
+    def generate_item_list(self): ...
 
     def change_target_item(self):
         """選択アイテムを示す内部情報の変更"""
@@ -132,8 +131,7 @@ class MenuItemBase(Menu):
         self.menu_shape[1] = len(self.menu_items)
         self.cursor_position = [0, 0]
 
-    def get_item_desc(self) -> list[str]:
-        ...
+    def get_item_desc(self) -> list[str]: ...
 
     def set_description_string(self):
         """詳細ウインドウに表示する文字列を設定"""
@@ -439,7 +437,6 @@ class MenuSellItems(MenuItemBase):
         """売却後のメニュー項目更新用"""
         self.generate_item_list()
         self.build_menu_items(self.item_list[self.itemlist_index])
-        pass
 
     def individual_update(self):
         """Yes選択時は売却処理呼び出し"""
@@ -484,9 +481,7 @@ class MenuSellItems(MenuItemBase):
                 ]
             case PointPlaceType.VILLAGE:
                 ask_message = [
-                    f"そうじゃなあ、{
-                        upper_int_spaced(selected_item.action_args[2], 6)
-                    }Ｇ",
+                    f"そうじゃなあ、{upper_int_spaced(selected_item.action_args[2], 6)}Ｇ",
                     "　なら買うてやろう",
                 ]
         return RsltPush(

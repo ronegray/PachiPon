@@ -15,7 +15,7 @@ from config import (
     ASSIGNABLE_KEY_ACTIONS,
     KEYCODE_UNASSIGNABLE,
 )
-from gameutils.base.input.input_system import listener, keybind, unbind_action
+from gameutils.base.input.input_system import listener, keybind, unbind_action, save_keyconfig
 from gameutils.base.sound.sound_manager import BGM_CHANNELS, SE_INSTANT_CH, SE_SUSTAIN_CH
 from gameutils.lib.window.window_base import (
     Window,
@@ -139,8 +139,8 @@ class MenuConfigVolume(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -187,8 +187,8 @@ class MenuConfigDisplaySize(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -229,8 +229,8 @@ class MenuConfigTextSpeed(Menu):
             self.item_list.append(
                 [
                     {
-                        "id": f"{dict_["label"]}",
-                        "action": f"{dict_["action"]}",
+                        "id": f"{dict_['label']}",
+                        "action": f"{dict_['action']}",
                         "args": dict_["args"],
                     }
                 ]
@@ -252,8 +252,6 @@ class MenuConfigTextSpeed(Menu):
 
 
 class MenuAssignKey(Menu):
-    ...
-
     def __init__(self, x: int, y: int, build_config_info: Callable):
         self.build_config_info = build_config_info
         item_list = self.build_config_info()

@@ -250,7 +250,7 @@ class SceneBattle(BaseScene):
             di.ref.scnmgr.previous_scene()
             return
 
-        if self.is_battle_over:
+        if self.is_battle_over and di.ref.cmdmgr.is_empty:
             # 戦闘限定デバフの解除
             [member.clear_battle_debuff() for member in di.ref.pt.get_active_member()]
             # 経験値取得＆レベルアップ処理シーンへ遷移
@@ -263,18 +263,19 @@ class SceneBattle(BaseScene):
             self.is_battle_over = True
             return
 
-        # パーティメンバーが全員死亡したら初期ポイントへ連行
-        if di.ref.pt.get_active_member_count() < 1:
-            di.ref.cmdmgr.push_command(
-                PartyDefeated(self.message_window, bgimage=self.bgimage, enemies=self.enemy_list)
-            )
-            return
-
         # パーティメンバーの死亡を考慮し先頭キャラ再チェック
         di.ref.pt.update_top_index()
 
         # コマンドスタックが存在する場合はシーンを抜けてコマンド処理へ
         if di.ref.cmdmgr.is_empty:
+            # パーティメンバーが全員死亡したら初期ポイントへ連行
+            if di.ref.pt.get_active_member_count() < 1:
+                di.ref.cmdmgr.push_command(
+                    PartyDefeated(
+                        self.message_window, bgimage=self.bgimage, enemies=self.enemy_list
+                    )
+                )
+                return
             # コマンドリストにアクティブメンバー数のコマンドが揃うまでループ
             if len(self.battle_commands.keys()) < di.ref.pt.get_active_member_count():
                 di.ref.scnmgr.next_scene("battlemenu")
