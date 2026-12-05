@@ -8,6 +8,7 @@ from helper import upper_int_spaced, format_leftright
 from gameutils.lib.window.window_base import Window
 from assets.asset_map import AssetID, AssetMap
 import service_locater as di
+from item.item_protocol import ItemID
 from entity.character import Character
 from entity.entity_context import EntityContext
 from entity.player_sprite import PlayerSprite, PlayerSpriteType
@@ -127,6 +128,7 @@ class SceneCharaMake(BaseScene):
                 )
                 cmd = en_cmd.CharacterInitialHPMP(ctx, self.message_window)
                 self.hero.equip_default()
+                di.ref.pl_stack.add(def_id=ItemID.HEALPOT)
                 di.ref.pt.add_ptmember(self.hero)
                 di.ref.pt.set_field_sprite()
                 # 初期HPMPイベントコマンドの実行と待機後遷移

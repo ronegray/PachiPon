@@ -9,7 +9,7 @@ APP_HEIGHT = 256
 APP_FPS = 30
 
 APP_TITLE = "PachiPon"
-APP_VERSION = "0.1.1"
+APP_VERSION = "0.1.2"
 
 
 # SE_CH = 3  # 効果音用チャンネル番号

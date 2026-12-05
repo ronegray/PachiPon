@@ -33,7 +33,7 @@ class EntityBase(ABC):
         self.chara_id: int = chara_id
         self.skills: Skills = Skills(self.chara_id)
         # ステータスボーナスの表現
-        self.multiplier: list[float] = [1.0, 1.0]  # hp,mp倍率
+        self.multiplier: dict[str, float] = {"hp": 1.0, "mp": 1.0}  # hp,mp倍率
         self.param_bonus: list[int] = [0, 0, 0, 0, 0]  # str,arc,end,spd,lck
         self.reduce_dice: int = 0  # ダイスマイナスデバフの効果
         # 状態フラグ・パラメタ
@@ -44,11 +44,11 @@ class EntityBase(ABC):
     # パラメータ類
     @property
     def max_hp(self) -> int:
-        return int(self.param.max_hp * self.multiplier[0])
+        return int(self.param.max_hp * self.multiplier["hp"])
 
     @property
     def max_mp(self) -> int:
-        return int(self.param.max_mp * self.multiplier[0])
+        return int(self.param.max_mp * self.multiplier["mp"])
 
     @property
     def strength(self) -> int:
@@ -257,7 +257,7 @@ class EntityBase(ABC):
 
     def clear_battle_debuff(self) -> None:
         """一部デバフは戦闘終了で回復"""
-        self.debuff_list.pop(DebuffType.REDUCE_DICEVALUE, None)
+        self.deactivate_debuff(DebuffType.REDUCE_DICEVALUE)
         self.debuff_list.pop(DebuffType.FALL_ASLEEP, None)
         self.debuff_list.pop(DebuffType.DISTURB_MIND, None)
         self.debuff_list.pop(DebuffType.CHARM_PERSON, None)

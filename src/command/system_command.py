@@ -330,5 +330,5 @@ class FoodShortageEffect(CommandBaseSequence):
 
     def _sequence(self) -> Generator[list, None, None]:
         yield [SeqSubCmd.SE_SUSTAIN, SoundID.TURN_DAMAGE]
-        yield from efx_cmd.efx_screen_flash(self.display_info, px.COLOR_RED)
+        yield from efx_cmd.efx_screen_flash(self.display_info, px.COLOR_RED, 3)
         yield from efx_cmd.efx_damage_shake(self.display_info, di.ref.pt.get_member())

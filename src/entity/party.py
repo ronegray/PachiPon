@@ -15,7 +15,9 @@ from field_map import EventPoint, Route
 from helper import diceroll
 from item.item_protocol import ItemID, ItemDef, ItemType
 from command.system_command import FoodShortageMessage, FoodShortageEffect, CommonFieldMessage
+from command.effect_command import CommonEffectWrapper, efx_screen_flash
 from field_map import MapGraph
+from skill.skill_protocol import DebuffType
 from entity.character import Character
 from entity.field_sprite import FieldSprite
 
@@ -46,6 +48,7 @@ class Party:
     past_turns: int = 0
     info_window: Window
     pt_msg_window: Window
+    dummy_window: Window
 
     def __init__(self, map: MapGraph):
         """初期化"""
@@ -91,6 +94,8 @@ class Party:
         message_pos = (x_offset, px.height // 2 - (FIELD_MESSAGE_HEIGHT // 2))
         message_size = (px.width - (x_offset * 2), FIELD_MESSAGE_HEIGHT)
         self.pt_msg_window = Window("basic", *message_pos, *message_size, "once", 0)
+        # ダミーウインドウ
+        Party.dummy_window = Window("basic", 0, 0, 0, 0, "hold")
 
     def regist_dummy_hero(self):
         """ダミー主人公データの登録"""
@@ -120,8 +125,16 @@ class Party:
 
     @property
     def average_level(self) -> float:
-        members = max(1, self.get_active_member_count())
+        """平均レベル"""
+        members = self.get_member_count()
         levels = [mem.param.level for mem in self.get_allmember()]
+        return sum(levels) / members
+
+    @property
+    def average_level_active(self) -> float:
+        """生存者平均レベル"""
+        members = max(1, self.get_active_member_count())
+        levels = [mem.param.level for mem in self.get_active_member()]
         return sum(levels) / members
 
     def get_party_speed(self) -> float:
@@ -316,6 +329,7 @@ class Party:
                 current_count = 0
                 move_counter -= 1
                 self.have_food()
+                self.poison_damage()
                 yield
             else:
                 current_count += self._move_speed
@@ -461,25 +475,48 @@ class Party:
             self._pt_foods = 0
         return self._pt_foods
 
-    def have_food(self):
+    def field_damage(self, now_val: int, damage_val: int, is_clamp: bool = False) -> int:
+        """フィールドでの空腹等によるダメージ値の計算処理"""
+        return now_val - 1 if (damage_val >= now_val) and is_clamp else damage_val
+
+    def have_food(self) -> None:
         """食事処理"""
         is_foods = self._pt_foods > 0
         actives = self.get_active_member()
-        comsume_foods = px.ceil(sum([mem.param.level for mem in actives]) / 10)
+        comsume_foods = px.ceil(self.average_level_active / 10)
         self._pt_foods -= comsume_foods
         # 減少によりフードが0以下になった場合
         if self._pt_foods <= 0:
             self._pt_foods = 0
-            dummy = Window("basic", 0, 0, 0, 0, "hold")
-            cmd1 = FoodShortageEffect(dummy)
+            cmd1 = FoodShortageEffect(self.dummy_window)
             self.cmdmgr.push_command(cmd1)
             for mem in actives:
-                mem.decrease_hp(mem.param.hp // 10)
-                mem.decrease_mp(mem.param.mp // 10)
+                hp_damage = self.field_damage(mem.param.hp, mem.param.hp // 10, True)
+                mem.decrease_hp(hp_damage)
+                mp_damage = self.field_damage(mem.param.mp, mem.param.mp // 10)
+                mem.decrease_mp(mp_damage)
             if is_foods:
                 # 0以下になった初回だけメッセージ表示
                 cmd2 = FoodShortageMessage(self.pt_msg_window)
                 self.cmdmgr.push_command(cmd2)
+        else:
+            for mem in actives:
+                mem.increase_hp(mem.bonus_end + comsume_foods)
+                mem.increase_mp(mem.bonus_arc + comsume_foods)
+
+    def poison_damage(self) -> None:
+        """毒チェック＆ダメージ処理"""
+        actives = self.get_active_member()
+        for mem in actives:
+            poisoned = mem.debuff_list.get(DebuffType.POISON_DAMAGE, None)
+            poisoned = 10
+            if poisoned:
+                hp_damage = self.field_damage(mem.param.hp, max(1, poisoned - mem.bonus_end), True)
+                cmd = CommonEffectWrapper(
+                    self.dummy_window, func=efx_screen_flash, params=[px.COLOR_PURPLE, 3]
+                )
+                self.cmdmgr.push_command(cmd)
+                mem.decrease_hp(hp_damage)
 
     def get_item(self, item_id: ItemID) -> ItemDef:
         """アイテム獲得"""

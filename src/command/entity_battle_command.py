@@ -209,7 +209,7 @@ class UseItemBattle(CommandBaseBattle):
         equip = cast(Character, self.ctx.actor).equipments
         slot = self.kwargs["sel_cmd_dict"]["source"]
 
-        from .item_ import item_info_package, use_item
+        from .item_commands import item_info_package, use_item
 
         yield from use_item(
             item_info_package(
@@ -235,7 +235,7 @@ class CastSpellBattle(CommandBaseBattle):
         # 引き回されたスキルデータの取得
         self.skill_def: SkillDef = self.kwargs["sel_cmd_dict"]["skillinfo"]
 
-        from .skill_ import skill_info_package, use_skill
+        from .skill_commands import skill_info_package, use_skill
 
         yield from use_skill(
             skill_info_package(
