@@ -195,7 +195,7 @@ class SceneBattle(BaseScene):
                 initiative = (
                     0
                     if member.debuff_list.get(DebuffType.INITIATIVE_ZERO, None)
-                    else diceroll(2) + member.bonus_spd
+                    else diceroll(3) + member.bonus_spd
                 )
                 self.initiative_dict[member.chara_id] = initiative
 
@@ -285,8 +285,12 @@ class SceneBattle(BaseScene):
                 # イニシアチブ値の計算
                 self.calc_initiative()
                 # イニシアチブ値の大きいコマンドがスタック上位に来るようpush
+                # イニシアチブ値が同じ場合は、キャラクタIDの小さい方が先に行動する
                 initiative_list = [
-                    k for k, _ in sorted(self.initiative_dict.items(), key=lambda item: item[1])
+                    k
+                    for k, _ in sorted(
+                        self.initiative_dict.items(), key=lambda item: (item[1], -item[0])
+                    )
                 ]
                 # ターンの最後（＝コマンドスタックリストの戦闘）にデバフ抵抗ロールを実行
                 di.ref.cmdmgr.push_command(

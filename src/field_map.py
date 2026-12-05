@@ -70,7 +70,7 @@ class PointPlaceType(IntEnum):
 class EventPoint:
     """マップ上に定義されるイベント地点"""
 
-    ready_timer: dict[str, int] = {"NORMAL": 3, "SAFETY": 1, "GAMBLE": 9, "BATTLE": 1}
+    ready_timer: dict[str, int] = {"NORMAL": 3, "SAFETY": 1, "GAMBLE": 9, "BATTLE": 9}
 
     def __init__(self, point_data: dict, event_dict: dict) -> None:
         """EventPointオブジェクト定義"""
@@ -175,7 +175,7 @@ class EventPoint:
     def defeated_penalty(self, penalty_turns: int) -> None:
         """全滅時ペナルティ処理"""
         self.is_ready = False
-        self.ready_count -= penalty_turns
+        self.ready_count += penalty_turns
         self.flush_event()
 
     def update(self):
