@@ -308,7 +308,7 @@ class UseItemField(CommandBaseAction):
         self.item_def: ItemDef = self.kwargs["sel_cmd_dict"]["item_def"]
         pl_stack: StackPool = self.kwargs["sel_cmd_dict"]["source"]
 
-        from command.item_ import item_info_package, use_item
+        from command.item_commands import item_info_package, use_item
         from command.effect_command import efx_screen_flash
 
         yield from use_item(

@@ -54,7 +54,7 @@ def potion_hp(cmd: CommandBaseAction) -> Generator[list, None, None]:
     if cmd.item_def.effect_value:  # type: ignore
         healing = cmd.local_target.param.max_hp
     else:
-        healing = diceroll(cmd.ctx.actor.param.level)
+        healing = diceroll(cmd.local_target.param.level)
 
     # 回復量計算
     real_heal = cmd.local_target.increase_hp(healing)
@@ -75,7 +75,7 @@ def potion_mp(cmd: CommandBaseAction) -> Generator[list, None, None]:
     if cmd.item_def.effect_value:  # type: ignore
         healing = cmd.local_target.param.max_mp
     else:
-        healing = diceroll(cmd.ctx.actor.param.level) // 2
+        healing = diceroll(cmd.local_target.param.level) // 2
 
     if cmd.ctx.situation == "battle":
         yield [""]
@@ -115,7 +115,7 @@ def unlock_key(cmd: CommandBaseAction) -> Generator[list, None, None]:
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     yield [
-        "パーティはダンジョン探索が可能になった",
+        "パーティは鍵開錠の準備を済ませた",
         "ダンジョンのイベントポイントでイベント実行できます",
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]

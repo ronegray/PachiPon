@@ -480,7 +480,7 @@ class CastSpellField(CommandBaseAction):
 
         self.skill_def: SkillDef = self.kwargs["sel_cmd_dict"]["skillinfo"]
 
-        from command.skill_ import skill_info_package, use_skill
+        from command.skill_commands import skill_info_package, use_skill
 
         yield from use_skill(
             skill_info_package(
