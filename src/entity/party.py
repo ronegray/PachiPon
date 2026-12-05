@@ -483,7 +483,6 @@ class Party:
         """食事処理"""
         is_foods = self._pt_foods > 0
         actives = self.get_active_member()
-        # comsume_foods = px.ceil(sum([mem.param.level for mem in actives]) / 10)
         comsume_foods = px.ceil(self.average_level_active / 10)
         self._pt_foods -= comsume_foods
         # 減少によりフードが0以下になった場合

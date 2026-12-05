@@ -347,7 +347,6 @@ class MenuContent:
     item_label: str  # 画面に表示する文字列
     menu_action: Callable[..., Any] | None = None  # 実行する関数オブジェクト
     action_args: tuple[Any, ...] = field(default_factory=tuple)  # 関数に渡す引数（あれば）
-    # is_disabled: bool = False                # (将来用) 選択不可フラグなどを足しても便利です
 
 
 class ExecResult:

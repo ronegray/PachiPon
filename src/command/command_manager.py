@@ -70,7 +70,6 @@ class CommandManager:
         if self._commands[-1].update() == CommandPhase.FIN:
             self._commands.pop()
             if self._on_empty and self.is_empty:
-                # self._on_empty()
                 for cmd in self._on_empty:
                     cmd()
                 self._on_empty = None

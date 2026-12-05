@@ -129,7 +129,6 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
-    # di.ref.sndmgr.play_se_sustain(SoundID.USEITEM)
     yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
     if cmd.ctx.situation == "battle":
         yield ["ドロン！戦闘から離脱した！"]

@@ -200,18 +200,18 @@ class ToneManager:
 
         # wavetableのデータチェック
         self._validate_wavetable(sample_bits, wavetable)
-        # # gainのデータチェック
-        # if gain > GAIN_MAX:
-        #     gain = GAIN_MAX
-        #     print(f"gain値の最大値({GAIN_MAX})を越える値が指定された為、最大値にクリップされました")
+        # gainのデータチェック
+        if gain > GAIN_MAX:
+            gain = GAIN_MAX
+            print(f"gain値の最大値({GAIN_MAX})を越える値が指定された為、最大値にクリップされました")
         # toneパラメタの反映（既存インデックス指定時はオブジェクト上書き）
         ToneManager._tone_params[tone_index] = ToneParam(
             mode=mode, gain=gain, sample_bits=sample_bits, wavetable=wavetable
         )
-        # # パラメータキャッシュを越えるインデックス指定時はpyxel.toneの拡張が必要
-        # tone_len = len(ToneManager._tone_params)
-        # tone_max = tone_len if tone_len > tone_index else tone_index
-        # self.expand_tone(tone_max)
+        # パラメータキャッシュを越えるインデックス指定時はpyxel.toneの拡張が必要
+        tone_len = len(ToneManager._tone_params)
+        tone_max = max(tone_index, tone_len)
+        self.expand_tone(tone_max)
 
     def load_tone(self, filename: str, tone_index: ToneNameIndex):
         """jsonファイルを読み込んで指定番号のトーンパラメタキャッシュを更新"""
