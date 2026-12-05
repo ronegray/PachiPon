@@ -287,9 +287,6 @@ class SceneDataSave(SceneBaseSavedata):
 
     def update(self) -> None:
         if is_pressed("decide"):
-            # if self.savedatas[self.data_index]["data"] is None:
-            #     # 何かデータがない系エラーメッセージを入れる
-            #     return
             self.manupilate_data(self.selected_slot)
             # セーブ前のシーンに戻る（基本的にフィールド）
             di.ref.scnmgr.previous_scene(False)
