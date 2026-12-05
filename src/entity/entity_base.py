@@ -253,7 +253,9 @@ class EntityBase(ABC):
 
     def clear_all_debuff(self) -> None:
         """デバフ全解除"""
-        self.debuff_list.clear()
+        self.debuff_list.pop(DebuffType.POISON_DAMAGE, None)
+        self.debuff_list.pop(DebuffType.STONE_HOLD, None)
+        self.clear_battle_debuff()
 
     def clear_battle_debuff(self) -> None:
         """一部デバフは戦闘終了で回復"""
