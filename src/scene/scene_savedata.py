@@ -58,6 +58,17 @@ class SceneBaseSavedata(BaseScene):
         dat = self.savedatas[slot]["data"]
         str_line = ["", "", ""]
         datano = "オートセーブ" if slot == 0 else "データ" + upper_int_zeroed(slot, 2)
+        # データ項目欠落チェック
+        if self.savedatas[slot]["data"]:
+            try:
+                self.savedatas[slot]["data"]["pt"]
+                self.savedatas[slot]["data"]["flags"]
+                self.savedatas[slot]["data"]["savetime"]
+            except KeyError:
+                self.savedatas[slot]["data"] = None
+                self.savedatas[slot]["img"] = px.Image(0, 0)
+                self.savedatas[slot]["str_line"] = [f"{datano}　データが破損しています"]
+                return
         savetime = upper_str(dat["savetime"][:-3])
         # 最新データにカーソルをあてる為のパラメタ取得
         if dat["savetime"] > self.newest_time:
