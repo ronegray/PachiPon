@@ -190,7 +190,7 @@
     "LEATHER": {
       "name": "皮の胸当て",
       "rank": "JUNK",
-      "price": 250,
+      "price": 50,
       "defvalue": 2,
       "magpenalty": 1,
       "description": "皮製の軽い防具"
@@ -198,7 +198,7 @@
     "CHAIN": {
       "name": "鎖帷子",
       "rank": "NORMAL",
-      "price": 700,
+      "price": 350,
       "defvalue": 4,
       "magpenalty": 2,
       "description": "細かい鎖を編んだ防具"
@@ -206,7 +206,7 @@
     "ENCHANTROBE": {
       "name": "魔術のローブ",
       "rank": "NORMAL",
-      "price": 1980,
+      "price": 980,
       "defvalue": 5,
       "magpenalty": 0,
       "description": "魔術の刻印を施した長衣"
@@ -214,7 +214,7 @@
     "HALFPLATE": {
       "name": "板金鎧",
       "rank": "RARE",
-      "price": 4800,
+      "price": 3600,
       "defvalue": 7,
       "magpenalty": 4,
       "description": "鎖帷子の非可動部を板金で強化した鎧"

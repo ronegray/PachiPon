@@ -8,7 +8,7 @@ from random import choice
 from typing import Generator, Callable, Collection
 import pyxel as px
 import service_locater as di
-from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_base import Menu, Window, MenuYesNo
 from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
 from helper import diceroll, upper_int_spaced, format_leftright
@@ -150,9 +150,39 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         # 新キャラクターインスタンス生成
         newbie = di.ref.pt.generate_ptmember()
 
+        # newbie status表示
+        # サブウインドウ生成
+        self.build_subwindow()
+        self.build_status(newbie, self.windows["main"])
+
+        # キー待ち時の入力を一回捨てる
+        yield [SeqSubCmd.WAIT, 0]
+
+        # スタックに追加せずメニュー動作
+        ans = {"answer": None, "finished": False}
+        menu_join_yesno = MenuYesNo(ans, [f"{newbie.param.name}を 仲間に迎えますか？"])
+        height_offset = 24
+        menu_join_yesno.windows["main"].height += height_offset
+        menu_join_yesno.message_window.y += height_offset
+        # スタックに追加せずメニュー動作
+        rc = menu_join_yesno.update()
+        while rc == WindowAction.CONTINUE:
+            rc = menu_join_yesno.update()
+            self.display_info.graphic_command = [
+                lambda menu=menu_join_yesno: menu.draw(),
+                lambda window=self.windows["main"]: window.draw(),
+                lambda window=self.windows["main"]: window.draw_message(),
+            ]
+            yield [SeqSubCmd.WAIT, 0]
+
+        if not ans["answer"]:
+            yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
+            yield from self.wait_finish()
+            return
+
         # メンバー上限を超える場合は除外メンバーを選択
         if di.ref.pt.add_ptmember(newbie):
-            yield ["これから、よろしく！"]
+            yield ["", f"{newbie.param.name}：これから、よろしく！"]
             yield from self.wait_finish()
             return
 
@@ -183,9 +213,9 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
             "basic", pos_x, pos_y, self.menu_shape, self.target_list, menu_width
         )
         menu_select_ally.cursor_row_offset = 2
-        # サブウインドウ生成
-        self.build_subwindow()
-        self.build_status(newbie, self.windows["main"])
+        # サブウインドウ生成２
+        # self.build_subwindow()
+        # self.build_status(newbie, self.windows["main"])
         target_member = self.allies[menu_select_ally.cursor_position[1]]
         self.build_status(target_member, self.windows["sub"])
 
@@ -213,7 +243,7 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         if rc == WindowAction.EXECUTE:
             self.display_info.graphic_command = None
             yield [SeqSubCmd.WAIT, 0]
-            yield ["それでは、お元気で・・・"]
+            yield ["", f"{target_member.param.name}：それでは、お元気で・・・"]
             # スキルの継承
             newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
             # 装備の継承
@@ -221,6 +251,8 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
 
             di.ref.pt.remove_ptmember(target_member.chara_id)
             di.ref.pt.add_ptmember(newbie)
+        elif rc == WindowAction.CLOSE:
+            yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
 
         yield from self.wait_finish()
 

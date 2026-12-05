@@ -224,7 +224,7 @@ class EntityBase(ABC):
 
     def deactivate_debuff(self, debuff_id: DebuffType) -> None:
         """デバフ効果の解除"""
-        self.debuff_list.pop(debuff_id)
+        self.debuff_list.pop(debuff_id, None)
         self.reduce_dice = 0 if debuff_id == DebuffType.REDUCE_DICEVALUE else self.reduce_dice
 
     def recoverroll(self) -> list[DebuffType]:

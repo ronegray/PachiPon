@@ -195,6 +195,12 @@ class ItemState(IntEnum):
     HERO = 0  # 主人公の装備品
     MEM1 = 1  # 仲間１の装備品
     MEM2 = 2  # 仲間２の装備品
+    MEM3 = 3  # 仲間３の装備品
+    MEM4 = 4  # 仲間４の装備品
+    MEM5 = 5  # 仲間５の装備品
+    MEM6 = 6  # 仲間６の装備品
+    MEM7 = 7  # 仲間７の装備品
+    MEM8 = 8  # 仲間８の装備品
 
 
 @dataclass

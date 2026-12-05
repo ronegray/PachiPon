@@ -206,8 +206,9 @@ class Party:
             newbie_name = "Ｊ・ｄｏｅ"
         # キャラクタレベル
         average_lv = px.ceil(self.average_level)
-        newbie_lv = average_lv + choice(
-            [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2]
+        newbie_lv = max(
+            1,
+            average_lv + choice([-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2]),
         )
         # パラメータ設定
         bp = BONUS_POINT + newbie_lv - 1
@@ -509,7 +510,6 @@ class Party:
         actives = self.get_active_member()
         for mem in actives:
             poisoned = mem.debuff_list.get(DebuffType.POISON_DAMAGE, None)
-            poisoned = 10
             if poisoned:
                 hp_damage = self.field_damage(mem.param.hp, max(1, poisoned - mem.bonus_end), True)
                 cmd = CommonEffectWrapper(

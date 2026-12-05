@@ -42,10 +42,10 @@ class Character(EntityBase):
 
     def update_bonus(self) -> None:
         """能力値に影響する装備ボーナス値の更新"""
-        self.multiplier = [
-            max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXHP)),
-            max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXMP)),
-        ]
+        self.multiplier = {
+            "hp": max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXHP)),
+            "mp": max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXMP)),
+        }
         self.param_bonus = [
             int(self.equipments.get_adjust_effect(SkillID.GAIN_STR)),
             int(self.equipments.get_adjust_effect(SkillID.GAIN_ARC)),
