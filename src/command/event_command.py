@@ -182,7 +182,7 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
 
         # メンバー上限を超える場合は除外メンバーを選択
         if di.ref.pt.add_ptmember(newbie):
-            yield ["", f"{newbie.param.name}：これから、よろしく！"]
+            yield ["", f"{newbie.param.name}：コンゴトｍ・・・ぁっ", "今後とも、よろしく！"]
             yield from self.wait_finish()
             return
 

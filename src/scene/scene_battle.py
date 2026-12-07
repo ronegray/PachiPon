@@ -102,7 +102,7 @@ class SceneBattle(BaseScene):
         for i in range(enemy_count):
             # ベースパラメータ
             suffix = ""
-            if len(self.enemy_list) > 1:
+            if enemy_count > 1:
                 suffix = SceneBattle._enemy_name_suffix[i]
             base_param = EntityParam(
                 name=enemy_data["name"] + suffix,
@@ -142,8 +142,9 @@ class SceneBattle(BaseScene):
             self.enemy_list.append(Enemy(base_param, enemy_param, enemy_sprite, i + ENEMY_ID_BASE))
             # スキル定義
             for skill_name in enemy_data["skills"]:
-                skill_id = SkillID[skill_name]
-                self.enemy_list[-1].skills.learn_skill(skill_id)
+                if len(skill_name):
+                    skill_id = SkillID[skill_name]
+                    self.enemy_list[-1].skills.learn_skill(skill_id)
 
         # メンバーステータスウインドウの生成
         status_offset = Window._chip_size // 2
@@ -219,10 +220,13 @@ class SceneBattle(BaseScene):
         else:
             target, target_list = self.select_enemy_target()
         ctx = self.build_context(enemy, target, self.enemy_list, target_list)
-        enemy_command = getattr(btl_cmd, skill_def.effect_func)  # type: ignore
-        if enemy_command is None:
-            raise NameError
-        return enemy_command(ctx, self.message_window, {"skillinfo": skill_def})
+        # enemy_command = getattr(btl_cmd, skill_def.effect_func)  # type: ignore
+        # if enemy_command is None:
+        #     raise NameError
+        # return enemy_command(ctx, self.message_window, {"skillinfo": skill_def})
+        return btl_cmd.CastSpellBattle(
+            ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def}
+        )
 
     def generate_enemy_commands(self):
         """エネミーのコマンドオブジェクト生成"""
