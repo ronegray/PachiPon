@@ -16,6 +16,6 @@ src/systemconfig.json
 src/assets/data/enemy_master_20*
 *.json.*
 *.csv
-save/
+src/save/
 src/assets/sound/*.org.txt
 *.bak
