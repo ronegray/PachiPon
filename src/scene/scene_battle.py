@@ -142,8 +142,9 @@ class SceneBattle(BaseScene):
             self.enemy_list.append(Enemy(base_param, enemy_param, enemy_sprite, i + ENEMY_ID_BASE))
             # スキル定義
             for skill_name in enemy_data["skills"]:
-                skill_id = SkillID[skill_name]
-                self.enemy_list[-1].skills.learn_skill(skill_id)
+                if len(skill_name):
+                    skill_id = SkillID[skill_name]
+                    self.enemy_list[-1].skills.learn_skill(skill_id)
 
         # メンバーステータスウインドウの生成
         status_offset = Window._chip_size // 2

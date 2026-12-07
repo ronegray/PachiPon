@@ -2,12 +2,16 @@
 サウンド機能関連
 """
 
+import logging
 import pyxel as px
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Callable
 from gameutils.base.file.file_system import check_file, read_json, read_string
 from ...libconfig import ResourcePath
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 # ===================== 定数 =====================
 NUM_CHANNELS = 8
@@ -199,7 +203,7 @@ class SoundManager:
         for i, ch_idx in enumerate(BGM_CHANNELS):
             mml = "R1"
             if i < len(tracks):
-                mml = tracks[i]
+                mml = tracks[i].strip()
             self.sounds[ch_idx].mml(mml)
 
     # ---------- BGM停止 ----------
