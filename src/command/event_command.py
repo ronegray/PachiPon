@@ -489,7 +489,8 @@ def start_battle(
 ) -> Generator[list, None, None]:
     """固定バトルシーン遷移"""
     yield from cmd.wait_finish()
-    di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
+    # di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
+    di.ref.scnmgr.next_scene("battle", enemy_count, enemy_id, after_event)
 
 
 def surprise_battle(cmd: PlayEvent) -> Generator[list, None, None]:

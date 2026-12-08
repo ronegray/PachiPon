@@ -9,7 +9,7 @@ import logging
 from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
 from scene.scene_base import BaseScene
-from scene.scene_battle import SceneBattle, SceneFixedBattle
+from scene.scene_battle import SceneBattle  # , SceneFixedBattle
 from command.command_base import CommandPackage
 from menu.menu_battle import MenuBattle
 
@@ -25,7 +25,8 @@ class SceneBattleMenu(BaseScene):
         self.situation = "battle"
         parent_scene = di.ref.scnmgr.get_now_scene()
         self.parent_draw = parent_scene.draw
-        if isinstance(parent_scene, SceneBattle) or isinstance(parent_scene, SceneFixedBattle):
+        # if isinstance(parent_scene, SceneBattle) or isinstance(parent_scene, SceneFixedBattle):
+        if isinstance(parent_scene, SceneBattle):
             pass
         else:
             errmsg = f"想定外のシーンから呼び出されました：{parent_scene.__class__.__name__}"

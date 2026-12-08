@@ -16,7 +16,7 @@ from .scene_opening import SceneOpening
 from .scene_field import SceneField
 from .scene_fieldevent import SceneFieldEvent
 from .scene_battlesplash import SceneBattleSplash
-from .scene_battle import SceneBattle, SceneFixedBattle
+from .scene_battle import SceneBattle  # , SceneFixedBattle
 from .scene_battlemenu import SceneBattleMenu
 from .scene_afterbattle import SceneAfterBattle
 from .scene_shop import SceneShop
@@ -36,7 +36,7 @@ _registry["mapevent"] = SceneFieldEvent
 _registry["shop"] = SceneShop
 _registry["battlesplash"] = SceneBattleSplash
 _registry["battle"] = SceneBattle
-_registry["fixedbattle"] = SceneFixedBattle
+# _registry["fixedbattle"] = SceneFixedBattle
 _registry["battlemenu"] = SceneBattleMenu
 _registry["afterbattle"] = SceneAfterBattle
 _registry["datasave"] = SceneDataSave

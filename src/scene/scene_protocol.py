@@ -25,7 +25,7 @@ SCENE_NAME = Literal[
     "shop",
     "battlesplash",
     "battle",
-    "fixedbattle",
+    # "fixedbattle",
     "battlemenu",
     "afterbattle",
     "ending",
