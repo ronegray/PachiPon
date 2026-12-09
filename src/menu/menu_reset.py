@@ -54,6 +54,7 @@ class MenuReset(Menu):
 
     def to_title(self):
         """タイトル画面への不可逆遷移"""
+        di.ref.cmdmgr.clear_commands()
         di.ref.cmdmgr.pause_command(False)  # コマンド実行抑止解除
         di.ref.scnmgr.change_scene("title")
 

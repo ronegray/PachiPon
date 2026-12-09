@@ -190,7 +190,7 @@ class SoundManager:
         tracks = self._lib_music_score.get_tracks(score_name)
         self._build_bgm(tracks)
 
-        def playbgm(factor: float):
+        def play_bgm(factor: float):
             self._play_positions = {}  # BGMポーズデータの初期化
             self._bgm_fade.set_immediate(factor)
             self._apply_bgm_gain()
@@ -198,10 +198,10 @@ class SoundManager:
                 px.channels[ch_no].play(self.sounds[ch_no], loop=True)
 
         if fade_in_frames > 0:
-            playbgm(0.0)
+            play_bgm(0.0)
             self._bgm_fade.begin(target_factor=1.0, duration_frames=fade_in_frames)
         else:
-            playbgm(1.0)
+            play_bgm(1.0)
 
     def _build_bgm(self, tracks: list[str]):
         """楽曲を構成するMMLトラックデータを再生用独自Soundオブジェクトに割り付け"""

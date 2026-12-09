@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/08 22:58:33.41",
+    "savetime": "2026/12/09 12:57:11.07",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -849,10 +849,10 @@
     },
     "flags": [],
     "pt": {
-        "turns": 14,
-        "foods": 86,
-        "golds": 75,
-        "point": "p04",
+        "turns": 16,
+        "foods": 84,
+        "golds": 82,
+        "point": "p01",
         "ptefx": []
     },
     "chars": {
@@ -870,8 +870,8 @@
                 "max_hp": 36,
                 "max_mp": 11,
                 "level": 3,
-                "exp": 71,
-                "hp": 25,
+                "exp": 91,
+                "hp": 2,
                 "mp": 11
             }
         ]
