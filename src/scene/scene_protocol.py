@@ -12,6 +12,7 @@ SITUATION = Literal["field", "battle", "system"]
 SCENE_NAME = Literal[
     "splash",
     "title",
+    "reset",
     "config",
     # "keyconfig",
     "dataload",

@@ -9,6 +9,7 @@ from .scene_protocol import SCENE_NAME
 # 個別シーン用モジュール
 from .scene_splash import SceneSplash
 from .scene_title import SceneTitle
+from .scene_reset import SceneReset
 from .scene_config import SceneConfig
 from .scene_nameentry import SceneNameEntry
 from .scene_charamake import SceneCharaMake
@@ -26,6 +27,7 @@ _registry: dict[SCENE_NAME, Type] = {}
 
 _registry["splash"] = SceneSplash
 _registry["title"] = SceneTitle
+_registry["reset"] = SceneReset
 _registry["dataload"] = SceneDataLoad
 _registry["config"] = SceneConfig
 _registry["newgame"] = SceneNameEntry

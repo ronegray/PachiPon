@@ -147,6 +147,10 @@ class SoundManager:
         self._bgm_fade = FadeController()  # current_factor=1.0からスタート
         self._lib_music_score = MusicScoreLibrary()
 
+        self._play_positions: dict[
+            int, tuple[int, float] | None
+        ] = {}  # BGM中断／再開用 ch(snd, pos)
+
     # ---------- config反映 ----------
     def set_basegain_factor(self, factor_level: float = 0.7, seq_ch: tuple = BGM_CHANNELS):
         """音量コンフィグ定義値factor_level(1.0~0.0)をベースに音量係数を設定"""
@@ -187,6 +191,7 @@ class SoundManager:
         self._build_bgm(tracks)
 
         def playbgm(factor: float):
+            self._play_positions = {}  # BGMポーズデータの初期化
             self._bgm_fade.set_immediate(factor)
             self._apply_bgm_gain()
             for ch_no in BGM_CHANNELS:
@@ -211,6 +216,20 @@ class SoundManager:
         for ch in BGM_CHANNELS:
             px.channels[ch].stop()
         self._bgm_fade.set_immediate(1.0)  # 次回再生に備えて基準へ戻す
+
+    def pause_music(self, is_pause: bool):
+        if is_pause:
+            for ch in BGM_CHANNELS:
+                self._play_positions[ch] = px.channels[ch].play_pos()
+                px.channels[ch].stop()
+        else:
+            for ch in BGM_CHANNELS:
+                pos = self._play_positions[ch]
+                if pos is None:
+                    continue
+                else:
+                    px.channels[ch].play(self.sounds[ch], sec=pos[1], loop=True)
+            self._play_positions = {}  # BGMポーズデータの初期化
 
     def stop_music_fadeout(self, fade_frames: int, on_complete: Callable | None = None):
         if self._bgm_fade.state != FadeState.NONE:
