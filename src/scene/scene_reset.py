@@ -17,16 +17,18 @@ class SceneReset(BaseScene):
         """初期化"""
         super().__init__()
         self.situation = "system"
+        # コマンド実行抑止
+        di.ref.cmdmgr.pause_command(True)
+        # このシーン用BGMはなく、一時停止のみ
+        di.ref.sndmgr.pause_music(True)
 
         # メニュー生成
         self.wndmgr.push_stack(MenuReset)
 
         self.load_bgm()
 
-    def load_bgm(self) -> None:
-        """シーン切替時のBGMロード"""
-        # このシーン用BGMはなく、一時停止のみ
-        di.ref.sndmgr.pause_music(True)
+    # def load_bgm(self) -> None:
+    #     """シーン切替時のBGMロード"""
 
     def update(self) -> None:
         """更新ループ"""
@@ -35,7 +37,8 @@ class SceneReset(BaseScene):
             self.wndmgr.update() in (WindowAction.DISCARD, WindowAction.CLOSE)
             and self.wndmgr.has_stack is False
         ):
-            di.ref.sndmgr.pause_music(False)
+            di.ref.cmdmgr.pause_command(False)  # コマンド実行抑止解除
+            di.ref.sndmgr.pause_music(False)  # BGM再開
             di.ref.scnmgr.previous_scene(False)
 
     def draw(self) -> None:

@@ -30,6 +30,7 @@ class CommandManager:
 
     _commands: list[CommandProtocol]
     _on_empty: list[Callable] | None
+    is_pause: bool = False
 
     def __init__(self) -> None:
         CommandManager._commands = []
@@ -46,6 +47,10 @@ class CommandManager:
         判断する（空になった理由がEntity系かSystem系かは関知しない）。
         """
         return len(self._commands) == 0
+
+    def pause_command(self, set_pause: bool) -> None:
+        """コマンドマネージャの実行を抑止する"""
+        CommandManager.is_pause = set_pause
 
     def set_on_empty(self, callbacks: list[Callable] | None) -> None:
         """スタックが空になった時に実行する関数を登録"""
@@ -65,6 +70,9 @@ class CommandManager:
 
     def update(self) -> None:
         """スタック最上段のみを1フレーム分進行させる。"""
+        if CommandManager.is_pause:
+            # ポーズ中は早期リターン
+            return
         if self.is_empty:
             return
         if self._commands[-1].update() == CommandPhase.FIN:
@@ -76,6 +84,9 @@ class CommandManager:
 
     def draw(self) -> None:
         """スタック最上段のみ描画"""
+        if CommandManager.is_pause:
+            # ポーズ中は早期リターン
+            return
         if self.is_empty:
             return
         display_info = self._commands[-1].draw()

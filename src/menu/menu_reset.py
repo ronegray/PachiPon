@@ -48,11 +48,13 @@ class MenuReset(Menu):
 
     def to_previous(self):
         """元の画面にもどる"""
-        di.ref.sndmgr.pause_music(False)
-        di.ref.scnmgr.previous_scene(is_load_bgm=False)
+        di.ref.cmdmgr.pause_command(False)  # コマンド実行抑止解除
+        di.ref.sndmgr.pause_music(False)  # BGM再開
+        di.ref.scnmgr.previous_scene(False)
 
     def to_title(self):
         """タイトル画面への不可逆遷移"""
+        di.ref.cmdmgr.pause_command(False)  # コマンド実行抑止解除
         di.ref.scnmgr.change_scene("title")
 
     def to_exit(self):
