@@ -30,42 +30,51 @@ class Party:
     - フィールドでの先頭キャラ描画およびフィールド移動処理
     """
 
-    _member_list: list[Character] = []
+    # _member_list: list[Character] = []
     _max_members = 3  # 最大パーティメンバー数
-    _top_index = 0  # リスト先頭キャラのインデックス
-    _field_sprite: FieldSprite
-    _is_event_point: bool
-    _pt_is_moving: bool
-    _pt_is_encount: bool
-    _pt_on_route: Route | None
-    _move_speed: float
-    _current_point: EventPoint
-    _move_target_point_id: str = ""
-    _world_x: float
-    _world_y: float
-    _pt_foods: int
-    _pt_golds: int
-    past_turns: int = 0
-    info_window: Window
-    pt_msg_window: Window
+    # _top_index = 0  # リスト先頭キャラのインデックス
+    # _field_sprite: FieldSprite
+    # _is_event_point: bool
+    # _pt_is_moving: bool
+    # _pt_is_encount: bool
+    # _pt_on_route: Route | None
+    # _move_speed: float
+    # _current_point: EventPoint
+    # _move_target_point_id: str = ""
+    # _world_x: float
+    # _world_y: float
+    # _pt_foods: int
+    # _pt_golds: int
+    # past_turns: int = 0
+    # info_window: Window
+    # pt_msg_window: Window
     dummy_window: Window
 
     def __init__(self, map: MapGraph):
         """初期化"""
         self.map = map
-        self.cmdmgr = di.ref.cmdmgr
-        self.scnmgr = di.ref.scnmgr
+        # di.ref.cmdmgr = di.ref.cmdmgr
+        # di.ref.scnmgr = di.ref.scnmgr
+
+        self._member_list: list[Character] = []
+        # self._max_members = 3  # 最大パーティメンバー数
+        self._top_index = 0  # リスト先頭キャラのインデックス
+        # self._field_sprite: FieldSprite
+        self._move_target_point_id: str = ""
+        self.past_turns: int = 0
+        self.info_window: Window
+        self.pt_msg_window: Window
 
         # フィールド画面用スプライトの設定
         self._field_sprite: FieldSprite
 
         # 関連フラグの設定
-        self._pt_is_moving = False  # 移動中フラグ
-        self._pt_is_encount = False  # エンカウントフラグ
-        self._pt_on_route = None  # 現在ルートの設定
+        self._pt_is_moving: bool = False  # 移動中フラグ
+        self._pt_is_encount: bool = False  # エンカウントフラグ
+        self._pt_on_route: Route | None = None  # 現在ルートの設定
         self._pt_is_battle = False  # 戦闘中フラグ
-        self._is_event_point = True
-        self._move_speed = 2.0  # 移動速度（ピクセル/フレーム）
+        self._is_event_point: bool = True
+        self._move_speed: float = 2.0  # 移動速度（ピクセル/フレーム）
 
         # 現在地の設定
         start_point = "p01"
@@ -74,13 +83,13 @@ class Party:
             errmsg = f"指定されたイベントポイント({start_point})は定義されていません"
             logger.critical(errmsg, exc_info=True)
             raise KeyError(errmsg)
-        self._current_point = tmp_point
-        self._world_x = self._current_point.x
-        self._world_y = self._current_point.y
+        self._current_point: EventPoint = tmp_point
+        self._world_x: float = self._current_point.x
+        self._world_y: float = self._current_point.y
 
         # パーティー単位のパラメータ
-        self._pt_foods = INITIAL_FOODS
-        self._pt_golds = INITIAL_GOLD
+        self._pt_foods: int = INITIAL_FOODS
+        self._pt_golds: int = INITIAL_GOLD
         self._pt_efx_cache: set = set()  # ItemID
 
         # 移動用ジェネレータ変数にダミーを定義
@@ -110,12 +119,12 @@ class Party:
             sprite_type=len(self._member_list),  # type:ignore
             param=EntityParam(
                 name="ほげほげふーばー" + str(len(self._member_list)),
-                strength=px.rndi(3, 18),
+                strength=999,
                 arcane=px.rndi(3, 18),
                 endurance=px.rndi(3, 18),
                 speed=px.rndi(3, 18),
                 luck=px.rndi(3, 18),
-                max_hp=px.rndi(2, 12),
+                max_hp=9999,
                 max_mp=px.rndi(2, 12),
             ),
             sprite=PlayerSprite(char_x, char_y, len(self._member_list)),  # type:ignore
@@ -490,7 +499,7 @@ class Party:
         if self._pt_foods <= 0:
             self._pt_foods = 0
             cmd1 = FoodShortageEffect(self.dummy_window)
-            self.cmdmgr.push_command(cmd1)
+            di.ref.cmdmgr.push_command(cmd1)
             for mem in actives:
                 hp_damage = self.field_damage(mem.param.hp, mem.param.hp // 10, True)
                 mem.decrease_hp(hp_damage)
@@ -499,7 +508,7 @@ class Party:
             if is_foods:
                 # 0以下になった初回だけメッセージ表示
                 cmd2 = FoodShortageMessage(self.pt_msg_window)
-                self.cmdmgr.push_command(cmd2)
+                di.ref.cmdmgr.push_command(cmd2)
         else:
             for mem in actives:
                 mem.increase_hp(mem.bonus_end + comsume_foods)
@@ -515,7 +524,7 @@ class Party:
                 cmd = CommonEffectWrapper(
                     self.dummy_window, func=efx_screen_flash, params=[px.COLOR_PURPLE, 3]
                 )
-                self.cmdmgr.push_command(cmd)
+                di.ref.cmdmgr.push_command(cmd)
                 mem.decrease_hp(hp_damage)
 
     def get_item(self, item_id: ItemID) -> ItemDef:
@@ -544,7 +553,7 @@ class Party:
             try:
                 next(self.move_generator)  # type:ignore
                 # 戦闘開始
-                if self._pt_is_encount and self.cmdmgr.is_empty:
+                if self._pt_is_encount and di.ref.cmdmgr.is_empty:
                     if self.get_pt_efx("escape_battle"):
                         cmd = CommonFieldMessage(
                             self.pt_msg_window,
@@ -556,7 +565,7 @@ class Party:
                         di.ref.cmdmgr.push_command(cmd)
                         self.remove_pt_efx("escape_battle")
                     else:
-                        self.scnmgr.next_scene("battlesplash")
+                        di.ref.scnmgr.next_scene("battlesplash")
                     self._pt_is_encount = False
             except StopIteration:
                 pass

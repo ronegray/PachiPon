@@ -6,7 +6,7 @@ import logging
 
 import service_locater as di
 from const import SoundID
-from helper import upper_int_spaced, format_leftright
+from helper import upper_int_spaced, upper_int_zeroed, upper_int
 from gameutils.lib.window.window_base import Menu, Window
 from gameutils.lib.window.window_protocol import MENU_WINDOW_TYPE, WindowAction
 from entity.equipments import EquipSlot
@@ -18,13 +18,12 @@ logger = logging.getLogger(__name__)
 class MenuStatus(Menu):
     def __init__(self, parent: Menu) -> None:
         # 情報表示ウインドウのサイズ
-        param_w, param_h = 128, 136  # ステータス
-        equip_w, equip_h = 128, 88  # 装備
+        param_w, param_h = 128, 120  # ステータス
+        equip_w, equip_h = 128, 112  # 装備
         skill_w, skill_h = 80, 144  # 習得スキル
-        padding = 2
         pos_x = parent.x + Window._chip_size
         pos_y = parent.y + Window._chip_size
-
+        padding = 2
         self.windows: dict[MENU_WINDOW_TYPE, Window] = {}
         self.windows["sub"] = Window("basic", pos_x, pos_y, param_w, param_h, "once")
         self.windows["sub2"] = Window(
@@ -55,51 +54,34 @@ class MenuStatus(Menu):
         param = member.param
 
         # メインステータス
-        status_lines = f"{param.name}"
-        status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-        status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
+        # status_lines = f"{param.name}"
+        # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
+        status_lines = f"{param.name:　<8}　　Ｌｖ{upper_int_zeroed(param.level, 2)}"
+        status_lines += f"\n{upper_int_spaced(member.next_exp, 8) + 'expでLvUP'}"
         status_lines += (
-            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+            f"\n　Ｈ　Ｐ　{upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
         )
         status_lines += (
-            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+            f"\n　Ｍ　Ｐ　{upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
         )
-        status_lines += f"\n筋　力： {
-            format_leftright(
-                upper_int_spaced(member.strength, 3),
-                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n魔　力： {
-            format_leftright(
-                upper_int_spaced(member.arcane, 3),
-                f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n耐　久： {
-            format_leftright(
-                upper_int_spaced(member.endurance, 3),
-                f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n速　度： {
-            format_leftright(
-                upper_int_spaced(member.speed, 3),
-                f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n幸　運： {
-            format_leftright(
-                upper_int_spaced(member.luck, 3),
-                f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-                18,
-            )
-        }"
-
+        # status_lines += f"\n　筋　力： {
+        #     format_leftright(
+        #         upper_int_spaced(member.strength, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+        #         16,
+        #     )
+        # }"
+        status_lines += f"\n　筋　力： {upper_int_spaced(member.strength, 3)}（＋{upper_int(member.bonus_str)}）"
+        status_lines += (
+            f"\n　魔　力： {upper_int_spaced(member.arcane, 3)}（＋{upper_int(member.bonus_arc)}）"
+        )
+        status_lines += f"\n　耐　久： {upper_int_spaced(member.endurance, 3)}（＋{upper_int(member.bonus_end)}）"
+        status_lines += (
+            f"\n　速　度： {upper_int_spaced(member.speed, 3)}（＋{upper_int(member.bonus_spd)}）"
+        )
+        status_lines += (
+            f"\n　幸　運： {upper_int_spaced(member.luck, 3)}（＋{upper_int(member.bonus_lck)}）"
+        )
         self.windows["sub"].message_list = [status_lines]
 
         # 装備項目の構築
@@ -112,6 +94,9 @@ class MenuStatus(Menu):
             (EquipSlot.CONSUME_2, "消費２"),
         ]
         equip_lines = ""
+        attack_pow = 0
+        defend_pow = 0
+        magpenalty = 0
         for slot, label in slots:
             pooled_item = member.equipments.get_slot(slot)
             if pooled_item is None:
@@ -119,7 +104,13 @@ class MenuStatus(Menu):
             else:
                 _, plent = pooled_item
                 item_name = plent.ins.param.name
+                if slot == EquipSlot.WEAPON:
+                    attack_pow = plent.ins.param.expect_damage
+                elif slot == EquipSlot.GUARDER:
+                    defend_pow = plent.ins.param.defvalue
+                    magpenalty = plent.ins.param.magpenalty
             equip_lines += f"　{label}： {item_name}\n"
+        equip_lines += f"　　攻撃：{upper_int_spaced(attack_pow, 2)}\n　　防御：{upper_int_spaced(defend_pow, 2)}　魔法阻害：{upper_int_spaced(magpenalty, 1)}"
         self.windows["sub2"].message_list = [equip_lines]
 
         # スキル項目の構築

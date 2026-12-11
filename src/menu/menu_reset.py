@@ -4,6 +4,7 @@
 
 import logging
 import pyxel as px
+from init_state import ios
 from gameutils.lib.window.window_base import Menu, ExecResult, RsltContinue
 import service_locater as di
 
@@ -54,7 +55,11 @@ class MenuReset(Menu):
 
     def to_title(self):
         """タイトル画面への不可逆遷移"""
-        di.ref.cmdmgr.clear_commands()
+        # di.ref.cmdmgr.clear_commands()
+        ios(True)
+        # パーティー用情報ウィンドウ定義
+        di.ref.pt.generate_pt_window()
+
         di.ref.cmdmgr.pause_command(False)  # コマンド実行抑止解除
         di.ref.scnmgr.change_scene("title")
 

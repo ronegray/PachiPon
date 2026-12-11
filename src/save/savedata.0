@@ -1,48 +1,50 @@
 {
     "ver": 1,
-    "savetime": "2026/12/09 12:57:11.07",
+    "savetime": "2026/12/11 23:13:26.23",
     "events": {
         "p01": {
             "ready_count": 0,
             "dice_values": [
-                6,
+                4,
                 2,
-                1,
-                6,
+                5,
                 3,
-                6,
-                5,
-                5,
-                6
+                3,
+                4,
+                2,
+                2,
+                4
             ],
             "opened": []
         },
         "p02": {
             "ready_count": 0,
             "dice_values": [
-                1
+                4
             ],
             "opened": []
         },
         "p03": {
             "ready_count": 0,
             "dice_values": [
-                2
+                3
             ],
             "opened": []
         },
         "p04": {
             "ready_count": 0,
             "dice_values": [
-                1
+                3
             ],
-            "opened": []
+            "opened": [
+                "INCREASE_FOOD"
+            ]
         },
         "p05": {
             "ready_count": 0,
             "dice_values": [
-                4,
-                3,
+                6,
+                1,
                 5
             ],
             "opened": []
@@ -51,8 +53,8 @@
             "ready_count": 0,
             "dice_values": [
                 6,
-                6,
-                2
+                5,
+                4
             ],
             "opened": []
         },
@@ -66,18 +68,18 @@
         "p08": {
             "ready_count": 0,
             "dice_values": [
-                4,
-                5,
-                3
+                2,
+                3,
+                1
             ],
             "opened": []
         },
         "p09": {
             "ready_count": 0,
             "dice_values": [
-                4,
                 5,
-                3
+                6,
+                4
             ],
             "opened": []
         },
@@ -85,13 +87,13 @@
             "ready_count": 0,
             "dice_values": [
                 6,
+                1,
+                3,
                 5,
-                6,
                 2,
                 6,
-                6,
-                1,
-                6,
+                2,
+                2,
                 2
             ],
             "opened": []
@@ -106,77 +108,77 @@
         "p12": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                6,
-                6
+                2,
+                4,
+                4
             ],
             "opened": []
         },
         "p13": {
             "ready_count": 0,
             "dice_values": [
-                5
+                2
             ],
             "opened": []
         },
         "p14": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                5,
-                4
+                4,
+                6,
+                6
             ],
             "opened": []
         },
         "p15": {
             "ready_count": 0,
             "dice_values": [
-                4
+                6
             ],
             "opened": []
         },
         "p16": {
             "ready_count": 0,
             "dice_values": [
-                1
+                6
             ],
             "opened": []
         },
         "p17": {
             "ready_count": 0,
             "dice_values": [
-                3,
+                5,
+                1,
+                6,
+                1,
                 4,
-                4,
-                3,
+                1,
                 4,
                 6,
-                2,
-                1,
-                2
+                3
             ],
             "opened": []
         },
         "p18": {
             "ready_count": 0,
             "dice_values": [
-                2,
-                5,
+                1,
+                4,
+                1,
                 1,
                 5,
-                2,
-                1,
+                4,
                 6,
-                2,
-                5
+                1,
+                1
             ],
             "opened": []
         },
         "p19": {
             "ready_count": 0,
             "dice_values": [
-                3,
-                3,
+                2,
+                1,
                 4
             ],
             "opened": []
@@ -184,37 +186,45 @@
         "p20": {
             "ready_count": 0,
             "dice_values": [
+                6,
+                2,
                 2,
                 1,
-                4,
-                4,
-                1,
-                5,
-                4,
+                3,
                 2,
-                6
+                2,
+                3,
+                4
             ],
             "opened": []
         },
         "p21": {
             "ready_count": 0,
             "dice_values": [
-                3
+                6
             ],
             "opened": []
         },
         "p22": {
             "ready_count": 0,
             "dice_values": [
-                5,
                 1,
-                1
+                3,
+                2
             ],
             "opened": []
         },
         "p23": {
             "ready_count": 0,
             "dice_values": [
+                6,
+                6,
+                2,
+                3,
+                1,
+                1,
+                5,
+                4,
                 6
             ],
             "opened": []
@@ -222,96 +232,104 @@
         "p24": {
             "ready_count": 0,
             "dice_values": [
-                6,
-                6,
-                5
+                4,
+                2,
+                6
             ],
             "opened": []
         },
         "p25": {
             "ready_count": 0,
             "dice_values": [
-                2,
-                4,
                 6,
                 4,
-                5,
-                5,
-                5,
+                4,
+                2,
                 1,
-                3
+                3,
+                2,
+                2,
+                2
             ],
             "opened": []
         },
         "p26": {
             "ready_count": 0,
             "dice_values": [
-                2
+                4
             ],
             "opened": []
         },
         "p27": {
             "ready_count": 0,
             "dice_values": [
-                2
+                5
             ],
             "opened": []
         },
         "p28": {
             "ready_count": 0,
             "dice_values": [
-                6
+                1
             ],
             "opened": []
         },
         "p29": {
             "ready_count": 0,
             "dice_values": [
-                5
+                6
             ],
             "opened": []
         },
         "p30": {
             "ready_count": 0,
             "dice_values": [
-                2
+                3
             ],
             "opened": []
         },
         "p31": {
             "ready_count": 0,
             "dice_values": [
-                3
+                2
             ],
             "opened": []
         },
         "p32": {
             "ready_count": 0,
             "dice_values": [
-                1,
-                6,
-                5
+                2,
+                3,
+                2
             ],
             "opened": []
         },
         "p33": {
             "ready_count": 0,
             "dice_values": [
-                5
+                3,
+                3,
+                4,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1
             ],
             "opened": []
         },
         "p34": {
             "ready_count": 0,
             "dice_values": [
-                6,
+                1,
+                3,
+                3,
                 2,
-                1,
-                3,
-                3,
-                1,
-                3,
                 5,
+                3,
+                3,
+                4,
                 1
             ],
             "opened": []
@@ -319,41 +337,41 @@
         "p35": {
             "ready_count": 0,
             "dice_values": [
-                1,
+                2,
                 4,
-                1
+                4
             ],
             "opened": []
         },
         "p36": {
             "ready_count": 0,
             "dice_values": [
-                1,
                 3,
-                5,
+                6,
+                2,
+                6,
                 1,
-                3,
-                3,
+                6,
+                6,
                 1,
-                5,
-                6
+                1
             ],
             "opened": []
         },
         "p37": {
             "ready_count": 0,
             "dice_values": [
-                3,
-                5,
-                4
+                2,
+                1,
+                6
             ],
             "opened": []
         },
         "p38": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                4,
+                1,
+                2,
                 4
             ],
             "opened": []
@@ -361,9 +379,9 @@
         "p39": {
             "ready_count": 0,
             "dice_values": [
-                4,
-                3,
-                1
+                6,
+                6,
+                6
             ],
             "opened": []
         },
@@ -371,30 +389,30 @@
             "ready_count": 0,
             "dice_values": [
                 3,
-                3,
                 6,
+                3,
                 2,
                 6,
-                5,
-                5,
+                6,
                 3,
-                6
+                3,
+                1
             ],
             "opened": []
         },
         "p41": {
             "ready_count": 0,
             "dice_values": [
-                6
+                5
             ],
             "opened": []
         },
         "p42": {
             "ready_count": 0,
             "dice_values": [
-                6,
+                3,
                 5,
-                1
+                4
             ],
             "opened": []
         },
@@ -408,62 +426,62 @@
         "p44": {
             "ready_count": 0,
             "dice_values": [
-                3,
-                6,
-                3
+                5,
+                5,
+                1
             ],
             "opened": []
         },
         "p45": {
             "ready_count": 0,
             "dice_values": [
+                1,
                 3,
-                6,
                 6,
                 4,
-                1,
+                4,
                 5,
-                2,
-                3,
-                6
+                1,
+                1,
+                3
             ],
             "opened": []
         },
         "p46": {
             "ready_count": 0,
             "dice_values": [
-                5
+                3
             ],
             "opened": []
         },
         "p47": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                3,
-                4
+                2,
+                2,
+                2
             ],
             "opened": []
         },
         "p48": {
             "ready_count": 0,
             "dice_values": [
-                4,
-                5,
-                5,
-                5,
                 5,
                 3,
-                5,
+                6,
+                2,
                 1,
-                3
+                1,
+                6,
+                5,
+                5
             ],
             "opened": []
         },
         "p49": {
             "ready_count": 0,
             "dice_values": [
-                3
+                4
             ],
             "opened": []
         },
@@ -477,22 +495,30 @@
         "p51": {
             "ready_count": 0,
             "dice_values": [
-                3,
                 1,
-                6
+                5,
+                3
             ],
             "opened": []
         },
         "p52": {
             "ready_count": 0,
             "dice_values": [
-                6
+                3
             ],
             "opened": []
         },
         "p53": {
             "ready_count": 0,
             "dice_values": [
+                1,
+                3,
+                4,
+                1,
+                3,
+                3,
+                2,
+                1,
                 1
             ],
             "opened": []
@@ -500,139 +526,139 @@
         "p54": {
             "ready_count": 0,
             "dice_values": [
-                6,
+                1,
                 3,
-                1
+                3
             ],
             "opened": []
         },
         "p55": {
             "ready_count": 0,
             "dice_values": [
-                2,
-                3,
-                1
+                4,
+                5,
+                6
             ],
             "opened": []
         },
         "p56": {
             "ready_count": 0,
             "dice_values": [
-                5,
                 4,
-                5,
-                4,
-                5,
                 2,
-                5,
+                3,
+                4,
                 1,
-                4
+                1,
+                2,
+                6,
+                6
             ],
             "opened": []
         },
         "p57": {
             "ready_count": 0,
             "dice_values": [
-                4
+                3
             ],
             "opened": []
         },
         "p58": {
             "ready_count": 0,
             "dice_values": [
+                6,
                 2,
-                5,
+                1,
                 1,
                 5,
-                6,
-                3,
                 5,
-                5,
-                3
+                2,
+                4,
+                4
             ],
             "opened": []
         },
         "p59": {
             "ready_count": 0,
             "dice_values": [
-                3
+                2
             ],
             "opened": []
         },
         "p60": {
             "ready_count": 0,
             "dice_values": [
+                3,
                 6,
                 4,
-                4,
-                2,
                 5,
-                4,
-                4,
-                3,
-                3
+                2,
+                1,
+                1,
+                1,
+                1
             ],
             "opened": []
         },
         "p61": {
             "ready_count": 0,
             "dice_values": [
-                1,
-                5,
-                1
+                6,
+                3,
+                4
             ],
             "opened": []
         },
         "p62": {
             "ready_count": 0,
             "dice_values": [
-                6,
-                6,
-                3
+                1,
+                4,
+                6
             ],
             "opened": []
         },
         "p63": {
             "ready_count": 0,
             "dice_values": [
-                3
+                2
             ],
             "opened": []
         },
         "p64": {
             "ready_count": 0,
             "dice_values": [
-                6,
+                5,
+                1,
                 2,
-                3,
+                1,
                 6,
-                1,
-                1,
                 2,
                 5,
-                3
+                2,
+                4
             ],
             "opened": []
         },
         "p65": {
             "ready_count": 0,
             "dice_values": [
+                2,
                 1,
-                2,
-                2,
+                4,
                 5,
-                5,
-                3,
-                3,
-                5,
-                3
+                1,
+                6,
+                6,
+                4,
+                2
             ],
             "opened": []
         },
         "p66": {
             "ready_count": 0,
             "dice_values": [
-                1
+                4
             ],
             "opened": []
         },
@@ -640,7 +666,7 @@
             "ready_count": 0,
             "dice_values": [
                 5,
-                3,
+                6,
                 2
             ],
             "opened": []
@@ -657,60 +683,76 @@
         "p69": {
             "ready_count": 0,
             "dice_values": [
-                2,
                 5,
-                5
+                2,
+                6
             ],
             "opened": []
         },
         "p70": {
             "ready_count": 0,
             "dice_values": [
-                6
+                6,
+                3,
+                2,
+                4,
+                5,
+                1,
+                4,
+                3,
+                1
             ],
             "opened": []
         },
         "p71": {
             "ready_count": 0,
             "dice_values": [
-                2
+                6,
+                3,
+                4,
+                1,
+                2,
+                2,
+                2,
+                3,
+                5
             ],
             "opened": []
         },
         "p72": {
             "ready_count": 0,
             "dice_values": [
-                5,
-                6,
-                6
+                1,
+                3,
+                2
             ],
             "opened": []
         },
         "p73": {
             "ready_count": 0,
             "dice_values": [
-                3
+                2
             ],
             "opened": []
         },
         "p74": {
             "ready_count": 0,
             "dice_values": [
-                3
+                5
             ],
             "opened": []
         },
         "p75": {
             "ready_count": 0,
             "dice_values": [
-                5
+                3
             ],
             "opened": []
         },
         "p76": {
             "ready_count": 0,
             "dice_values": [
-                3
+                5
             ],
             "opened": []
         },
@@ -724,21 +766,21 @@
         "p78": {
             "ready_count": 0,
             "dice_values": [
-                5
+                6
             ],
             "opened": []
         },
         "p79": {
             "ready_count": 0,
             "dice_values": [
-                3
+                4
             ],
             "opened": []
         },
         "p80": {
             "ready_count": 0,
             "dice_values": [
-                5
+                4
             ],
             "opened": []
         },
@@ -746,29 +788,29 @@
             "ready_count": 0,
             "dice_values": [
                 3,
-                4,
-                1
+                5,
+                6
             ],
             "opened": []
         },
         "p82": {
             "ready_count": 0,
             "dice_values": [
-                5
+                2
             ],
             "opened": []
         },
         "p83": {
             "ready_count": 0,
             "dice_values": [
-                3,
+                6,
+                1,
+                6,
                 2,
-                3,
-                5,
-                5,
-                4,
-                3,
+                1,
+                6,
                 2,
+                5,
                 6
             ],
             "opened": []
@@ -776,38 +818,38 @@
         "p84": {
             "ready_count": 0,
             "dice_values": [
-                6,
-                5,
+                4,
                 1,
-                5,
-                2,
                 3,
-                5,
+                4,
+                2,
                 1,
-                3
+                1,
+                4,
+                5
             ],
             "opened": []
         },
         "p85": {
             "ready_count": 0,
             "dice_values": [
-                2,
-                2,
-                6
+                1,
+                3,
+                1
             ],
             "opened": []
         },
         "p86": {
             "ready_count": 0,
             "dice_values": [
-                5
+                2
             ],
             "opened": []
         },
         "p87": {
             "ready_count": 0,
             "dice_values": [
-                5
+                4
             ],
             "opened": []
         },
@@ -821,7 +863,7 @@
         "p89": {
             "ready_count": 0,
             "dice_values": [
-                1
+                2
             ],
             "opened": []
         },
@@ -835,24 +877,24 @@
         "p91": {
             "ready_count": 0,
             "dice_values": [
-                4
+                3
             ],
             "opened": []
         },
         "p92": {
             "ready_count": 0,
             "dice_values": [
-                1
+                2
             ],
             "opened": []
         }
     },
     "flags": [],
     "pt": {
-        "turns": 16,
-        "foods": 84,
-        "golds": 82,
-        "point": "p01",
+        "turns": 10,
+        "foods": 103,
+        "golds": 76,
+        "point": "p03",
         "ptefx": []
     },
     "chars": {
@@ -861,18 +903,18 @@
                 "sprite_type": 0
             },
             {
-                "name": "\u30c6\u30b9\u30bf\u30fc\uff11",
-                "strength": 14,
-                "arcane": 6,
-                "endurance": 12,
-                "speed": 7,
-                "luck": 6,
-                "max_hp": 36,
-                "max_mp": 11,
-                "level": 3,
-                "exp": 91,
-                "hp": 2,
-                "mp": 11
+                "name": "\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042",
+                "strength": 18,
+                "arcane": 16,
+                "endurance": 4,
+                "speed": 3,
+                "luck": 3,
+                "max_hp": 12,
+                "max_mp": 29,
+                "level": 2,
+                "exp": 52,
+                "hp": 5,
+                "mp": 29
             }
         ]
     },
@@ -899,5 +941,10 @@
             "stat": 0
         }
     },
-    "pl_stack": []
+    "pl_stack": [
+        [
+            4097,
+            1
+        ]
+    ]
 }
