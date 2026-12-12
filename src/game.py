@@ -13,7 +13,7 @@ from const import APP_WIDTH, APP_HEIGHT, APP_TITLE, APP_FPS
 import service_locater as di
 from scene.scene_splash import SceneSplash
 from scene.scene_reset import SceneReset
-
+from scene.scene_nameentry import SceneNameEntry
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -73,6 +73,7 @@ class GameApp:
         if is_pressed("start") and di.ref.scnmgr.get_now_scene().__class__ not in (
             SceneSplash,
             SceneReset,
+            SceneNameEntry,
         ):
             di.ref.scnmgr.next_scene("reset")
         di.ref.scnmgr.update()

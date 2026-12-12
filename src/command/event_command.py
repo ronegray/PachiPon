@@ -11,12 +11,13 @@ import service_locater as di
 from gameutils.lib.window.window_base import Menu, Window, MenuYesNo
 from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
-from helper import diceroll, upper_int_spaced, format_leftright
+from helper import diceroll  # , upper_int_spaced, format_leftright
 from flag import FlagID
 from item.item_protocol import ItemID
 from event.event_protocol import Event, EventID, EventType
 from field_map import EventPoint
 from command.command_base import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
+from menu.helper_build_status import build_params
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -269,56 +270,57 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         )
 
     def build_status(self, member, target) -> None:
-        """ステータス表示内容の構築（装備含む）"""
-        param = member.param
+        """ステータス表示内容の構築"""
+        # param = member.param
 
-        # メインステータス
-        status_lines = f"{param.name}"
-        status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-        status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
-        status_lines += (
-            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        )
-        status_lines += (
-            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
-        )
-        status_lines += f"\n筋　力： {
-            format_leftright(
-                upper_int_spaced(member.strength, 3),
-                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n魔　力： {
-            format_leftright(
-                upper_int_spaced(member.arcane, 3),
-                f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n耐　久： {
-            format_leftright(
-                upper_int_spaced(member.endurance, 3),
-                f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n速　度： {
-            format_leftright(
-                upper_int_spaced(member.speed, 3),
-                f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n幸　運： {
-            format_leftright(
-                upper_int_spaced(member.luck, 3),
-                f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-                18,
-            )
-        }"
+        # # メインステータス
+        # status_lines = f"{param.name}"
+        # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
+        # status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
+        # status_lines += (
+        #     f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+        # )
+        # status_lines += (
+        #     f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        # )
+        # status_lines += f"\n筋　力： {
+        #     format_leftright(
+        #         upper_int_spaced(member.strength, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n魔　力： {
+        #     format_leftright(
+        #         upper_int_spaced(member.arcane, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n耐　久： {
+        #     format_leftright(
+        #         upper_int_spaced(member.endurance, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n速　度： {
+        #     format_leftright(
+        #         upper_int_spaced(member.speed, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n幸　運： {
+        #     format_leftright(
+        #         upper_int_spaced(member.luck, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
+        #         18,
+        #     )
+        # }"
 
-        target.message_list = [status_lines]
+        # target.message_list = [status_lines]
+        target.message_list = build_params(member, "next")
 
 
 def flgevent2_d(self) -> Generator[list, None, None]:

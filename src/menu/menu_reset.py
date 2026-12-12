@@ -17,6 +17,7 @@ class MenuReset(Menu):
         menu_pos = (86, 98)
         menu_shape = [1, 3]
         super().__init__("basic", *menu_pos, menu_shape, "MenuReset")
+        self.cursor_row_offset += 2  # k8x12Sの縦長分対応
 
     # def key_check(self) -> WindowAction:
     #     """キー入力の確認と応答"""

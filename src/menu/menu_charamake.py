@@ -3,16 +3,15 @@
 """
 
 import logging
-import pyxel as px
 import service_locater as di
 from const import SoundID, BONUS_POINT, BASE_PARAM, INITIAL_MAX_PARAM
-from helper import upper_int_spaced, format_leftright
+from helper import upper_int_spaced
 from gameutils.base.file.file_system import check_file, read_json
 from gameutils.lib.window.window_base import Menu, Window, MenuYesNo, ExecResult, RsltPush
 from gameutils.lib.window.window_protocol import WindowAction
 from assets.asset_map import AssetID, AssetMap
 from entity.character import Character
-
+from .helper_build_status import build_params
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -31,19 +30,40 @@ class MenuCharaMake(Menu):
         self.assigned = 0  # 振り分け済ポイント
 
         self.hero = hero
-        # メニューウインドウのサイズ
-        gain_w = 128  # 上昇項目選択
-        menu_pos_x, menu_pos_y = Window._chip_size, 76
-        menu_shape = [1, 5]
-        super().__init__("basic", menu_pos_x, menu_pos_y, menu_shape, "MenuLevelup", gain_w)
+        # # メニューウインドウのサイズ
+        # gain_w = 128  # 上昇項目選択
+        # menu_pos_x, menu_pos_y = Window._chip_size, 76
+        # menu_shape = [1, 5]
+        # super().__init__("basic", menu_pos_x, menu_pos_y, menu_shape, "MenuLevelup", gain_w)
+        # self.cursor_row_offset += 2  # k8x12Sの縦長分対応
+        # 情報表示ウインドウのサイズ
+        param_w, param_h = 128, 128  # ステータス
+        # gain_w = 128  # 上昇項目選択
+        # padding = 2
+        pos_x, pos_y = 10, 24
+        menu_y_offset = 48
+
+        # menu_pos = (pos_x, pos_y + param_h + padding)
+        menu_shape = [1, 5]  #
+
+        # メニュー本体はパラメータ側
+        # super().__init__("basic", *menu_pos, menu_shape, "MenuLevelup", gain_w)
+        self.item_list: list
+        self.overview: str = ""
+        self.build_status()
+        super().__init__("basic", pos_x, pos_y + menu_y_offset, menu_shape, self.item_list)
         self.cursor_row_offset += 2  # k8x12Sの縦長分対応
+
+        self.windows["sub3"] = Window("basic", pos_x, pos_y, param_w, param_h, "once")
+        self.windows["sub3"].message_list = [self.overview]
+        # self.build_status()
 
         # ボーナスポイント現在値
         bonus_w, bonus_h = 104, 24
         offset = 2
         self.windows["sub"] = Window(
             "basic",
-            self.x + self.width + offset,
+            self.x + param_w + offset,
             self.y - bonus_h,
             bonus_w,
             bonus_h,
@@ -52,14 +72,31 @@ class MenuCharaMake(Menu):
         self.set_bonuspoint_string()
 
         # パラメータ項目説明ウインドウ
-        param_w = 104
+        desc_w = 104
         self.windows["sub2"] = Window(
-            "basic", self.x + self.width + offset, self.y, param_w, self.height, "once"
+            "basic", self.x + param_w + offset, self.y, desc_w, self.height, "once"
         )
         self.set_description_string()
 
         # YesNoダイアログ応答内容
         self.ans: dict[str, bool | None] = {"answer": None, "finished": False}
+
+    def build_status(self) -> None:
+        """ステータス表示内容の構築（ステータスのみ）"""
+        self.item_list = []
+        for key, param_text in build_params(self.hero, "current").items():
+            if key in ("name", "exp", "hp", "mp"):
+                self.overview += f"{param_text}\n"
+                continue
+            self.item_list.append(
+                [
+                    {
+                        "id": f"{param_text.lstrip()}",
+                        "action": "ask_confirm",
+                        "args": [key],
+                    }
+                ]
+            )
 
     def set_bonuspoint_string(self) -> None:
         """残りボーナスポイント表示"""
@@ -147,6 +184,8 @@ class MenuCharaMake(Menu):
                 self.se.play(self.ui_se["DECIDE"])
                 self.assigned = max(0, self.assigned - 1)
                 self.set_bonuspoint_string()
+                self.build_status()
+                self.build_menu_items(self.item_list)
             else:
                 self.se.play(SoundID.ERROR)
 
@@ -184,6 +223,8 @@ class MenuCharaMake(Menu):
                     self.se.play(SoundID.DECIDE)
                     self.assigned = min(self.bonus_max, self.assigned + 1)
                     self.set_bonuspoint_string()
+                    self.build_status()
+                    self.build_menu_items(self.item_list)
                 else:
                     self.se.play(SoundID.ERROR)
             else:
@@ -225,55 +266,62 @@ class MenuCharaMake(Menu):
         return RC
 
     def draw(self) -> None:
-        super().draw()
-        member = self.hero
-        for i, y in enumerate(self.row_y_pos):
-            match i:
-                case 0:
-                    param = f"{
-                        format_leftright(
-                            upper_int_spaced(member.strength, 2),
-                            f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                            14,
-                        )
-                    }"
-                case 1:
-                    param = f"{
-                        format_leftright(
-                            upper_int_spaced(member.arcane, 2),
-                            f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
-                            14,
-                        )
-                    }"
-                case 2:
-                    param = f"{
-                        format_leftright(
-                            upper_int_spaced(member.endurance, 2),
-                            f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-                            14,
-                        )
-                    }"
-                case 3:
-                    param = f"{
-                        format_leftright(
-                            upper_int_spaced(member.speed, 2),
-                            f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-                            14,
-                        )
-                    }"
-                case 4:
-                    param = f"{
-                        format_leftright(
-                            upper_int_spaced(member.luck, 2),
-                            f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-                            14,
-                        )
-                    }"
-            px.text(
-                self.width - self.font.text_width(param) - Window._chip_size,  # type: ignore
-                y + self.height - self.cursor_row_offset,
-                param,  # type: ignore
-                px.COLOR_WHITE,
-                self.font,
-            )  # type: ignore
+        """描画"""
+        self.windows["sub"].draw()
+        self.windows["sub"].draw_message()
+        self.windows["sub2"].draw()
+        self.windows["sub2"].draw_message()
+        self.windows["sub3"].draw()
+        self.windows["sub3"].draw_message(offset_y=-3)
+        self.draw_main()
+        # member = self.hero
+        # for i, y in enumerate(self.row_y_pos):
+        #     match i:
+        #         case 0:
+        #             param = f"{
+        #                 format_leftright(
+        #                     upper_int_spaced(member.strength, 2),
+        #                     f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+        #                     14,
+        #                 )
+        #             }"
+        #         case 1:
+        #             param = f"{
+        #                 format_leftright(
+        #                     upper_int_spaced(member.arcane, 2),
+        #                     f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
+        #                     14,
+        #                 )
+        #             }"
+        #         case 2:
+        #             param = f"{
+        #                 format_leftright(
+        #                     upper_int_spaced(member.endurance, 2),
+        #                     f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
+        #                     14,
+        #                 )
+        #             }"
+        #         case 3:
+        #             param = f"{
+        #                 format_leftright(
+        #                     upper_int_spaced(member.speed, 2),
+        #                     f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
+        #                     14,
+        #                 )
+        #             }"
+        #         case 4:
+        #             param = f"{
+        #                 format_leftright(
+        #                     upper_int_spaced(member.luck, 2),
+        #                     f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
+        #                     14,
+        #                 )
+        #             }"
+        #     px.text(
+        #         self.width - self.font.text_width(param) - Window._chip_size,  # type: ignore
+        #         y + self.height - self.cursor_row_offset,
+        #         param,  # type: ignore
+        #         px.COLOR_WHITE,
+        #         self.font,
+        #     )  # type: ignore
         self.windows["sub2"].draw_message()

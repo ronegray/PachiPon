@@ -13,6 +13,7 @@
   - 基本的機能のみ提供。用途に応じて継承する
 """
 
+import logging
 from dataclasses import dataclass, field
 from typing import Callable, Any
 from itertools import zip_longest
@@ -29,6 +30,9 @@ from gameutils.lib.window.window_protocol import (
 from ._wrapper_input import WindowInputWrapper, set_default_pyxel_input
 from gameutils.input_protocol import InputHandler, INPUT_MODE
 from gameutils.libconfig import ResourcePath
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 
 class WindowInputHandler:
@@ -580,7 +584,11 @@ class Menu:
                 text_x = (
                     self.windows["main"].x + self.column_x_pos[col_idx] + Window._chip_size
                 )  # カーソルの右隣
-                text_y = self.windows["main"].y + self.row_y_pos[row_idx]
+                try:
+                    text_y = self.windows["main"].y + self.row_y_pos[row_idx]
+                except IndexError:
+                    logger.debug(self.menu_items, row_idx)
+                    quit()
                 px.text(text_x, text_y, item.item_label, px.COLOR_WHITE, self.font)
         self.draw_cursor()
 
