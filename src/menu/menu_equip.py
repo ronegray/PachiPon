@@ -87,7 +87,7 @@ class MenuSelectEquipSlot(Menu):
         equips = build_equips(member)
         for slot, label in equips.items():
             if slot in ("overview1", "overview2"):
-                break
+                continue
             self.item_list.append(
                 [
                     {

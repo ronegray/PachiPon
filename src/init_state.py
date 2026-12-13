@@ -114,7 +114,7 @@ def ios(is_reset: bool):
     #     member.equipments.equip_on_consume(EquipSlot.CONSUME_1, ItemID.HEALPOT)
     #     member.equipments.equip_on_consume(EquipSlot.CONSUME_2, ItemID.MAGICPOT)
 
-    # from skill import SkillID
+    # from skill.skill_protocol import SkillID
 
     # # di.ref.hero.skills.learn_skill(SkillID.SACRED_ARROW)
     # pt.get_member(0).skills.learn_skill(SkillID.SACRED_ARROW)

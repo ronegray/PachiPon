@@ -320,7 +320,7 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         # }"
 
         # target.message_list = [status_lines]
-        target.message_list = build_params(member, "next")
+        target.message_list = [param for param in build_params(member, "next").values()]
 
 
 def flgevent2_d(self) -> Generator[list, None, None]:

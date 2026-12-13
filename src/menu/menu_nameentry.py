@@ -12,7 +12,7 @@ from gameutils.lib.window.window_protocol import WindowAction
 from const import APP_FPS, SoundID
 from assets.asset_map import AssetID, AssetMap
 import service_locater as di
-from entity.entity_param import EntityParam
+# from entity.entity_param import EntityParam
 
 
 # ロギング設定
@@ -20,9 +20,9 @@ logger = logging.getLogger(__name__)
 
 
 class MenuNameEntry(Menu):
-    def __init__(self, param: EntityParam):
-        # 名前引き渡し用キャラクタパラメータ
-        self.param = param
+    def __init__(self) -> None:  # , name_package: list[str]):
+        # # 名前引き渡し用キャラクタパラメータ
+        # self.name_package: list[str] = name_package
 
         path = check_file(AssetMap.get_assetpath(AssetID.DATA_LETTER))
         if path is not None:
@@ -38,7 +38,7 @@ class MenuNameEntry(Menu):
         self.max_name_length = 8
         self.prefix = "名前　：　"
         self.input_name_string = ""
-        self.name_string = self.prefix + self.input_name_string
+        self.name_strings = self.prefix + self.input_name_string
         self.warning_counter: int = 0  # 注意メッセージの表示中カウンタ
         self.warning_frames: int = APP_FPS * 3  # 注意メッセージの表示フレーム数
         self.warning_message: str = ""  # 注意メッセージの内容
@@ -66,9 +66,9 @@ class MenuNameEntry(Menu):
             px.frame_count % APP_FPS < APP_FPS // 2
             or len(self.input_name_string) == self.max_name_length
         ):
-            self.windows["sub"].set_message([self.name_string])
+            self.windows["sub"].set_message([self.name_strings])
         else:
-            self.windows["sub"].set_message([self.name_string + "＿"])
+            self.windows["sub"].set_message([self.name_strings + "＿"])
         # 注意メッセージ表示カウンタ更新
         if self.warning_counter > 0:
             self.warning_counter -= 1
@@ -104,8 +104,8 @@ class MenuNameEntry(Menu):
                     self.warning_message = "名前が入力されていません"
                     return
                 else:
-                    self.param.name = self.input_name_string
-                    di.ref.scnmgr.next_scene("charamake")
+                    # self.name_strings.name = self.input_name_string
+                    di.ref.scnmgr.next_scene("charamake", self.input_name_string)
                     return
             case "片":
                 self.build_menu_items(self.name_chars[1])
@@ -124,7 +124,7 @@ class MenuNameEntry(Menu):
         else:
             self.input_name_string += selected_item.item_label
 
-        self.name_string = self.prefix + self.input_name_string
+        self.name_strings = self.prefix + self.input_name_string
 
     def delete_letter(self) -> None:
         """入力名前文字列の末尾を削除"""
@@ -134,7 +134,7 @@ class MenuNameEntry(Menu):
         else:
             tmpStr = self.input_name_string[:-1]
             self.input_name_string = tmpStr
-            self.name_string = self.prefix + self.input_name_string
+            self.name_strings = self.prefix + self.input_name_string
 
     def draw(self):
         super().draw()

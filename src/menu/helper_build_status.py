@@ -47,6 +47,27 @@ def build_params(member: Character, exp_mode: EXP_MODE) -> dict[str, str]:
     return status_dicts
 
 
+def build_params_dict(member: Character, exp_mode: EXP_MODE) -> tuple[list[str], list[dict]]:
+    """メニュー項目用辞書タイプのパラメータを取得"""
+    item_list: list = []
+    overviews: dict = {}
+    for key, param_text in build_params(member, exp_mode).items():
+        if key in ("name", "exp", "hp", "mp"):
+            overviews[key] = param_text
+            continue
+        item_list.append(
+            [
+                {
+                    "id": f"{param_text.lstrip()}",
+                    "action": "ask_confirm",
+                    "args": [key],
+                }
+            ]
+        )
+    overview = f"{overviews['name']}\n{overviews['exp']}\n{overviews['hp']}\n{overviews['mp']}\n"
+    return [overview], item_list
+
+
 def build_equips(member: Character) -> dict[EquipSlot | str, str]:
     """装備表示内容の構築"""
     slots = [
