@@ -4,6 +4,7 @@
 """
 
 import logging
+from random import choice
 import pyxel as px
 from gameutils.base.file.file_system import check_file, read_json
 from gameutils.base.text.text_manager import FontManager, shadowed_text
@@ -35,6 +36,13 @@ class MenuNameEntry(Menu):
         menu_shape = [11, 9]
         super().__init__("basic", *menu_pos, menu_shape, self.name_chars[0])
 
+        path = check_file(AssetMap.get_assetpath(AssetID.DATA_ALLYNAME))
+        if path:
+            self.candidate_name_list = [
+                name for names in read_json(path).values() for name in names
+            ]
+        else:
+            self.candidate_name_list = ["Ｊａｎｅ・ｄｏｅ", "Ｊｏｈｎ・ｄｏｅ"]
         self.max_name_length = 8
         self.prefix = "名前　：　"
         self.input_name_string = ""
@@ -83,6 +91,10 @@ class MenuNameEntry(Menu):
         elif self.inputkey.cancel():
             self.se.play(SoundID.CANCEL)
             self.delete_letter()
+        elif self.inputkey.menu():
+            self.se.play(SoundID.PAGE_ARROW)
+            self.input_name_string = choice(self.candidate_name_list)
+            self.name_strings = self.prefix + self.input_name_string
         elif self.inputkey.start():
             self.se.play(SoundID.DECIDE)
             # 文字種３パターンのは矩形リストなので代表でindex0を使用
@@ -137,11 +149,16 @@ class MenuNameEntry(Menu):
             self.name_strings = self.prefix + self.input_name_string
 
     def draw(self):
-        super().draw()
+        """描画"""
+
+        self.windows["sub"].draw()
+        self.windows["sub"].draw_message(offset_y=-2)
+        self.windows["main"].draw()
+        self.draw_main()
         shadowed_text(
             self.windows["sub"].x,
             self.windows["sub"].y + self.windows["sub"].height + self.cursor_row_offset,
-            "決定キー：文字入力　キャンセルキー：文字削除\nED：名前確定　スタートキー：カーソルをEDへ",
+            "決定キー：文字入力　キャンセルキー：文字削除\nED：名前確定\nスタートキー：カーソルをEDへ メニューキー：ランダム名",
             px.COLOR_LIGHT_BLUE,
             self.windows["main"].font,
         )

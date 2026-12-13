@@ -210,7 +210,14 @@ class Party:
         path = check_file(AssetMap.get_assetpath(AssetID.DATA_ALLYNAME))
         if path:
             candidate_name_list = read_json(path)
-            newbie_name = choice(candidate_name_list[newbie_sprite_type.name])
+            member_name_list = [member.param.name for member in self.get_allmember()]
+            # newbie_name = choice(candidate_name_list[newbie_sprite_type.name])
+            candidates = [
+                name
+                for name in candidate_name_list[newbie_sprite_type.name]
+                if name not in member_name_list
+            ]
+            newbie_name = choice(candidates)
         else:
             newbie_name = "Ｊ・ｄｏｅ"
         # キャラクタレベル
@@ -270,6 +277,14 @@ class Party:
 
         return newbie
 
+    def replace_ptmember(self, old_member: Character, new_member: Character) -> None:
+        """パーティーメンバーの交代"""
+        new_member.inherit_equips(old_member)
+        new_member.inherit_skills(old_member)
+        idx = self._member_list.index(old_member)
+        self._member_list.pop(idx)
+        self._member_list.insert(idx, new_member)
+
     def add_ptmember(self, new_member: Character) -> bool:
         """パーティーメンバーの追加"""
         if len(self._member_list) >= self._max_members:
@@ -277,15 +292,15 @@ class Party:
         self._member_list.append(new_member)
         return True
 
-    def remove_ptmember(self, chara_id: int) -> None:
-        """パーティーメンバーの削除"""
-        if len(self._member_list) == 1 or chara_id == 0:
-            return
+    # def remove_ptmember(self, chara_id: int) -> None:
+    #     """パーティーメンバーの削除"""
+    #     if len(self._member_list) == 1 or chara_id == 0:
+    #         return
 
-        for i, mem in enumerate(self._member_list):
-            if mem.chara_id == chara_id:
-                break
-        self._member_list.pop(i)  # type: ignore
+    #     for i, mem in enumerate(self._member_list):
+    #         if mem.chara_id == chara_id:
+    #             break
+    #     self._member_list.pop(i)  # type: ignore
 
     def set_field_sprite(self):
         """先頭キャラのスプライトイメージをフィールド描画用として設定"""

@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/12 14:35:02.34",
+    "savetime": "2026/12/13 19:42:30.58",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -889,10 +889,10 @@
     },
     "flags": [],
     "pt": {
-        "turns": 2,
-        "foods": 98,
+        "turns": 3,
+        "foods": 97,
         "golds": 54,
-        "point": "p05",
+        "point": "p92",
         "ptefx": []
     },
     "chars": {
@@ -912,7 +912,7 @@
                 "level": 1,
                 "exp": 4,
                 "hp": 9999,
-                "mp": 8
+                "mp": 5
             }
         ],
         "1": [

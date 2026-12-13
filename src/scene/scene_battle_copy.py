@@ -212,7 +212,8 @@ class SceneBattle(BaseScene):
     def command_enemy_skill(self, enemy: Enemy, action: ActionPattern) -> btl_cmd.CommandBaseBattle:
         """エネミー技系コマンドの生成"""
 
-        skill_id = choice(list(enemy.skills.get_learned_skill_id()))
+        # skill_id = choice(list(enemy.skills.get_learned_skill_id()))
+        skill_id = choice(enemy.skills.get_learned_skill_id())
         skill_def = di.ref.sklrps.get_def(skill_id)
         if skill_def.target_type in (SkillTargetType.ALLY, SkillTargetType.ALLIES):  # type: ignore
             target = choice(self.enemy_list)

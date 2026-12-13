@@ -245,13 +245,14 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
             self.display_info.graphic_command = None
             yield [SeqSubCmd.WAIT, 0]
             yield ["", f"{target_member.param.name}：それでは、お元気で・・・"]
-            # スキルの継承
-            newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
-            # 装備の継承
-            target_member.equipments.inherit_equips(newbie)
+            # # スキルの継承
+            # newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
+            # # 装備の継承
+            # target_member.equipments.inherit_equips(newbie)
 
-            di.ref.pt.remove_ptmember(target_member.chara_id)
-            di.ref.pt.add_ptmember(newbie)
+            # di.ref.pt.remove_ptmember(target_member.chara_id)
+            # di.ref.pt.add_ptmember(newbie)
+            di.ref.pt.replace_ptmember(target_member, newbie)
         elif rc == WindowAction.CLOSE:
             yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
 

@@ -314,6 +314,7 @@ class MenuCharaMake(Menu):
             self.set_bonuspoint_string()
             self.build_status()
             self.build_menu_items(self.item_list)
+            self.se.play(SoundID.PAGE_LR)
         return WindowAction.CONTINUE
 
     def update(self) -> WindowAction:
