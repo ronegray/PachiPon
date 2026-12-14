@@ -4,7 +4,7 @@
 
 import logging
 from math import hypot
-from random import choice
+from random import choice, uniform
 import pyxel as px
 from const import ENCOUNT_THRESHOLD, FIELD_MESSAGE_HEIGHT, INITIAL_FOODS, INITIAL_GOLD, BONUS_POINT
 from assets.asset_map import AssetID, AssetMap
@@ -567,9 +567,46 @@ class Party:
         if self._pt_is_moving:
             try:
                 next(self.move_generator)  # type:ignore
-                # 戦闘開始
+
                 if self._pt_is_encount and di.ref.cmdmgr.is_empty:
-                    if self.get_pt_efx("escape_battle"):
+                    # 戦闘開始
+                    rate = 2.5
+                    base = 5
+                    threat = self._pt_on_route.threat  # type: ignore
+                    if threat * rate + base < self.average_level_active:
+                        # 背景確保
+                        bgimage: px.Image = px.Image(px.width, px.height)
+                        bgimage.blt(0, 0, px.screen, 0, 0, px.width, px.height)
+                        # 獲得報酬の計算
+                        factor = uniform(0.8, 1.2)  # ±20%
+                        exp = max(1, round(1.33**threat * (1 + 0.2 * threat) * factor))
+                        for mem in self.get_allmember():
+                            # mem.param.exp += exp
+                            mem.gain_exp(exp)
+                        gold = max(1, round((threat + 1) * factor))
+                        self.earn_gold(gold)
+                        # メッセージ
+                        cmd = CommonFieldMessage(
+                            self.pt_msg_window,
+                            msg_list=[
+                                "今となってはこの程度の相手など",
+                                "もはや敵ではなかった",
+                                f"それぞれ{exp}の 経験値を得た",
+                                f"{gold}ゴールドを　手に入れた",
+                            ],
+                        )
+                        di.ref.cmdmgr.push_command(cmd)
+
+                        # self._pt_is_encount = False
+                        # レベルアップ処理制御シーンへ
+                        parent = di.ref.scnmgr.get_now_scene()
+                        di.ref.scnmgr.next_scene(
+                            "rewards",
+                            parent.build_context(),  # type: ignore
+                            parent.message_window,  # type: ignore
+                            bgimage,
+                        )
+                    elif self.get_pt_efx("escape_battle"):
                         cmd = CommonFieldMessage(
                             self.pt_msg_window,
                             msg_list=[

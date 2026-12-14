@@ -29,5 +29,6 @@ SCENE_NAME = Literal[
     # "fixedbattle",
     "battlemenu",
     "afterbattle",
+    "rewards",
     "ending",
 ]

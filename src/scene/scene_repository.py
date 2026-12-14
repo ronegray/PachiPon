@@ -19,7 +19,7 @@ from .scene_fieldevent import SceneFieldEvent
 from .scene_battlesplash import SceneBattleSplash
 from .scene_battle import SceneBattle  # , SceneFixedBattle
 from .scene_battlemenu import SceneBattleMenu
-from .scene_afterbattle import SceneAfterBattle
+from .scene_afterbattle import SceneAfterBattle, SceneRewards
 from .scene_shop import SceneShop
 from .scene_savedata import SceneDataLoad, SceneDataSave
 
@@ -41,6 +41,7 @@ _registry["battle"] = SceneBattle
 # _registry["fixedbattle"] = SceneFixedBattle
 _registry["battlemenu"] = SceneBattleMenu
 _registry["afterbattle"] = SceneAfterBattle
+_registry["rewards"] = SceneRewards
 _registry["datasave"] = SceneDataSave
 _registry["ending"] = SceneSplash
 

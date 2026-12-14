@@ -146,15 +146,15 @@ class Character(EntityBase):
         self.equipments.equip_off(EquipSlot.GUARDER)
         di.ref.pl_item.destroy(pooled[0])  # type: ignore
         # 受け取った装備セットの所有者を変更して差し替え
-        receiverd_equips = sender.equipments
-        receiverd_equips.change_owner(self.chara_id)
-        self.equipments = receiverd_equips
+        received_equips = sender.equipments
+        received_equips.change_owner(self.chara_id)
+        self.equipments = received_equips
 
     def inherit_skills(self, sender: Character) -> None:
         """スキルセットを受け取って差し替え"""
-        receiverd_skills = sender.skills
-        receiverd_skills.change_owner(self.chara_id)
-        self.skills = receiverd_skills
+        received_skills = sender.skills
+        received_skills.change_owner(self.chara_id)
+        self.skills = received_skills
 
     def save_character(self) -> list[dict]:
         """セーブデータに保存するパラメタを辞書形式で返す"""
