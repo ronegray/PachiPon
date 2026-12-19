@@ -36,8 +36,6 @@ class MenuSelectEquipSlot(Menu):
         param_w, param_h = 128, 128  # ステータス
         equip_w, equip_h = 128, 112  # 装備
         padding = 2
-        # pos_x = parent.x + Window._chip_size
-        # pos_y = parent.y + Window._chip_size
         pos_x, pos_y = 1, 1
 
         menu_pos = (pos_x, pos_y + param_h + padding)
@@ -59,31 +57,7 @@ class MenuSelectEquipSlot(Menu):
         """メニューアイテム生成"""
         self.item_list.clear()
         member = di.ref.pt.get_member(self.member_index)
-        # # 装備項目の構築
-        # slots = [
-        #     (EquipSlot.WEAPON, "武　器"),
-        #     (EquipSlot.GUARDER, "防　具"),
-        #     (EquipSlot.ACCESSORY_1, "装飾１"),
-        #     (EquipSlot.ACCESSORY_2, "装飾２"),
-        #     (EquipSlot.CONSUME_1, "消費１"),
-        #     (EquipSlot.CONSUME_2, "消費２"),
-        # ]
-        # for slot, label in slots:
-        #     pooled_item = member.equipments.get_slot(slot)
-        #     if pooled_item is None:
-        #         item_name = "なし"
-        #     else:
-        #         _, plent = pooled_item
-        #         item_name = plent.ins.param.name
-        #     self.item_list.append(
-        #         [
-        #             {
-        #                 "id": f"{label}： {item_name}",
-        #                 "action": "equip_item",
-        #                 "args": [slot],
-        #             }
-        #         ]
-        #     )
+        # 装備項目の構築
         equips = build_equips(member)
         for slot, label in equips.items():
             if slot in ("overview1", "overview2"):
@@ -103,54 +77,6 @@ class MenuSelectEquipSlot(Menu):
     def build_status(self) -> None:
         """ステータス表示内容の構築（ステータスのみ）"""
         member = di.ref.pt.get_member(self.member_index)
-        # param = member.param
-
-        # status_lines = f"{param.name}"
-        # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-        # status_lines += f"\n経験値： {upper_int_spaced(param.exp, 6)}"
-        # status_lines += (
-        #     f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        # )
-        # status_lines += (
-        #     f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
-        # )
-        # status_lines += f"\n筋　力： {
-        #     format_leftright(
-        #         upper_int_spaced(member.strength, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n魔　力： {
-        #     format_leftright(
-        #         upper_int_spaced(member.arcane, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n耐　久： {
-        #     format_leftright(
-        #         upper_int_spaced(member.endurance, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n速　度： {
-        #     format_leftright(
-        #         upper_int_spaced(member.speed, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n幸　運： {
-        #     format_leftright(
-        #         upper_int_spaced(member.luck, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-        #         18,
-        #     )
-        # }"
-
-        # self.windows["sub"].message_list = [status_lines]
         self.windows["sub"].message_list = [
             param for param in build_params(member, "current").values()
         ]
@@ -224,13 +150,6 @@ class MenuSelectEquipSlot(Menu):
 
     def draw(self):
         """描画"""
-        # for name, win in self.windows.items():
-        #     win.draw()
-        #     win.draw_message(offset_y = -3)
-        #     if name == "main":
-        #         self.draw_main()
-        #         win.draw_message(offset_y = 60)
-
         self.windows["sub"].draw()
         self.windows["sub"].draw_message(offset_y=-3)
         self.windows["main"].draw()

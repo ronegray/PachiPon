@@ -24,8 +24,7 @@ class SceneNameEntry(BaseScene):
         self.bgpos_x = (px.width - self.bgimage.width) // 2
         self.bgpos_y = (px.height - self.bgimage.height) // 2
 
-        # self.name_strings: list[str] = []
-        self.wndmgr.push_stack(MenuNameEntry)  # , self.name_strings)
+        self.wndmgr.push_stack(MenuNameEntry)
 
         """このシーンでは遷移元（タイトル）のBGMを引き継ぐ為load_bgmは無し"""
 

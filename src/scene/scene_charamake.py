@@ -43,7 +43,6 @@ class SceneCharaMake(BaseScene):
             speed=BASE_PARAM,
             luck=BASE_PARAM,
         )
-        # self.param = di.ref.scnmgr.get_now_scene().param  # type: ignore
 
         self.sprite = PlayerSprite(0, 0, PlayerSpriteType.HERO)
         self.hero = Character(chara_id=0, param=self.param, sprite=self.sprite)
@@ -63,68 +62,8 @@ class SceneCharaMake(BaseScene):
             ]
         )
 
-        # # パラメータ用ウインドウの生成
-        # param_pos = (Window._chip_size, Window._chip_size)
-        # param_size = (128, 136)
-        # self.param_window = Window("basic", *param_pos, *param_size, "once")
-        # self.build_status()
-
         # メニュー生成
         self.wndmgr.push_stack(MenuCharaMake, self.hero)
-
-    # def build_status(self) -> None:
-    #     """ステータス表示内容の構築（ステータスのみ）"""
-    #     # member = self.hero
-    #     # param = member.param
-
-    #     # status_lines = f"{param.name}"
-    #     # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-    #     # status_lines += f"\n経験値： {upper_int_spaced(param.exp, 6)}"
-    #     # status_lines += (
-    #     #     f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-    #     # )
-    #     # status_lines += (
-    #     #     f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
-    #     # )
-    #     # status_lines += f"\n筋　力： {
-    #     #     format_leftright(
-    #     #         upper_int_spaced(member.strength, 3),
-    #     #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-    #     #         18,
-    #     #     )
-    #     # }"
-    #     # status_lines += f"\n魔　力： {
-    #     #     format_leftright(
-    #     #         upper_int_spaced(member.arcane, 3),
-    #     #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-    #     #         18,
-    #     #     )
-    #     # }"
-    #     # status_lines += f"\n耐　久： {
-    #     #     format_leftright(
-    #     #         upper_int_spaced(member.endurance, 3),
-    #     #         f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-    #     #         18,
-    #     #     )
-    #     # }"
-    #     # status_lines += f"\n速　度： {
-    #     #     format_leftright(
-    #     #         upper_int_spaced(member.speed, 3),
-    #     #         f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-    #     #         18,
-    #     #     )
-    #     # }"
-    #     # status_lines += f"\n幸　運： {
-    #     #     format_leftright(
-    #     #         upper_int_spaced(member.luck, 3),
-    #     #         f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-    #     #         18,
-    #     #     )
-    #     # }"
-    #     # self.param_window.message_list = [status_lines]
-    #     self.param_window.message_list = [param
-    #                                       for param
-    #                                       in build_params(self.hero, "next").values()]
 
     def update(self):
         """更新処理"""
@@ -132,7 +71,6 @@ class SceneCharaMake(BaseScene):
             if self.wndmgr.has_stack:
                 self.wndmgr.update()
             else:
-                # self.build_status()
                 ctx = EntityContext(
                     situation=self.situation,
                     actor=self.hero,
@@ -160,11 +98,8 @@ class SceneCharaMake(BaseScene):
             self.bgimage.height,
             colkey=px.COLOR_BLACK,
         )
-        # self.param_window.draw()
-        # self.param_window.draw_message()
         self.message_window.draw()
         self.message_window.draw_message(offset_x=16, offset_y=-3)
 
-        # if di.ref.cmdmgr.is_empty:
         if self.wndmgr.has_stack:
             self.wndmgr.draw()

@@ -8,36 +8,10 @@
 
 import logging
 
-# from setup_log import setup_logging
 import service_locater as di
-
-# from const import APP_FPS
-# from gameutils.base.file.file_system import check_file, read_json
-# from gameutils.base.input.input_system import initialize_input, load_keyconfig
-# from gameutils.base.sound.sound_manager import (
-#     SoundManager,
-#     BGM_CHANNELS,
-#     SE_INSTANT_CH,
-#     SE_SUSTAIN_CH,
-# )
-# from gameutils.base.text.text_manager import FontManager
-# from wiring_window_input import wire_window_input_from_input_system
-# from config import ApplicationConfig, CONF_VOLUME  # , CONF_DISP_SIZE, CONF_TEXT_SPEED
-# from assets.asset_map import AssetMap, AssetID
 from flag import FlagManager
-
-# from scene.scene_manager import SceneManager
-# from field_map import MapGraph
 from item.item_pool import ItemPool, StackPool
-
-# from item.item_repository import ItemRepository
-# from entity.enemy_repository import EnemyRepository
 from entity.party import Party
-# from command.command_manager import CommandManager
-# from skill.skill_repository import SkillRepository
-# from effect.dice_roll import DiceRollEffect
-# from effect.effect_repository import EffectRepository
-# from event.event_repository import EventRepository
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -50,16 +24,6 @@ def ios(is_reset: bool):
     logger.info("Initialize - FlagManager")
     flgmgr = FlagManager()
     di.register(di.ServiceKey.FLAG_MANAGER, flgmgr)
-
-    # # サービスロケータ登録：フィールドマップ
-    # logger.info("Initialize - FieldMap")
-    # map = MapGraph()
-    # di.register(di.ServiceKey.MAPGRAPH, map)
-
-    # # サービスロケータ登録：コマンドマネージャ
-    # logger.info("Initialize - CommandManager")
-    # cmdmgr = CommandManager()
-    # di.register(di.ServiceKey.COMMAND_MANAGER, cmdmgr)
 
     # ipl経由の場合は実行不要
     if is_reset:

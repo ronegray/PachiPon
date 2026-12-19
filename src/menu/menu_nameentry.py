@@ -21,10 +21,7 @@ logger = logging.getLogger(__name__)
 
 
 class MenuNameEntry(Menu):
-    def __init__(self) -> None:  # , name_package: list[str]):
-        # # 名前引き渡し用キャラクタパラメータ
-        # self.name_package: list[str] = name_package
-
+    def __init__(self) -> None:
         path = check_file(AssetMap.get_assetpath(AssetID.DATA_LETTER))
         if path is not None:
             self.name_chars = read_json(path)
@@ -116,7 +113,6 @@ class MenuNameEntry(Menu):
                     self.warning_message = "名前が入力されていません"
                     return
                 else:
-                    # self.name_strings.name = self.input_name_string
                     di.ref.scnmgr.next_scene("charamake", self.input_name_string)
                     return
             case "片":

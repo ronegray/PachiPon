@@ -27,9 +27,6 @@ class SceneReset(BaseScene):
 
         self.load_bgm()
 
-    # def load_bgm(self) -> None:
-    #     """シーン切替時のBGMロード"""
-
     def update(self) -> None:
         """更新ループ"""
         # メニュー更新

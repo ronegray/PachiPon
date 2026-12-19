@@ -137,14 +137,10 @@ class SceneConfig(BaseScene):
         x = 96
         y = self.window_titlebar.y + self.window_titlebar.height + Window._chip_size - 1
         for txt in self.config_info:
-            # px.text(x, y, txt, px.COLOR_WHITE, self.window_config_info.font)
             shadowed_text(x, y, txt, px.COLOR_WHITE, self.window_config_info.font)
             y += 13
 
         for name, pad, kbd in self.keybind:
-            # px.text(x, y, name, px.COLOR_WHITE, self.window_config_info.font)
-            # px.text(x + 92, y, pad, px.COLOR_WHITE, self.window_config_info.font)
-            # px.text(x + 124, y, kbd, px.COLOR_WHITE, self.window_config_info.font)
             shadowed_text(x, y, name, px.COLOR_WHITE, self.window_config_info.font)
             shadowed_text(x + 92, y, pad, px.COLOR_WHITE, self.window_config_info.font)
             shadowed_text(x + 124, y, kbd, px.COLOR_WHITE, self.window_config_info.font)

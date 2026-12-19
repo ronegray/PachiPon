@@ -74,8 +74,6 @@ class CommandBaseSequence(CommandProtocol):
         self.display_info.target.update_indicator(True)
         while self.display_info.target.update() == WindowAction.CONTINUE:
             yield [SeqSubCmd.WAIT, 0]
-        # Window側でFalse制御しているはず　問題が起きたら復旧
-        # self.display_info.target.update_indicator(False)
         return
 
     def update(self) -> CommandPhase:

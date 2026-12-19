@@ -11,7 +11,7 @@ import service_locater as di
 import command.entity_command as en_cmd
 from menu.menu_levelup import MenuLevelup
 from scene.scene_base import BaseScene
-from scene.scene_battle import SceneBattle  # , SceneFixedBattle
+from scene.scene_battle import SceneBattle
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -94,10 +94,7 @@ class SceneAfterBattle(SceneRewards):
         self.situation = "system"
         parent_scene = di.ref.scnmgr.get_now_scene()
         self.is_fiexd = parent_scene.is_fixed  # type: ignore
-        if not (
-            # isinstance(parent_scene, SceneBattle) or isinstance(parent_scene, SceneFixedBattle)
-            isinstance(parent_scene, SceneBattle)
-        ):
+        if not (isinstance(parent_scene, SceneBattle)):
             errmsg = f"想定外のシーンから呼び出されました：{parent_scene.__class__.__name__}"
             logger.critical(errmsg, exc_info=True)
             raise TypeError(errmsg)
@@ -111,10 +108,7 @@ class SceneAfterBattle(SceneRewards):
         di.ref.cmdmgr.push_command(
             en_cmd.GrantReward(self.ctx, self.message_window, party=di.ref.pt)
         )
-        # self.target_param: list[str] = []
 
-        # self.phase: LocalPhase = LocalPhase.REWARD
-        # self.ans: dict[str, bool | None] = {"answer": None, "finished": False}
         self.shared_init()
 
     def choose_destination(self) -> None:

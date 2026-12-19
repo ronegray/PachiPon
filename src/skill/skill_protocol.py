@@ -9,8 +9,6 @@ from dataclasses import dataclass
 # fmt: off
 class SkillType(IntEnum):
     """効果の属性"""
-    # ACTIVE  = 0x1_0_0_0
-    # PASSIVE = 0xA_0_0_0
     NONE   = 0b0000_0000
     SACRED = 0b0000_0001
     CURSE  = 0b0000_0010
