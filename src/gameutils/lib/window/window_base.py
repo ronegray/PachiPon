@@ -19,7 +19,7 @@ from typing import Callable, Any
 from itertools import zip_longest
 import pyxel as px
 from gameutils.base.file.file_system import check_file, read_json
-from gameutils.base.text.text_manager import FontManager
+from gameutils.base.text.text_manager import FontManager, draw_text, IconSet, to_plain
 from gameutils.base.text.text_protocol import FONT_SIZE_NAME
 from gameutils.lib.window.window_protocol import (
     WINDOW_MODE,
@@ -147,6 +147,16 @@ class Window:
         self.chip_cnt_h = self.height // self._chip_size
         # ウインドウイメージ生成処理
         self.generate_window()
+
+        self.icons = IconSet(0, 8, 8, px.COLOR_BLACK, 3)
+        self.icons.alias("SACRED", 73)
+        self.icons.alias("CURSE", 74)
+        self.icons.alias("FIRE", 75)
+        self.icons.alias("ICE", 76)
+        self.icons.alias("BOLT", 77)
+        self.icons.alias("MIND", 78)
+        self.icons.alias("SHOCK", 79)
+        self.icons.alias("LIGHT", 80)
 
     def generate_window(self):
         """ウインドウイメージを生成（self.window_imageとして保持）"""
@@ -298,12 +308,20 @@ class Window:
 
     def drawText(self, x: int, y: int, text_list: list, col: int = px.COLOR_WHITE):
         for i, data in enumerate(text_list):
-            px.text(
+            # px.text(
+            #     x,
+            #     y + (i * int(self.fontdata.height * 1.5)),
+            #     data[0],
+            #     col=col,
+            #     font=self.font,
+            # )
+            draw_text(
                 x,
                 y + (i * int(self.fontdata.height * 1.5)),
                 data[0],
                 col=col,
                 font=self.font,
+                icons=self.icons,
             )
 
     def set_message(self, message_text: list[str]) -> None:
@@ -323,21 +341,37 @@ class Window:
         pos_y = self.y + self._chip_size + offset_y
         if self.window_mode == "page":
             text = "" if not self.message_list else self.message_list[0]
-            px.text(
+            # px.text(
+            #     pos_x,
+            #     pos_y + (0 * int(self.fontdata.height * 1.5)),
+            #     text,
+            #     px.COLOR_WHITE,
+            #     font=self.font,
+            # )
+            draw_text(
                 pos_x,
                 pos_y + (0 * int(self.fontdata.height * 1.5)),
                 text,
                 px.COLOR_WHITE,
                 font=self.font,
+                icons=self.icons,
             )
         else:
             for i, text in enumerate(self.message_list):
-                px.text(
+                # px.text(
+                #     pos_x,
+                #     pos_y + (i * int(self.fontdata.height * 1.5)),
+                #     text,
+                #     px.COLOR_WHITE,
+                #     font=self.font,
+                # )
+                draw_text(
                     pos_x,
                     pos_y + (i * int(self.fontdata.height * 1.5)),
                     text,
                     px.COLOR_WHITE,
                     font=self.font,
+                    icons=self.icons,
                 )
 
     def clear_message(self):
@@ -492,7 +526,7 @@ class Menu:
             self.column_x_pos.append(current_x)
 
             if self.font:
-                text_list = [items.item_label for items in column_data]
+                text_list = [to_plain(items.item_label) for items in column_data]
                 max_column_textlen = self.font.text_width(max(text_list, key=self.font.text_width))
             else:
                 # デフォルトフォントの場合の文字長は4ピクセル
@@ -589,7 +623,15 @@ class Menu:
                 except IndexError:
                     logger.debug(self.menu_items, row_idx)
                     quit()
-                px.text(text_x, text_y, item.item_label, px.COLOR_WHITE, self.font)
+                # px.text(text_x, text_y, item.item_label, px.COLOR_WHITE, self.font)
+                draw_text(
+                    text_x,
+                    text_y,
+                    item.item_label,
+                    px.COLOR_WHITE,
+                    self.font,
+                    self.windows["main"].icons,
+                )
         self.draw_cursor()
 
     def draw_cursor(self):

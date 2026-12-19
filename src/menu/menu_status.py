@@ -4,6 +4,7 @@
 
 import logging
 
+# import pyxel as px
 import service_locater as di
 from const import SoundID
 
@@ -11,19 +12,21 @@ from const import SoundID
 from gameutils.lib.window.window_base import Menu, Window
 from gameutils.lib.window.window_protocol import MENU_WINDOW_TYPE, WindowAction
 
+# from skill.skill_protocol import SkillType
 # from entity.equipments import EquipSlot
-from .helper_build_status import build_params, build_equips, build_skill
+from .helper_build_status import build_params, build_equips
+from .helper_build_list import skill_texts
 
 # ロギング設定
 logger = logging.getLogger(__name__)
 
 
 class MenuStatus(Menu):
-    def __init__(self, parent: Menu) -> None:
+    def __init__(self) -> None:
         # 情報表示ウインドウのサイズ
         param_w, param_h = 128, 128  # ステータス
         equip_w, equip_h = 128, 112  # 装備
-        skill_w, skill_h = 80, 144  # 習得スキル
+        skill_w, skill_h = 104, 144  # 習得スキル
         padding = 2
         pos_x, pos_y = 1, 1
 
@@ -50,6 +53,8 @@ class MenuStatus(Menu):
         self.build_status()
 
         self.inputkey = self.windows["sub"].inputkey
+
+        self.skill_def_list: list
 
     # def build_status(self) -> None:
     #     """ステータス表示内容の構築（装備含む）"""
@@ -129,7 +134,10 @@ class MenuStatus(Menu):
             param for param in build_params(member, "next").values()
         ]
         self.windows["sub2"].message_list = [slot for slot in build_equips(member).values()]
-        self.windows["sub3"].message_list = build_skill(member)
+        self.skill_def_list = member.skills.get_learned_skill_def()
+        self.windows["sub3"].message_list = [
+            f"　{skill_texts(skill_def)}" for skill_def in self.skill_def_list
+        ]
 
     def update(self) -> WindowAction:
         """キー入力の確認と応答"""
@@ -147,8 +155,33 @@ class MenuStatus(Menu):
 
     def draw(self):
         """描画"""
-        for name, win in self.windows.items():
-            win.draw()
-            win.draw_message(offset_y=-3)
-            if name == "main":
-                self.draw_main()
+        self.windows["sub"].draw()
+        self.windows["sub"].draw_message(offset_y=-3)
+        self.windows["sub2"].draw()
+        self.windows["sub2"].draw_message(offset_y=-3)
+        self.windows["sub3"].draw()
+        self.windows["sub3"].draw_message()
+        # for i, skill_def in enumerate(self.skill_def_list):
+        #     match skill_def.skill_type:
+        #         case SkillType.SACRED:
+        #             u = 0
+        #         case SkillType.CURSE:
+        #             u = 8
+        #         case SkillType.FIRE:
+        #             u = 16
+        #         case SkillType.ICE:
+        #             u = 24
+        #         case SkillType.BOLT:
+        #             u = 32
+        #         case SkillType.MIND:
+        #             u = 40
+        #         case SkillType.SHOCK:
+        #             u = 48
+        #         case SkillType.LIGHT:
+        #             u = 56
+        #         case _:
+        #             u = 0
+        #     px.blt(self.windows["sub3"].x + 8,
+        #            self.windows["sub3"].y + 11 + (i*13),
+        #            0,
+        #            72+u, 16, 8, 8, colkey=px.COLOR_BLACK)

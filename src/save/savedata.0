@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/14 17:51:38.60",
+    "savetime": "2026/12/18 12:37:09.30",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -891,10 +891,10 @@
         "GRAIL"
     ],
     "pt": {
-        "turns": 75,
-        "foods": 25,
-        "golds": 1473,
-        "point": "p92",
+        "turns": 74,
+        "foods": 26,
+        "golds": 1472,
+        "point": "p22",
         "ptefx": []
     },
     "chars": {
@@ -908,13 +908,13 @@
                 "arcane": 9,
                 "endurance": 14,
                 "speed": 17,
-                "luck": 5,
-                "max_hp": 10051,
-                "max_mp": 39,
-                "level": 7,
-                "exp": 560,
-                "hp": 10051,
-                "mp": 39
+                "luck": 4,
+                "max_hp": 10044,
+                "max_mp": 35,
+                "level": 6,
+                "exp": 559,
+                "hp": 10044,
+                "mp": 35
             }
         ],
         "1": [
@@ -931,7 +931,7 @@
                 "max_hp": 10028,
                 "max_mp": 31,
                 "level": 7,
-                "exp": 564,
+                "exp": 563,
                 "hp": 10028,
                 "mp": 31
             }
@@ -950,7 +950,7 @@
                 "max_hp": 10040,
                 "max_mp": 35,
                 "level": 7,
-                "exp": 564,
+                "exp": 563,
                 "hp": 10040,
                 "mp": 35
             }

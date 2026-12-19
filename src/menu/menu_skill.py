@@ -14,15 +14,16 @@ from gameutils.lib.window.window_base import (
     ExecResult,
     RsltContinue,
     RsltPush,
-    RsltPop,
+    # RsltPop,
     RsltDiscard,
 )
 from const import SoundID
-from helper import upper_int, format_leftright
+
+# from helper import upper_int, format_leftright
 from entity.entity_context import EntityContext
 from skill.skill_protocol import SkillDef, SkillTargetType
 from command.command_base import CommandPackage, CommandBaseAction
-
+from .helper_build_list import generate_item_list, set_actor_name, change_target_item
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -32,7 +33,7 @@ class MenuSelectSkillBattle(Menu):
     """行動サブメニュー：戦闘時使用スキル選択"""
 
     _list_rows: int = 8
-    _menu_col_criteria = {"field": 1, "battle": 2}
+    # _menu_col_criteria = {"field": 1, "battle": 2}
 
     def __init__(
         self,
@@ -45,7 +46,9 @@ class MenuSelectSkillBattle(Menu):
 
         self.item_count: int = 0
         self.skill_list: list[list[dict[str, str | list]]] = []
-        self.generate_item_list()
+        # self.generate_item_list()
+        self.menu_shape: list = []
+        generate_item_list(self)
 
         menu_pos = (ref_window["x"], ref_window["y"])
         menu_size = (
@@ -66,7 +69,9 @@ class MenuSelectSkillBattle(Menu):
             sub_size = (self.width, info_height)
         self.windows["sub"] = Window("basic", *sub_pos, *sub_size, "sub")
 
-        self.change_target_item()
+        self.target_item: dict
+        # self.change_target_item()
+        change_target_item(self)
 
         # フィールド時は利用者名前ウインドウ
         if self.ctx.situation == "field":
@@ -81,123 +86,127 @@ class MenuSelectSkillBattle(Menu):
             )
             self.windows["sub2"].set_message([self.ctx.actor.param.name])
 
-    def generate_item_list(self):
-        """メニュー項目リストの生成：スキル"""
-        # コンテキストシチュエーションに応じてメニューカラム数変更
-        menu_cols = self._menu_col_criteria.get(self.ctx.situation, 1)
+    # def generate_item_list(self):
+    #     """メニュー項目リストの生成：スキル"""
+    #     # コンテキストシチュエーションに応じてメニューカラム数変更
+    #     menu_cols = self._menu_col_criteria.get(self.ctx.situation, 1)
 
-        actor = self.ctx.actor
-        tmplist = actor.skills.get_learned_skill_def()
+    #     actor = self.ctx.actor
+    #     tmplist = actor.skills.get_learned_skill_def()
 
-        self.item_count = len(tmplist)
-        if self.item_count <= 0:
-            self.skill_list = [[{"id": "該当なし", "action": "None", "args": ["習得していない"]}]]
-        else:
-            tmp_item_list = [
-                [
-                    {
-                        "id": format_leftright(skill_def.name, upper_int(skill_def.cost)),
-                        "action": "select_target",
-                        "args": [skill_def],
-                    }
-                ]
-                for skill_def in tmplist
-            ]
-            if len(tmp_item_list) <= 0:
-                self.skill_list = [
-                    [{"id": "該当なし", "action": "None", "args": ["習得していない"]}]
-                ]
-            else:
-                if menu_cols > 1:
-                    self.item_list_multicol(menu_cols, tmp_item_list)
-                else:
-                    self.skill_list = tmp_item_list.copy()
+    #     self.item_count = len(tmplist)
+    #     if self.item_count <= 0:
+    #         self.skill_list = [[{"id": "該当なし", "action": "None", "args": ["習得していない"]}]]
+    #     else:
+    #         tmp_item_list = [
+    #             [
+    #                 {
+    #                     "id": format_leftright(skill_def.name, upper_int(skill_def.cost)),
+    #                     "action": "select_target",
+    #                     "args": [skill_def],
+    #                 }
+    #             ]
+    #             for skill_def in tmplist
+    #         ]
+    #         if len(tmp_item_list) <= 0:
+    #             self.skill_list = [
+    #                 [{"id": "該当なし", "action": "None", "args": ["習得していない"]}]
+    #             ]
+    #         else:
+    #             if menu_cols > 1:
+    #                 self.item_list_multicol(menu_cols, tmp_item_list)
+    #             else:
+    #                 self.skill_list = tmp_item_list.copy()
 
-        self.menu_shape = [min(len(tmplist), menu_cols), len(self.skill_list)]
+    #     self.menu_shape = [min(len(tmplist), menu_cols), len(self.skill_list)]
 
-    def item_list_multicol(self, menu_cols: int, tmp_item_list: list):
-        """シチュエーション毎のメニューカラムに応じたアイテムリスト生成"""
-        tmp_list = []
-        cnt = 0
-        for i, tmp_item in enumerate(tmp_item_list):
-            if i % menu_cols == 0:
-                tmp_list = [].copy()
-            tmp_list.append(tmp_item[0])
-            if len(tmp_list) == menu_cols:
-                self.skill_list.append(tmp_list.copy())
-                cnt += 2
-        if len(tmp_item_list) != cnt:
-            self.skill_list.append(tmp_list.copy())
+    # def item_list_multicol(self, menu_cols: int, tmp_item_list: list):
+    #     """シチュエーション毎のメニューカラムに応じたアイテムリスト生成"""
+    #     tmp_list = []
+    #     cnt = 0
+    #     for i, tmp_item in enumerate(tmp_item_list):
+    #         if i % menu_cols == 0:
+    #             tmp_list = [].copy()
+    #         tmp_list.append(tmp_item[0])
+    #         if len(tmp_list) == menu_cols:
+    #             self.skill_list.append(tmp_list.copy())
+    #             cnt += 2
+    #     if len(tmp_item_list) != cnt:
+    #         self.skill_list.append(tmp_list.copy())
 
-    def change_target_item(self):
-        """選択アイテムを示す内部情報の変更"""
-        try:
-            self.target_item = self.skill_list[self.cursor_position[1]][self.cursor_position[0]]
-            self.set_description_string()
-        except IndexError:
-            pass
+    # def change_target_item(self):
+    #     """選択アイテムを示す内部情報の変更"""
+    #     try:
+    #         self.target_item = self.skill_list[self.cursor_position[1]][self.cursor_position[0]]
+    #         # self.set_description_string()
+    #         set_description_string(self.get_item_desc, self.windows["sub"])
+    #     except IndexError:
+    #         pass
 
-    def remap_itemlist(self):
-        self.build_menu_items(self.skill_list)
-        self.menu_shape[1] = len(self.menu_items)
-        self.cursor_position = [0, 0]
+    # def get_item_desc(self) -> list[str]:
+    #     if isinstance(self.target_item["args"][0], SkillDef):
+    #         desc = self.target_item["args"][0].description  # type: ignore
+    #     else:
+    #         desc = self.target_item["args"][0]
+    #     return [desc]
 
-    def set_actor_name(self):
-        member = self.ctx.allies[self.member_index]
-        self.windows["sub2"].set_message([member.param.name])
+    # def remap_itemlist(self):
+    #     self.build_menu_items(self.skill_list)
+    #     self.menu_shape[1] = len(self.menu_items)
+    #     self.cursor_position = [0, 0]
 
-    def set_description_string(self):
-        """詳細ウインドウに表示する文字列を設定"""
-        item_desc = self.get_item_desc()
-        text_area_width = self.windows["sub"].width - (Window._chip_size * 2)
-        message_list = []
-        i = start_row = 0
+    # def set_actor_name(self):
+    #     member = self.ctx.allies[self.member_index]
+    #     self.windows["sub2"].set_message([member.param.name])
 
-        for desc_string in item_desc:
-            for i in range(0, len(desc_string) + 1):
-                if (
-                    self.windows["sub"].fontdata.font.text_width(  # type: ignore
-                        desc_string[start_row : i + 1]
-                    )
-                    > text_area_width
-                ):
-                    message_list.append(desc_string[start_row:i])
-                    start_row = i
-            # 最後の残りを結合
-            message_list.append(desc_string[start_row:i])
-        self.windows["sub"].set_message(message_list)
+    # def set_description_string(self):
+    #     """詳細ウインドウに表示する文字列を設定"""
+    #     item_desc = self.get_item_desc()
+    #     text_area_width = self.windows["sub"].width - (Window._chip_size * 2)
+    #     message_list = []
+    #     i = start_row = 0
 
-    def individual_update(self) -> None:
-        """クラス固有の更新処理"""
-        if self.ctx.situation == "battle":
-            return
+    #     for desc_string in item_desc:
+    #         for i in range(0, len(desc_string) + 1):
+    #             if (
+    #                 self.windows["sub"].fontdata.font.text_width(  # type: ignore
+    #                     desc_string[start_row : i + 1]
+    #                 )
+    #                 > text_area_width
+    #             ):
+    #                 message_list.append(desc_string[start_row:i])
+    #                 start_row = i
+    #         # 最後の残りを結合
+    #         message_list.append(desc_string[start_row:i])
+    #     self.windows["sub"].set_message(message_list)
 
-        def _update_list():
-            self.generate_item_list()
-            self.build_menu_items(self.skill_list)
-            self.change_target_item()
-            self.set_actor_name()
+    # def individual_update(self) -> None:
+    #     """クラス固有の更新処理"""
+    #     if self.ctx.situation == "battle":
+    #         return
 
-        if self.inputkey.left():
-            self.member_index = (self.member_index - 1) % len(self.ctx.allies)
-            _update_list()
-        if self.inputkey.right():
-            self.member_index = (self.member_index + 1) % len(self.ctx.allies)
-            _update_list()
+    #     def _update_list():
+    #         # self.generate_item_list()
+    #         generate_item_list(self)
+    #         self.build_menu_items(self.skill_list)
+    #         self.change_target_item()
+    #         # self.set_actor_name()
+    #         set_actor_name(self, self.windows["sub2"])
+
+    #     if self.inputkey.left():
+    #         self.member_index = (self.member_index - 1) % len(self.ctx.allies)
+    #         _update_list()
+    #     if self.inputkey.right():
+    #         self.member_index = (self.member_index + 1) % len(self.ctx.allies)
+    #         _update_list()
 
     def move_cursor(self) -> bool:
         """カーソル移動時に詳細ウインドウの内容を書き換える"""
         result = super().move_cursor()
         if result:
-            self.change_target_item()
+            # self.change_target_item()
+            change_target_item(self)
         return result
-
-    def get_item_desc(self) -> list[str]:
-        if isinstance(self.target_item["args"][0], SkillDef):
-            desc = self.target_item["args"][0].description  # type: ignore
-        else:
-            desc = self.target_item["args"][0]
-        return [desc]
 
     def exec_menu(self) -> ExecResult:
         """選択メニュー項目の処理を実行"""
@@ -263,6 +272,7 @@ class MenuSelectSkillField(Menu):
     """行動サブメニュー：フィールド時使用スキル選択"""
 
     _list_rows: int = 8
+    # _menu_col_criteria = {"field": 1, "battle": 2}
 
     def __init__(
         self,
@@ -275,7 +285,9 @@ class MenuSelectSkillField(Menu):
 
         self.item_count: int = 0
         self.skill_list: list[list[dict[str, str | list]]] = []
-        self.generate_item_list()
+        # self.generate_item_list()
+        self.menu_shape: list = []
+        generate_item_list(self)
 
         menu_pos = (ref_window["x"], ref_window["y"])
         menu_size = (104, 144)
@@ -290,7 +302,9 @@ class MenuSelectSkillField(Menu):
         sub_size = (self.width, info_height)
         self.windows["sub"] = Window("basic", *sub_pos, *sub_size, "sub")
 
-        self.change_target_item()
+        self.target_item: dict
+        # self.change_target_item()
+        change_target_item(self)
 
         # フィールド時は利用者名前ウインドウ
         namewindow_height = Window._chip_size + 16
@@ -302,89 +316,105 @@ class MenuSelectSkillField(Menu):
             namewindow_height,
             "sub",
         )
-        self.set_actor_name()
+        # self.set_actor_name()
+        set_actor_name(self, self.windows["sub2"])
 
-    def generate_item_list(self):
-        """メニュー項目リストの生成：スキル"""
-        # コンテキストシチュエーションに応じてメニューカラム数変更
-        menu_cols = 1
+    # def generate_item_list(self):
+    #     """メニュー項目リストの生成：スキル"""
+    #     # コンテキストシチュエーションに応じてメニューカラム数変更
+    #     menu_cols = 1
 
-        actor = self.ctx.actor
-        tmplist = actor.skills.get_learned_skill_def()
+    #     actor = self.ctx.actor
+    #     tmplist = actor.skills.get_learned_skill_def("field")
 
-        self.item_count = len(tmplist)
-        if self.item_count <= 0:
-            self.skill_list = [[{"id": "該当なし", "action": "None", "args": [""]}]]
-        else:
-            tmp_item_list = [
-                [
-                    {
-                        "id": format_leftright(skill_def.name, upper_int(skill_def.cost)),
-                        "action": "select_target",
-                        "args": [skill_def],
-                    }
-                ]
-                for skill_def in tmplist
-            ]
-            if len(tmp_item_list) <= 0:
-                self.skill_list = [[{"id": "該当なし", "action": "None", "args": [""]}]]
-            else:
-                if menu_cols > 1:
-                    self.item_list_multicol(menu_cols, tmp_item_list)
-                else:
-                    self.skill_list = tmp_item_list.copy()
+    #     self.item_count = len(tmplist)
+    #     if self.item_count <= 0:
+    #         self.skill_list = [[{"id": "該当なし", "action": "None", "args": [""]}]]
+    #     else:
+    #         tmp_item_list = [
+    #             [
+    #                 {
+    #                     "id": format_leftright(skill_def.name, upper_int(skill_def.cost)),
+    #                     "action": "select_target",
+    #                     "args": [skill_def],
+    #                 }
+    #             ]
+    #             for skill_def in tmplist
+    #         ]
+    #         if len(tmp_item_list) <= 0:
+    #             self.skill_list = [[{"id": "該当なし", "action": "None", "args": [""]}]]
+    #         else:
+    #             if menu_cols > 1:
+    #                 self.item_list_multicol(menu_cols, tmp_item_list)
+    #             else:
+    #                 self.skill_list = tmp_item_list.copy()
 
-        self.menu_shape = [menu_cols, len(self.skill_list)]
+    #     self.menu_shape = [menu_cols, len(self.skill_list)]
 
-    def item_list_multicol(self, menu_cols: int, tmp_item_list: list):
-        """シチュエーション毎のメニューカラムに応じたアイテムリスト生成"""
-        tmp_list = []
-        cnt = 0
-        for i, tmp_item in enumerate(tmp_item_list):
-            if i % menu_cols == 0:
-                tmp_list = [].copy()
-            tmp_list.append(tmp_item[0])
-            if len(tmp_list) == menu_cols:
-                self.skill_list.append(tmp_list.copy())
-                cnt += 2
-        if len(tmp_item_list) != cnt:
-            self.skill_list.append(tmp_list.copy())
+    # def item_list_multicol(self, menu_cols: int, tmp_item_list: list):
+    #     """シチュエーション毎のメニューカラムに応じたアイテムリスト生成"""
+    #     tmp_list = []
+    #     cnt = 0
+    #     for i, tmp_item in enumerate(tmp_item_list):
+    #         if i % menu_cols == 0:
+    #             tmp_list = [].copy()
+    #         tmp_list.append(tmp_item[0])
+    #         if len(tmp_list) == menu_cols:
+    #             self.skill_list.append(tmp_list.copy())
+    #             cnt += 2
+    #     if len(tmp_item_list) != cnt:
+    #         self.skill_list.append(tmp_list.copy())
 
-    def change_target_item(self):
-        """選択アイテムを示す内部情報の変更"""
+    # def change_target_item(self):
+    #     """選択アイテムを示す内部情報の変更"""
 
-        self.target_item = self.skill_list[self.cursor_position[1]]
-        self.set_description_string()
+    #     self.target_item = self.skill_list[self.cursor_position[1]][self.cursor_position[0]]
+    #     # self.set_description_string()
+    #     set_description_string(self.get_item_desc, self.windows["sub"])
 
-    def remap_itemlist(self):
-        self.build_menu_items(self.skill_list)
-        self.menu_shape[1] = len(self.menu_items)
-        self.cursor_position = [0, 0]
+    # # def get_item_desc(self) -> list[str]:
+    # #     skill_def = self.target_item[0]["args"][0]
+    # #     if isinstance(skill_def, SkillDef):
+    # #         desc = skill_def.description  # type: ignore
+    # #     else:
+    # #         desc = "習得していない"
+    # #     return [desc]
+    # def get_item_desc(self) -> list[str]:
+    #     if isinstance(self.target_item["args"][0], SkillDef):
+    #         desc = self.target_item["args"][0].description  # type: ignore
+    #     else:
+    #         desc = self.target_item["args"][0]
+    #     return [desc]
 
-    def set_actor_name(self):
-        member = self.ctx.actor = self.ctx.allies[self.member_index]
-        self.windows["sub2"].set_message([member.param.name])
+    # def remap_itemlist(self):
+    #     self.build_menu_items(self.skill_list)
+    #     self.menu_shape[1] = len(self.menu_items)
+    #     self.cursor_position = [0, 0]
 
-    def set_description_string(self):
-        """詳細ウインドウに表示する文字列を設定"""
-        item_desc = self.get_item_desc()
-        text_area_width = self.windows["sub"].width - (Window._chip_size * 2)
-        message_list = []
-        i = start_row = 0
+    # def set_actor_name(self):
+    #     member = self.ctx.actor = self.ctx.allies[self.member_index]
+    #     self.windows["sub2"].set_message([member.param.name])
 
-        for desc_string in item_desc:
-            for i in range(0, len(desc_string) + 1):
-                if (
-                    self.windows["sub"].fontdata.font.text_width(  # type: ignore
-                        desc_string[start_row : i + 1]
-                    )
-                    > text_area_width
-                ):
-                    message_list.append(desc_string[start_row:i])
-                    start_row = i
-            # 最後の残りを結合
-            message_list.append(desc_string[start_row:i])
-        self.windows["sub"].set_message(message_list)
+    # def set_description_string(self):
+    #     """詳細ウインドウに表示する文字列を設定"""
+    #     item_desc = self.get_item_desc()
+    #     text_area_width = self.windows["sub"].width - (Window._chip_size * 2)
+    #     message_list = []
+    #     i = start_row = 0
+
+    #     for desc_string in item_desc:
+    #         for i in range(0, len(desc_string) + 1):
+    #             if (
+    #                 self.windows["sub"].fontdata.font.text_width(  # type: ignore
+    #                     desc_string[start_row : i + 1]
+    #                 )
+    #                 > text_area_width
+    #             ):
+    #                 message_list.append(desc_string[start_row:i])
+    #                 start_row = i
+    #         # 最後の残りを結合
+    #         message_list.append(desc_string[start_row:i])
+    #     self.windows["sub"].set_message(message_list)
 
     def individual_update(self) -> None:
         """クラス固有の更新処理"""
@@ -392,10 +422,13 @@ class MenuSelectSkillField(Menu):
             return
 
         def _update_list():
-            self.set_actor_name()
-            self.generate_item_list()
+            # self.set_actor_name()
+            set_actor_name(self, self.windows["sub2"])
+            # self.generate_item_list()
+            generate_item_list(self)
             self.build_menu_items(self.skill_list)
-            self.change_target_item()
+            # self.change_target_item()
+            change_target_item(self)
 
         if self.inputkey.LS():
             self.se.play(SoundID.PAGE_ARROW)
@@ -416,16 +449,9 @@ class MenuSelectSkillField(Menu):
             self.cursor_position[1] = (self.cursor_position[1] + 1) % self.menu_shape[1]
             result = True
         if result:
-            self.change_target_item()
+            # self.change_target_item()
+            change_target_item(self)
         return result
-
-    def get_item_desc(self) -> list[str]:
-        skill_def = self.target_item[0]["args"][0]
-        if isinstance(skill_def, SkillDef):
-            desc = skill_def.description  # type: ignore
-        else:
-            desc = "習得していない"
-        return [desc]
 
     def exec_menu(self) -> ExecResult:
         """選択メニュー項目の処理を実行"""
@@ -447,9 +473,9 @@ class MenuSelectSkillField(Menu):
     def select_target(self, skill_def: SkillDef) -> ExecResult:
         """使用するスキルの情報を元にターゲット選択メニューを呼び出し"""
 
-        if skill_def.target_type in (SkillTargetType.ENEMY, SkillTargetType.ENEMIES):
-            self.windows["sub"].set_message(["ここでは　つかえない"])
-            return RsltPop([])
+        # if skill_def.target_type in (SkillTargetType.ENEMY, SkillTargetType.ENEMIES):
+        #     self.windows["sub"].set_message(["ここでは　つかえない"])
+        #     return RsltPop([])
 
         if not self.ctx.actor.check_mp(skill_def.cost):
             self.windows["sub"].set_message(["ＭＰが足りません"])
@@ -473,7 +499,7 @@ class MenuSelectSkillField(Menu):
 
 
 class CastSpellField(CommandBaseAction):
-    """消費アイテム用フィールドシーン向け共通クラス"""
+    """スキル効果発動用フィールドシーン向け共通クラス"""
 
     def _sequence_action(self) -> Generator[list, None, None]:
         """アイテム利用の殻"""
