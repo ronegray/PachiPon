@@ -2,6 +2,7 @@
 キャラクター本体モジュール
 """
 
+from __future__ import annotations
 from dataclasses import asdict
 from gameutils.base.file.file_system import check_file, read_json
 from assets.asset_map import AssetMap, AssetID
@@ -42,10 +43,10 @@ class Character(EntityBase):
 
     def update_bonus(self) -> None:
         """能力値に影響する装備ボーナス値の更新"""
-        self.multiplier = [
-            max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXHP)),
-            max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXMP)),
-        ]
+        self.multiplier = {
+            "hp": max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXHP)),
+            "mp": max(1, self.equipments.get_adjust_effect(SkillID.GAIN_MAXMP)),
+        }
         self.param_bonus = [
             int(self.equipments.get_adjust_effect(SkillID.GAIN_STR)),
             int(self.equipments.get_adjust_effect(SkillID.GAIN_ARC)),
@@ -135,6 +136,26 @@ class Character(EntityBase):
         pl_item_g = di.ref.pl_item.create(def_id=ItemID.CLOTH, state=ItemState(self.chara_id))
         self.equipments.equip_on_pool(EquipSlot.GUARDER, pl_item_g)
 
+    def inherit_equips(self, sender: Character) -> None:
+        """装備セットを受け取って差し替え"""
+        # デフォルト装備アイテムを削除
+        pooled = self.equipments.get_slot(EquipSlot.WEAPON)
+        self.equipments.equip_off(EquipSlot.WEAPON)
+        di.ref.pl_item.destroy(pooled[0])  # type: ignore
+        pooled = self.equipments.get_slot(EquipSlot.GUARDER)
+        self.equipments.equip_off(EquipSlot.GUARDER)
+        di.ref.pl_item.destroy(pooled[0])  # type: ignore
+        # 受け取った装備セットの所有者を変更して差し替え
+        received_equips = sender.equipments
+        received_equips.change_owner(self.chara_id)
+        self.equipments = received_equips
+
+    def inherit_skills(self, sender: Character) -> None:
+        """スキルセットを受け取って差し替え"""
+        received_skills = sender.skills
+        received_skills.change_owner(self.chara_id)
+        self.skills = received_skills
+
     def save_character(self) -> list[dict]:
         """セーブデータに保存するパラメタを辞書形式で返す"""
         type_dict = {"sprite_type": self.sprite_type}
@@ -145,7 +166,7 @@ class Character(EntityBase):
     @classmethod
     def load_character(
         cls, char_id: int, memdata: list[dict], equips: dict, skills: set
-    ) -> "Character":
+    ) -> Character:
         """キャラクタ単位のパラメタをロードデータから反映"""
         # キャラクタ情報の生成とデータ反映
         char_x = 112  # 初期X座標(多分中央から動く事ない)

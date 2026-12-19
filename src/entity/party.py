@@ -4,7 +4,7 @@
 
 import logging
 from math import hypot
-from random import choice
+from random import choice, uniform
 import pyxel as px
 from const import ENCOUNT_THRESHOLD, FIELD_MESSAGE_HEIGHT, INITIAL_FOODS, INITIAL_GOLD, BONUS_POINT
 from assets.asset_map import AssetID, AssetMap
@@ -30,42 +30,51 @@ class Party:
     - フィールドでの先頭キャラ描画およびフィールド移動処理
     """
 
-    _member_list: list[Character] = []
+    # _member_list: list[Character] = []
     _max_members = 3  # 最大パーティメンバー数
-    _top_index = 0  # リスト先頭キャラのインデックス
-    _field_sprite: FieldSprite
-    _is_event_point: bool
-    _pt_is_moving: bool
-    _pt_is_encount: bool
-    _pt_on_route: Route | None
-    _move_speed: float
-    _current_point: EventPoint
-    _move_target_point_id: str = ""
-    _world_x: float
-    _world_y: float
-    _pt_foods: int
-    _pt_golds: int
-    past_turns: int = 0
-    info_window: Window
-    pt_msg_window: Window
+    # _top_index = 0  # リスト先頭キャラのインデックス
+    # _field_sprite: FieldSprite
+    # _is_event_point: bool
+    # _pt_is_moving: bool
+    # _pt_is_encount: bool
+    # _pt_on_route: Route | None
+    # _move_speed: float
+    # _current_point: EventPoint
+    # _move_target_point_id: str = ""
+    # _world_x: float
+    # _world_y: float
+    # _pt_foods: int
+    # _pt_golds: int
+    # past_turns: int = 0
+    # info_window: Window
+    # pt_msg_window: Window
     dummy_window: Window
 
     def __init__(self, map: MapGraph):
         """初期化"""
         self.map = map
-        self.cmdmgr = di.ref.cmdmgr
-        self.scnmgr = di.ref.scnmgr
+        # di.ref.cmdmgr = di.ref.cmdmgr
+        # di.ref.scnmgr = di.ref.scnmgr
+
+        self._member_list: list[Character] = []
+        # self._max_members = 3  # 最大パーティメンバー数
+        self._top_index = 0  # リスト先頭キャラのインデックス
+        # self._field_sprite: FieldSprite
+        self._move_target_point_id: str = ""
+        self.past_turns: int = 0
+        self.info_window: Window
+        self.pt_msg_window: Window
 
         # フィールド画面用スプライトの設定
         self._field_sprite: FieldSprite
 
         # 関連フラグの設定
-        self._pt_is_moving = False  # 移動中フラグ
-        self._pt_is_encount = False  # エンカウントフラグ
-        self._pt_on_route = None  # 現在ルートの設定
+        self._pt_is_moving: bool = False  # 移動中フラグ
+        self._pt_is_encount: bool = False  # エンカウントフラグ
+        self._pt_on_route: Route | None = None  # 現在ルートの設定
         self._pt_is_battle = False  # 戦闘中フラグ
-        self._is_event_point = True
-        self._move_speed = 2.0  # 移動速度（ピクセル/フレーム）
+        self._is_event_point: bool = True
+        self._move_speed: float = 2.0  # 移動速度（ピクセル/フレーム）
 
         # 現在地の設定
         start_point = "p01"
@@ -74,13 +83,13 @@ class Party:
             errmsg = f"指定されたイベントポイント({start_point})は定義されていません"
             logger.critical(errmsg, exc_info=True)
             raise KeyError(errmsg)
-        self._current_point = tmp_point
-        self._world_x = self._current_point.x
-        self._world_y = self._current_point.y
+        self._current_point: EventPoint = tmp_point
+        self._world_x: float = self._current_point.x
+        self._world_y: float = self._current_point.y
 
         # パーティー単位のパラメータ
-        self._pt_foods = INITIAL_FOODS
-        self._pt_golds = INITIAL_GOLD
+        self._pt_foods: int = INITIAL_FOODS
+        self._pt_golds: int = INITIAL_GOLD
         self._pt_efx_cache: set = set()  # ItemID
 
         # 移動用ジェネレータ変数にダミーを定義
@@ -110,12 +119,12 @@ class Party:
             sprite_type=len(self._member_list),  # type:ignore
             param=EntityParam(
                 name="ほげほげふーばー" + str(len(self._member_list)),
-                strength=px.rndi(3, 18),
+                strength=999,
                 arcane=px.rndi(3, 18),
                 endurance=px.rndi(3, 18),
                 speed=px.rndi(3, 18),
                 luck=px.rndi(3, 18),
-                max_hp=px.rndi(2, 12),
+                max_hp=9999,
                 max_mp=px.rndi(2, 12),
             ),
             sprite=PlayerSprite(char_x, char_y, len(self._member_list)),  # type:ignore
@@ -201,13 +210,21 @@ class Party:
         path = check_file(AssetMap.get_assetpath(AssetID.DATA_ALLYNAME))
         if path:
             candidate_name_list = read_json(path)
-            newbie_name = choice(candidate_name_list[newbie_sprite_type.name])
+            member_name_list = [member.param.name for member in self.get_allmember()]
+            # newbie_name = choice(candidate_name_list[newbie_sprite_type.name])
+            candidates = [
+                name
+                for name in candidate_name_list[newbie_sprite_type.name]
+                if name not in member_name_list
+            ]
+            newbie_name = choice(candidates)
         else:
             newbie_name = "Ｊ・ｄｏｅ"
         # キャラクタレベル
         average_lv = px.ceil(self.average_level)
-        newbie_lv = average_lv + choice(
-            [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2]
+        newbie_lv = max(
+            1,
+            average_lv + choice([-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2]),
         )
         # パラメータ設定
         bp = BONUS_POINT + newbie_lv - 1
@@ -260,6 +277,14 @@ class Party:
 
         return newbie
 
+    def replace_ptmember(self, old_member: Character, new_member: Character) -> None:
+        """パーティーメンバーの交代"""
+        new_member.inherit_equips(old_member)
+        new_member.inherit_skills(old_member)
+        idx = self._member_list.index(old_member)
+        self._member_list.pop(idx)
+        self._member_list.insert(idx, new_member)
+
     def add_ptmember(self, new_member: Character) -> bool:
         """パーティーメンバーの追加"""
         if len(self._member_list) >= self._max_members:
@@ -267,15 +292,15 @@ class Party:
         self._member_list.append(new_member)
         return True
 
-    def remove_ptmember(self, chara_id: int) -> None:
-        """パーティーメンバーの削除"""
-        if len(self._member_list) == 1 or chara_id == 0:
-            return
+    # def remove_ptmember(self, chara_id: int) -> None:
+    #     """パーティーメンバーの削除"""
+    #     if len(self._member_list) == 1 or chara_id == 0:
+    #         return
 
-        for i, mem in enumerate(self._member_list):
-            if mem.chara_id == chara_id:
-                break
-        self._member_list.pop(i)  # type: ignore
+    #     for i, mem in enumerate(self._member_list):
+    #         if mem.chara_id == chara_id:
+    #             break
+    #     self._member_list.pop(i)  # type: ignore
 
     def set_field_sprite(self):
         """先頭キャラのスプライトイメージをフィールド描画用として設定"""
@@ -489,7 +514,7 @@ class Party:
         if self._pt_foods <= 0:
             self._pt_foods = 0
             cmd1 = FoodShortageEffect(self.dummy_window)
-            self.cmdmgr.push_command(cmd1)
+            di.ref.cmdmgr.push_command(cmd1)
             for mem in actives:
                 hp_damage = self.field_damage(mem.param.hp, mem.param.hp // 10, True)
                 mem.decrease_hp(hp_damage)
@@ -498,7 +523,7 @@ class Party:
             if is_foods:
                 # 0以下になった初回だけメッセージ表示
                 cmd2 = FoodShortageMessage(self.pt_msg_window)
-                self.cmdmgr.push_command(cmd2)
+                di.ref.cmdmgr.push_command(cmd2)
         else:
             for mem in actives:
                 mem.increase_hp(mem.bonus_end + comsume_foods)
@@ -509,13 +534,12 @@ class Party:
         actives = self.get_active_member()
         for mem in actives:
             poisoned = mem.debuff_list.get(DebuffType.POISON_DAMAGE, None)
-            poisoned = 10
             if poisoned:
                 hp_damage = self.field_damage(mem.param.hp, max(1, poisoned - mem.bonus_end), True)
                 cmd = CommonEffectWrapper(
                     self.dummy_window, func=efx_screen_flash, params=[px.COLOR_PURPLE, 3]
                 )
-                self.cmdmgr.push_command(cmd)
+                di.ref.cmdmgr.push_command(cmd)
                 mem.decrease_hp(hp_damage)
 
     def get_item(self, item_id: ItemID) -> ItemDef:
@@ -543,9 +567,46 @@ class Party:
         if self._pt_is_moving:
             try:
                 next(self.move_generator)  # type:ignore
-                # 戦闘開始
-                if self._pt_is_encount and self.cmdmgr.is_empty:
-                    if self.get_pt_efx("escape_battle"):
+
+                if self._pt_is_encount and di.ref.cmdmgr.is_empty:
+                    # 戦闘開始
+                    rate = 2.5
+                    base = 5
+                    threat = self._pt_on_route.threat  # type: ignore
+                    if threat * rate + base < self.average_level_active:
+                        # 背景確保
+                        bgimage: px.Image = px.Image(px.width, px.height)
+                        bgimage.blt(0, 0, px.screen, 0, 0, px.width, px.height)
+                        # 獲得報酬の計算
+                        factor = uniform(0.8, 1.2)  # ±20%
+                        exp = max(1, round(1.33**threat * (1 + 0.2 * threat) * factor))
+                        for mem in self.get_allmember():
+                            # mem.param.exp += exp
+                            mem.gain_exp(exp)
+                        gold = max(1, round((threat + 1) * factor))
+                        self.earn_gold(gold)
+                        # メッセージ
+                        cmd = CommonFieldMessage(
+                            self.pt_msg_window,
+                            msg_list=[
+                                "今となってはこの程度の相手など",
+                                "もはや敵ではなかった",
+                                f"それぞれ{exp}の 経験値を得た",
+                                f"{gold}ゴールドを　手に入れた",
+                            ],
+                        )
+                        di.ref.cmdmgr.push_command(cmd)
+
+                        # self._pt_is_encount = False
+                        # レベルアップ処理制御シーンへ
+                        parent = di.ref.scnmgr.get_now_scene()
+                        di.ref.scnmgr.next_scene(
+                            "rewards",
+                            parent.build_context(),  # type: ignore
+                            parent.message_window,  # type: ignore
+                            bgimage,
+                        )
+                    elif self.get_pt_efx("escape_battle"):
                         cmd = CommonFieldMessage(
                             self.pt_msg_window,
                             msg_list=[
@@ -556,7 +617,7 @@ class Party:
                         di.ref.cmdmgr.push_command(cmd)
                         self.remove_pt_efx("escape_battle")
                     else:
-                        self.scnmgr.next_scene("battlesplash")
+                        di.ref.scnmgr.next_scene("battlesplash")
                     self._pt_is_encount = False
             except StopIteration:
                 pass

@@ -6,11 +6,14 @@ Pyxelアプリケーション本体モジュール
 
 import logging
 import pyxel as px
+from gameutils.base.input.input_system import is_pressed
 from gameutils.lib.window.window_base import WindowSEHandler
 from config import CONF_DISP_SIZE
 from const import APP_WIDTH, APP_HEIGHT, APP_TITLE, APP_FPS
 import service_locater as di
-
+from scene.scene_splash import SceneSplash
+from scene.scene_reset import SceneReset
+from scene.scene_nameentry import SceneNameEntry
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -67,6 +70,12 @@ class GameApp:
 
     def update(self):
         """pyxel updateフレーム処理"""
+        if is_pressed("start") and di.ref.scnmgr.get_now_scene().__class__ not in (
+            SceneSplash,
+            SceneReset,
+            SceneNameEntry,
+        ):
+            di.ref.scnmgr.next_scene("reset")
         di.ref.scnmgr.update()
         di.ref.cmdmgr.update()
         di.ref.sndmgr.update()

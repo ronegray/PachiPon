@@ -12,6 +12,7 @@ import pyxel as px
 from assets.asset_map import AssetID, AssetMap
 from gameutils.base.file.file_system import check_file, write_json
 from gameutils.base.input.input_system import get_keymap
+from gameutils.base.text.text_manager import shadowed_text
 from gameutils.lib.window.window_base import Window
 from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
@@ -136,13 +137,17 @@ class SceneConfig(BaseScene):
         x = 96
         y = self.window_titlebar.y + self.window_titlebar.height + Window._chip_size - 1
         for txt in self.config_info:
-            px.text(x, y, txt, px.COLOR_WHITE, self.window_config_info.font)
+            # px.text(x, y, txt, px.COLOR_WHITE, self.window_config_info.font)
+            shadowed_text(x, y, txt, px.COLOR_WHITE, self.window_config_info.font)
             y += 13
 
         for name, pad, kbd in self.keybind:
-            px.text(x, y, name, px.COLOR_WHITE, self.window_config_info.font)
-            px.text(x + 92, y, pad, px.COLOR_WHITE, self.window_config_info.font)
-            px.text(x + 124, y, kbd, px.COLOR_WHITE, self.window_config_info.font)
+            # px.text(x, y, name, px.COLOR_WHITE, self.window_config_info.font)
+            # px.text(x + 92, y, pad, px.COLOR_WHITE, self.window_config_info.font)
+            # px.text(x + 124, y, kbd, px.COLOR_WHITE, self.window_config_info.font)
+            shadowed_text(x, y, name, px.COLOR_WHITE, self.window_config_info.font)
+            shadowed_text(x + 92, y, pad, px.COLOR_WHITE, self.window_config_info.font)
+            shadowed_text(x + 124, y, kbd, px.COLOR_WHITE, self.window_config_info.font)
             y += px.ceil(self.window_config_info.fontdata.height * 1.25)
 
     def draw(self) -> None:

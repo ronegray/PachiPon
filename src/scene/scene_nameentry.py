@@ -4,10 +4,9 @@
 
 import logging
 import pyxel as px
-from const import BASE_PARAM
+
 from assets.asset_map import AssetID, AssetMap
 from menu.menu_nameentry import MenuNameEntry
-from entity.entity_param import EntityParam
 from .scene_base import BaseScene
 
 logger = logging.getLogger(__name__)
@@ -25,16 +24,8 @@ class SceneNameEntry(BaseScene):
         self.bgpos_x = (px.width - self.bgimage.width) // 2
         self.bgpos_y = (px.height - self.bgimage.height) // 2
 
-        # メニュー生成
-        self.param = EntityParam(
-            name="",
-            strength=BASE_PARAM,
-            arcane=BASE_PARAM,
-            endurance=BASE_PARAM,
-            speed=BASE_PARAM,
-            luck=BASE_PARAM,
-        )
-        self.wndmgr.push_stack(MenuNameEntry, self.param)
+        # self.name_strings: list[str] = []
+        self.wndmgr.push_stack(MenuNameEntry)  # , self.name_strings)
 
         """このシーンでは遷移元（タイトル）のBGMを引き継ぐ為load_bgmは無し"""
 

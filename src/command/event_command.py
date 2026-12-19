@@ -8,15 +8,16 @@ from random import choice
 from typing import Generator, Callable, Collection
 import pyxel as px
 import service_locater as di
-from gameutils.lib.window.window_base import Menu, Window
+from gameutils.lib.window.window_base import Menu, Window, MenuYesNo
 from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
-from helper import diceroll, upper_int_spaced, format_leftright
+from helper import diceroll  # , upper_int_spaced, format_leftright
 from flag import FlagID
 from item.item_protocol import ItemID
 from event.event_protocol import Event, EventID, EventType
 from field_map import EventPoint
 from command.command_base import CommandBaseEntity, SeqSubCmd, CommandBaseSequence
+from menu.helper_build_status import build_params
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -150,9 +151,39 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         # 新キャラクターインスタンス生成
         newbie = di.ref.pt.generate_ptmember()
 
+        # newbie status表示
+        # サブウインドウ生成
+        self.build_subwindow()
+        self.build_status(newbie, self.windows["main"])
+
+        # キー待ち時の入力を一回捨てる
+        yield [SeqSubCmd.WAIT, 0]
+
+        # スタックに追加せずメニュー動作
+        ans = {"answer": None, "finished": False}
+        menu_join_yesno = MenuYesNo(ans, [f"{newbie.param.name}を 仲間に迎えますか？"])
+        height_offset = 24
+        menu_join_yesno.windows["main"].height += height_offset
+        menu_join_yesno.message_window.y += height_offset
+        # スタックに追加せずメニュー動作
+        rc = menu_join_yesno.update()
+        while rc == WindowAction.CONTINUE:
+            rc = menu_join_yesno.update()
+            self.display_info.graphic_command = [
+                lambda menu=menu_join_yesno: menu.draw(),
+                lambda window=self.windows["main"]: window.draw(),
+                lambda window=self.windows["main"]: window.draw_message(),
+            ]
+            yield [SeqSubCmd.WAIT, 0]
+
+        if not ans["answer"]:
+            yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
+            yield from self.wait_finish()
+            return
+
         # メンバー上限を超える場合は除外メンバーを選択
         if di.ref.pt.add_ptmember(newbie):
-            yield ["これから、よろしく！"]
+            yield ["", f"{newbie.param.name}：コンゴトｍ・・・ぁっ", "今後とも、よろしく！"]
             yield from self.wait_finish()
             return
 
@@ -183,9 +214,9 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
             "basic", pos_x, pos_y, self.menu_shape, self.target_list, menu_width
         )
         menu_select_ally.cursor_row_offset = 2
-        # サブウインドウ生成
-        self.build_subwindow()
-        self.build_status(newbie, self.windows["main"])
+        # サブウインドウ生成２
+        # self.build_subwindow()
+        # self.build_status(newbie, self.windows["main"])
         target_member = self.allies[menu_select_ally.cursor_position[1]]
         self.build_status(target_member, self.windows["sub"])
 
@@ -213,14 +244,17 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         if rc == WindowAction.EXECUTE:
             self.display_info.graphic_command = None
             yield [SeqSubCmd.WAIT, 0]
-            yield ["それでは、お元気で・・・"]
-            # スキルの継承
-            newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
-            # 装備の継承
-            target_member.equipments.inherit_equips(newbie)
+            yield ["", f"{target_member.param.name}：それでは、お元気で・・・"]
+            # # スキルの継承
+            # newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
+            # # 装備の継承
+            # target_member.equipments.inherit_equips(newbie)
 
-            di.ref.pt.remove_ptmember(target_member.chara_id)
-            di.ref.pt.add_ptmember(newbie)
+            # di.ref.pt.remove_ptmember(target_member.chara_id)
+            # di.ref.pt.add_ptmember(newbie)
+            di.ref.pt.replace_ptmember(target_member, newbie)
+        elif rc == WindowAction.CLOSE:
+            yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
 
         yield from self.wait_finish()
 
@@ -237,56 +271,57 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         )
 
     def build_status(self, member, target) -> None:
-        """ステータス表示内容の構築（装備含む）"""
-        param = member.param
+        """ステータス表示内容の構築"""
+        # param = member.param
 
-        # メインステータス
-        status_lines = f"{param.name}"
-        status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-        status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
-        status_lines += (
-            f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        )
-        status_lines += (
-            f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
-        )
-        status_lines += f"\n筋　力： {
-            format_leftright(
-                upper_int_spaced(member.strength, 3),
-                f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n魔　力： {
-            format_leftright(
-                upper_int_spaced(member.arcane, 3),
-                f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n耐　久： {
-            format_leftright(
-                upper_int_spaced(member.endurance, 3),
-                f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n速　度： {
-            format_leftright(
-                upper_int_spaced(member.speed, 3),
-                f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-                18,
-            )
-        }"
-        status_lines += f"\n幸　運： {
-            format_leftright(
-                upper_int_spaced(member.luck, 3),
-                f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-                18,
-            )
-        }"
+        # # メインステータス
+        # status_lines = f"{param.name}"
+        # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
+        # status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
+        # status_lines += (
+        #     f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
+        # )
+        # status_lines += (
+        #     f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
+        # )
+        # status_lines += f"\n筋　力： {
+        #     format_leftright(
+        #         upper_int_spaced(member.strength, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n魔　力： {
+        #     format_leftright(
+        #         upper_int_spaced(member.arcane, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n耐　久： {
+        #     format_leftright(
+        #         upper_int_spaced(member.endurance, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n速　度： {
+        #     format_leftright(
+        #         upper_int_spaced(member.speed, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
+        #         18,
+        #     )
+        # }"
+        # status_lines += f"\n幸　運： {
+        #     format_leftright(
+        #         upper_int_spaced(member.luck, 3),
+        #         f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
+        #         18,
+        #     )
+        # }"
 
-        target.message_list = [status_lines]
+        # target.message_list = [status_lines]
+        target.message_list = [param for param in build_params(member, "next").values()]
 
 
 def flgevent2_d(self) -> Generator[list, None, None]:
@@ -457,7 +492,8 @@ def start_battle(
 ) -> Generator[list, None, None]:
     """固定バトルシーン遷移"""
     yield from cmd.wait_finish()
-    di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
+    # di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
+    di.ref.scnmgr.next_scene("battle", enemy_count, enemy_id, after_event)
 
 
 def surprise_battle(cmd: PlayEvent) -> Generator[list, None, None]:

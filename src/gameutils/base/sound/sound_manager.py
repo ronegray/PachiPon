@@ -2,12 +2,16 @@
 サウンド機能関連
 """
 
+import logging
 import pyxel as px
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Callable
 from gameutils.base.file.file_system import check_file, read_json, read_string
 from ...libconfig import ResourcePath
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 # ===================== 定数 =====================
 NUM_CHANNELS = 8
@@ -143,6 +147,10 @@ class SoundManager:
         self._bgm_fade = FadeController()  # current_factor=1.0からスタート
         self._lib_music_score = MusicScoreLibrary()
 
+        self._play_positions: dict[
+            int, tuple[int, float] | None
+        ] = {}  # BGM中断／再開用 ch(snd, pos)
+
     # ---------- config反映 ----------
     def set_basegain_factor(self, factor_level: float = 0.7, seq_ch: tuple = BGM_CHANNELS):
         """音量コンフィグ定義値factor_level(1.0~0.0)をベースに音量係数を設定"""
@@ -182,24 +190,25 @@ class SoundManager:
         tracks = self._lib_music_score.get_tracks(score_name)
         self._build_bgm(tracks)
 
-        def playbgm(factor: float):
+        def play_bgm(factor: float):
+            self._play_positions = {}  # BGMポーズデータの初期化
             self._bgm_fade.set_immediate(factor)
             self._apply_bgm_gain()
             for ch_no in BGM_CHANNELS:
                 px.channels[ch_no].play(self.sounds[ch_no], loop=True)
 
         if fade_in_frames > 0:
-            playbgm(0.0)
+            play_bgm(0.0)
             self._bgm_fade.begin(target_factor=1.0, duration_frames=fade_in_frames)
         else:
-            playbgm(1.0)
+            play_bgm(1.0)
 
     def _build_bgm(self, tracks: list[str]):
         """楽曲を構成するMMLトラックデータを再生用独自Soundオブジェクトに割り付け"""
         for i, ch_idx in enumerate(BGM_CHANNELS):
             mml = "R1"
             if i < len(tracks):
-                mml = tracks[i]
+                mml = tracks[i].strip()
             self.sounds[ch_idx].mml(mml)
 
     # ---------- BGM停止 ----------
@@ -207,6 +216,20 @@ class SoundManager:
         for ch in BGM_CHANNELS:
             px.channels[ch].stop()
         self._bgm_fade.set_immediate(1.0)  # 次回再生に備えて基準へ戻す
+
+    def pause_music(self, is_pause: bool):
+        if is_pause:
+            for ch in BGM_CHANNELS:
+                self._play_positions[ch] = px.channels[ch].play_pos()
+                px.channels[ch].stop()
+        else:
+            for ch in BGM_CHANNELS:
+                pos = self._play_positions[ch]
+                if pos is None:
+                    continue
+                else:
+                    px.channels[ch].play(self.sounds[ch], sec=pos[1], loop=True)
+            self._play_positions = {}  # BGMポーズデータの初期化
 
     def stop_music_fadeout(self, fade_frames: int, on_complete: Callable | None = None):
         if self._bgm_fade.state != FadeState.NONE:

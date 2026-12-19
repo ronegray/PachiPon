@@ -224,7 +224,7 @@ class EntityBase(ABC):
 
     def deactivate_debuff(self, debuff_id: DebuffType) -> None:
         """デバフ効果の解除"""
-        self.debuff_list.pop(debuff_id)
+        self.debuff_list.pop(debuff_id, None)
         self.reduce_dice = 0 if debuff_id == DebuffType.REDUCE_DICEVALUE else self.reduce_dice
 
     def recoverroll(self) -> list[DebuffType]:
@@ -253,7 +253,9 @@ class EntityBase(ABC):
 
     def clear_all_debuff(self) -> None:
         """デバフ全解除"""
-        self.debuff_list.clear()
+        self.debuff_list.pop(DebuffType.POISON_DAMAGE, None)
+        self.debuff_list.pop(DebuffType.STONE_HOLD, None)
+        self.clear_battle_debuff()
 
     def clear_battle_debuff(self) -> None:
         """一部デバフは戦闘終了で回復"""

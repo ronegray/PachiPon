@@ -1,4051 +1,22 @@
 {
-    "TOAD": {
-        "threat": 0,
-        "name": "トード",
-        "strength": 2,
-        "arcane": 2,
-        "endurance": 2,
-        "speed": 4,
-        "luck": 3,
-        "level": 1,
-        "exp": 1,
-        "gold": 1,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 0,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-        ],
-        "description": ""
-    },
-    "BAT": {
-        "threat": 0,
-        "name": "バット",
-        "strength": 2,
-        "arcane": 2,
-        "endurance": 2,
-        "speed": 4,
-        "luck": 3,
-        "level": 1,
-        "exp": 1,
-        "gold": 1,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 0,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-        ],
-        "description": ""
-    },
-    "LIZARD": {
-        "threat": 1,
-        "name": "リザード",
-        "strength": 2,
-        "arcane": 2,
-        "endurance": 3,
-        "speed": 6,
-        "luck": 3,
-        "level": 1,
-        "exp": 2,
-        "gold": 1,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 0,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RAVEN": {
-        "threat": 1,
-        "name": "レイヴン",
-        "strength": 2,
-        "arcane": 2,
-        "endurance": 3,
-        "speed": 6,
-        "luck": 3,
-        "level": 1,
-        "exp": 2,
-        "gold": 1,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 0,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CAT": {
-        "threat": 2,
-        "name": "キャット",
-        "strength": 4,
-        "arcane": 2,
-        "endurance": 4,
-        "speed": 7,
-        "luck": 3,
-        "level": 1,
-        "exp": 4,
-        "gold": 2,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
     "KOBOLD": {
-        "threat": 2,
+        "threat": 0,
         "name": "コボルド",
-        "strength": 5,
-        "arcane": 4,
-        "endurance": 5,
-        "speed": 5,
-        "luck": 3,
-        "level": 1,
-        "exp": 4,
-        "gold": 2,
-        "bodysize": "M",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MITE": {
-        "threat": 2,
-        "name": "マイト",
-        "strength": 4,
-        "arcane": 4,
-        "endurance": 4,
-        "speed": 6,
-        "luck": 3,
-        "level": 1,
-        "exp": 5,
-        "gold": 2,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MONKEY": {
-        "threat": 2,
-        "name": "モンキー",
-        "strength": 4,
-        "arcane": 2,
-        "endurance": 4,
-        "speed": 7,
-        "luck": 3,
-        "level": 1,
-        "exp": 5,
-        "gold": 2,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RAT": {
-        "threat": 2,
-        "name": "ラット",
-        "strength": 4,
-        "arcane": 2,
-        "endurance": 4,
-        "speed": 7,
-        "luck": 3,
-        "level": 1,
-        "exp": 5,
-        "gold": 2,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ORC": {
-        "threat": 3,
-        "name": "オーク",
-        "strength": 6,
-        "arcane": 5,
-        "endurance": 7,
-        "speed": 5,
-        "luck": 3,
-        "level": 1,
-        "exp": 7,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GOBLIN": {
-        "threat": 3,
-        "name": "ゴブリン",
-        "strength": 5,
-        "arcane": 5,
-        "endurance": 6,
-        "speed": 6,
-        "luck": 3,
-        "level": 1,
-        "exp": 7,
-        "gold": 3,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SKELETON": {
-        "threat": 3,
-        "name": "スケルトン",
-        "strength": 6,
-        "arcane": 6,
-        "endurance": 7,
-        "speed": 5,
-        "luck": 3,
-        "level": 1,
-        "exp": 8,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 1,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DOG": {
-        "threat": 3,
-        "name": "ドッグ",
-        "strength": 5,
-        "arcane": 3,
-        "endurance": 6,
-        "speed": 7,
-        "luck": 3,
-        "level": 1,
-        "exp": 8,
-        "gold": 3,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DROW": {
-        "threat": 3,
-        "name": "ドラウ",
-        "strength": 6,
-        "arcane": 5,
-        "endurance": 7,
-        "speed": 5,
-        "luck": 3,
-        "level": 1,
-        "exp": 9,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MERFOLK": {
-        "threat": 3,
-        "name": "マーフォーク",
-        "strength": 7,
-        "arcane": 4,
-        "endurance": 7,
-        "speed": 5,
-        "luck": 3,
-        "level": 1,
-        "exp": 9,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 1,
-        "magpenalty": 0,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "EAGLE": {
-        "threat": 4,
-        "name": "イーグル",
-        "strength": 6,
-        "arcane": 4,
-        "endurance": 7,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 11,
-        "gold": 4,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SCORPION": {
-        "threat": 4,
-        "name": "スコーピオン",
-        "strength": 7,
-        "arcane": 2,
-        "endurance": 9,
-        "speed": 6,
-        "luck": 4,
-        "level": 1,
-        "exp": 12,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "STIRGE": {
-        "threat": 4,
-        "name": "スタージ",
-        "strength": 6,
-        "arcane": 2,
-        "endurance": 8,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 13,
-        "gold": 4,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ZOMBIE": {
-        "threat": 4,
-        "name": "ゾンビ",
-        "strength": 7,
-        "arcane": 8,
-        "endurance": 8,
-        "speed": 6,
-        "luck": 4,
-        "level": 1,
-        "exp": 13,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 2,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "HOBGOBLIN": {
-        "threat": 4,
-        "name": "ホブゴブリン",
-        "strength": 7,
-        "arcane": 6,
-        "endurance": 8,
-        "speed": 6,
-        "luck": 4,
-        "level": 1,
-        "exp": 14,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 2,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "VIPER": {
-        "threat": 4,
-        "name": "ヴァイパー",
-        "strength": 6,
-        "arcane": 4,
-        "endurance": 7,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 15,
-        "gold": 4,
-        "bodysize": "S",
-        "hitdice": 1,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WOLF": {
-        "threat": 5,
-        "name": "ウルフ",
-        "strength": 8,
-        "arcane": 4,
-        "endurance": 10,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 16,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 3,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GHOUL": {
-        "threat": 5,
-        "name": "グール",
-        "strength": 8,
-        "arcane": 9,
-        "endurance": 10,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 17,
-        "gold": 3,
-        "bodysize": "M",
-        "hitdice": 3,
-        "defvalue": 2,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GIANT_SPIDER": {
-        "threat": 5,
-        "name": "ジャイアント・スパイダー",
         "strength": 9,
-        "arcane": 3,
-        "endurance": 12,
-        "speed": 6,
-        "luck": 4,
-        "level": 1,
-        "exp": 18,
-        "gold": 3,
-        "bodysize": "L",
-        "hitdice": 4,
-        "defvalue": 3,
-        "magpenalty": 0,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TROGLODYTE": {
-        "threat": 5,
-        "name": "トログロダイト",
-        "strength": 8,
-        "arcane": 7,
-        "endurance": 10,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 19,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 3,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GNOLL": {
-        "threat": 5,
-        "name": "ノール",
-        "strength": 8,
-        "arcane": 7,
-        "endurance": 10,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 20,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 3,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "LIZARDFOLK": {
-        "threat": 5,
-        "name": "リザードフォーク",
-        "strength": 8,
-        "arcane": 7,
-        "endurance": 10,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 22,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 3,
-        "defvalue": 2,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WORG": {
-        "threat": 6,
-        "name": "ウォーグ",
-        "strength": 10,
-        "arcane": 5,
-        "endurance": 13,
-        "speed": 9,
-        "luck": 4,
-        "level": 1,
-        "exp": 24,
-        "gold": 4,
-        "bodysize": "M",
-        "hitdice": 4,
-        "defvalue": 3,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CROCODILE": {
-        "threat": 6,
-        "name": "クロコダイル",
-        "strength": 11,
-        "arcane": 5,
-        "endurance": 14,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 26,
-        "gold": 4,
-        "bodysize": "L",
-        "hitdice": 5,
-        "defvalue": 4,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SHARK": {
-        "threat": 6,
-        "name": "シャーク",
-        "strength": 11,
-        "arcane": 5,
-        "endurance": 14,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 27,
-        "gold": 5,
-        "bodysize": "L",
-        "hitdice": 5,
-        "defvalue": 4,
-        "magpenalty": 0,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BUGBEAR": {
-        "threat": 6,
-        "name": "バグベア",
-        "strength": 10,
-        "arcane": 8,
-        "endurance": 13,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 29,
-        "gold": 5,
-        "bodysize": "M",
-        "hitdice": 4,
-        "defvalue": 3,
-        "magpenalty": 0,
-        "guardtype": "BASH",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WEREWOLF": {
-        "threat": 6,
-        "name": "ワーウルフ",
-        "strength": 11,
-        "arcane": 7,
-        "endurance": 14,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 31,
-        "gold": 5,
-        "bodysize": "M",
-        "hitdice": 4,
-        "defvalue": 3,
-        "magpenalty": 0,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "IMP": {
-        "threat": 6,
-        "name": "インプ",
-        "strength": 10,
         "arcane": 10,
-        "endurance": 13,
-        "speed": 9,
-        "luck": 4,
+        "endurance": 10,
+        "speed": 13,
+        "luck": 8,
         "level": 1,
-        "exp": 32,
-        "gold": 6,
+        "exp": 10,
+        "gold": 1,
         "bodysize": "S",
-        "hitdice": 3,
-        "defvalue": 3,
-        "magpenalty": 1,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "OGRE": {
-        "threat": 7,
-        "name": "オーガ",
-        "strength": 17,
-        "arcane": 8,
-        "endurance": 20,
-        "speed": 7,
-        "luck": 4,
-        "level": 1,
-        "exp": 34,
-        "gold": 5,
-        "bodysize": "L",
-        "hitdice": 6,
-        "defvalue": 5,
-        "magpenalty": 1,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SHADOW": {
-        "threat": 7,
-        "name": "シャドウ",
-        "strength": 12,
-        "arcane": 12,
-        "endurance": 17,
-        "speed": 9,
-        "luck": 4,
-        "level": 1,
-        "exp": 36,
-        "gold": 5,
-        "bodysize": "M",
-        "hitdice": 5,
-        "defvalue": 3,
-        "magpenalty": 2,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WIGHT": {
-        "threat": 7,
-        "name": "ワイト",
-        "strength": 12,
-        "arcane": 12,
-        "endurance": 17,
-        "speed": 9,
-        "luck": 4,
-        "level": 1,
-        "exp": 39,
-        "gold": 6,
-        "bodysize": "M",
-        "hitdice": 5,
-        "defvalue": 3,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DOPPELGANGER": {
-        "threat": 7,
-        "name": "ドッペルゲンガー",
-        "strength": 13,
-        "arcane": 9,
-        "endurance": 17,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 41,
-        "gold": 6,
-        "bodysize": "M",
-        "hitdice": 5,
-        "defvalue": 3,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CENTAUR": {
-        "threat": 7,
-        "name": "ケンタウロス",
-        "strength": 14,
-        "arcane": 9,
-        "endurance": 18,
-        "speed": 8,
-        "luck": 5,
-        "level": 1,
-        "exp": 44,
-        "gold": 7,
-        "bodysize": "L",
-        "hitdice": 6,
-        "defvalue": 4,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DIRE_WOLF": {
-        "threat": 7,
-        "name": "ダイア・ウルフ",
-        "strength": 13,
-        "arcane": 6,
-        "endurance": 17,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 46,
-        "gold": 7,
-        "bodysize": "L",
-        "hitdice": 6,
-        "defvalue": 4,
-        "magpenalty": 1,
+        "hitdice": 1,
+        "defvalue": 1,
+        "magpenalty": 0,
         "guardtype": "NONE",
         "weaktype": [
             "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "OWLBEAR": {
-        "threat": 8,
-        "name": "アウルベア",
-        "strength": 16,
-        "arcane": 13,
-        "endurance": 22,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 48,
-        "gold": 6,
-        "bodysize": "L",
-        "hitdice": 7,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GARGOYLE": {
-        "threat": 8,
-        "name": "ガーゴイル",
-        "strength": 13,
-        "arcane": 14,
-        "endurance": 21,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 51,
-        "gold": 6,
-        "bodysize": "M",
-        "hitdice": 6,
-        "defvalue": 4,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GRIFFON": {
-        "threat": 8,
-        "name": "グリフィン",
-        "strength": 16,
-        "arcane": 13,
-        "endurance": 22,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 55,
-        "gold": 7,
-        "bodysize": "L",
-        "hitdice": 7,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MINOTAUR": {
-        "threat": 8,
-        "name": "ミノタウロス",
-        "strength": 16,
-        "arcane": 11,
-        "endurance": 21,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 58,
-        "gold": 7,
-        "bodysize": "L",
-        "hitdice": 7,
-        "defvalue": 5,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MIMIC": {
-        "threat": 8,
-        "name": "ミミック",
-        "strength": 13,
-        "arcane": 14,
-        "endurance": 21,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 61,
-        "gold": 8,
-        "bodysize": "M",
-        "hitdice": 6,
-        "defvalue": 4,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TIGER": {
-        "threat": 8,
-        "name": "タイガー",
-        "strength": 15,
-        "arcane": 7,
-        "endurance": 20,
-        "speed": 11,
-        "luck": 5,
-        "level": 1,
-        "exp": 65,
-        "gold": 8,
-        "bodysize": "L",
-        "hitdice": 7,
-        "defvalue": 5,
-        "magpenalty": 1,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TROLL": {
-        "threat": 9,
-        "name": "トロル",
-        "strength": 22,
-        "arcane": 11,
-        "endurance": 29,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 66,
-        "gold": 8,
-        "bodysize": "L",
-        "hitdice": 8,
-        "defvalue": 6,
-        "magpenalty": 1,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "NIGHTMARE": {
-        "threat": 9,
-        "name": "ナイトメア",
-        "strength": 18,
-        "arcane": 17,
-        "endurance": 25,
-        "speed": 10,
-        "luck": 6,
-        "level": 1,
-        "exp": 71,
-        "gold": 9,
-        "bodysize": "L",
-        "hitdice": 8,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BASILISK": {
-        "threat": 9,
-        "name": "バジリスク",
-        "strength": 17,
-        "arcane": 15,
-        "endurance": 25,
-        "speed": 12,
-        "luck": 5,
-        "level": 1,
-        "exp": 75,
-        "gold": 9,
-        "bodysize": "M",
-        "hitdice": 7,
-        "defvalue": 4,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MANTICORE": {
-        "threat": 9,
-        "name": "マンティコア",
-        "strength": 18,
-        "arcane": 15,
-        "endurance": 26,
-        "speed": 11,
-        "luck": 5,
-        "level": 1,
-        "exp": 80,
-        "gold": 10,
-        "bodysize": "L",
-        "hitdice": 8,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MUMMY": {
-        "threat": 9,
-        "name": "ミイラ",
-        "strength": 16,
-        "arcane": 18,
-        "endurance": 24,
-        "speed": 10,
-        "luck": 4,
-        "level": 1,
-        "exp": 84,
-        "gold": 11,
-        "bodysize": "M",
-        "hitdice": 7,
-        "defvalue": 4,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CYCLOPS": {
-        "threat": 9,
-        "name": "サイクロプス",
-        "strength": 22,
-        "arcane": 11,
-        "endurance": 29,
-        "speed": 8,
-        "luck": 4,
-        "level": 1,
-        "exp": 89,
-        "gold": 11,
-        "bodysize": "L",
-        "hitdice": 8,
-        "defvalue": 6,
-        "magpenalty": 1,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ETTIN": {
-        "threat": 10,
-        "name": "エティン",
-        "strength": 24,
-        "arcane": 13,
-        "endurance": 33,
-        "speed": 9,
-        "luck": 5,
-        "level": 1,
-        "exp": 88,
-        "gold": 10,
-        "bodysize": "L",
-        "hitdice": 9,
-        "defvalue": 7,
-        "magpenalty": 1,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SALAMANDER": {
-        "threat": 10,
-        "name": "サラマンダー",
-        "strength": 19,
-        "arcane": 19,
-        "endurance": 28,
-        "speed": 12,
-        "luck": 7,
-        "level": 1,
-        "exp": 94,
-        "gold": 11,
-        "bodysize": "M",
-        "hitdice": 8,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SHAMBLING_MOUND": {
-        "threat": 10,
-        "name": "シャンブリング・マウンド",
-        "strength": 17,
-        "arcane": 8,
-        "endurance": 39,
-        "speed": 6,
-        "luck": 5,
-        "level": 1,
-        "exp": 100,
-        "gold": 12,
-        "bodysize": "L",
-        "hitdice": 9,
-        "defvalue": 7,
-        "magpenalty": 1,
-        "guardtype": "BASH",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "LAMIA": {
-        "threat": 10,
-        "name": "ラミア",
-        "strength": 21,
-        "arcane": 14,
-        "endurance": 29,
-        "speed": 11,
-        "luck": 6,
-        "level": 1,
-        "exp": 106,
-        "gold": 12,
-        "bodysize": "L",
-        "hitdice": 9,
-        "defvalue": 6,
-        "magpenalty": 1,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WYVERN": {
-        "threat": 10,
-        "name": "ワイヴァーン",
-        "strength": 22,
-        "arcane": 21,
-        "endurance": 33,
-        "speed": 10,
-        "luck": 7,
-        "level": 1,
-        "exp": 113,
-        "gold": 13,
-        "bodysize": "L",
-        "hitdice": 9,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WHITE_DRAGON_YOUNG": {
-        "threat": 10,
-        "name": "ホワイト・ドラゴン(ヤング)",
-        "strength": 22,
-        "arcane": 21,
-        "endurance": 33,
-        "speed": 10,
-        "luck": 7,
-        "level": 1,
-        "exp": 119,
-        "gold": 14,
-        "bodysize": "L",
-        "hitdice": 9,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ABOLETH": {
-        "threat": 11,
-        "name": "アボレス",
-        "strength": 22,
-        "arcane": 22,
-        "endurance": 36,
-        "speed": 10,
-        "luck": 6,
-        "level": 1,
-        "exp": 115,
-        "gold": 13,
-        "bodysize": "XL",
-        "hitdice": 11,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CHIMERA": {
-        "threat": 11,
-        "name": "キマイラ",
-        "strength": 23,
-        "arcane": 20,
-        "endurance": 35,
-        "speed": 13,
-        "luck": 6,
-        "level": 1,
-        "exp": 123,
-        "gold": 14,
-        "bodysize": "L",
-        "hitdice": 10,
-        "defvalue": 6,
-        "magpenalty": 3,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GHOST": {
-        "threat": 11,
-        "name": "ゴースト",
-        "strength": 21,
-        "arcane": 22,
-        "endurance": 33,
-        "speed": 12,
-        "luck": 5,
-        "level": 1,
-        "exp": 131,
-        "gold": 15,
-        "bodysize": "M",
-        "hitdice": 9,
-        "defvalue": 5,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SUCCUBUS": {
-        "threat": 11,
-        "name": "サキュバス",
-        "strength": 23,
-        "arcane": 22,
-        "endurance": 34,
-        "speed": 13,
-        "luck": 7,
-        "level": 1,
-        "exp": 139,
-        "gold": 16,
-        "bodysize": "M",
-        "hitdice": 9,
-        "defvalue": 5,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "HILL_GIANT": {
-        "threat": 11,
-        "name": "ヒル・ジャイアント",
-        "strength": 28,
-        "arcane": 14,
-        "endurance": 38,
-        "speed": 10,
-        "luck": 5,
-        "level": 1,
-        "exp": 147,
-        "gold": 17,
-        "bodysize": "L",
-        "hitdice": 10,
-        "defvalue": 7,
-        "magpenalty": 2,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MEDUSA": {
-        "threat": 11,
-        "name": "メドゥサ",
-        "strength": 23,
-        "arcane": 16,
-        "endurance": 33,
-        "speed": 13,
-        "luck": 6,
-        "level": 1,
-        "exp": 155,
-        "gold": 18,
-        "bodysize": "M",
-        "hitdice": 9,
-        "defvalue": 5,
-        "magpenalty": 2,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "EFREETI": {
-        "threat": 12,
-        "name": "イフリート",
-        "strength": 26,
-        "arcane": 25,
-        "endurance": 39,
-        "speed": 13,
-        "luck": 7,
-        "level": 1,
-        "exp": 148,
-        "gold": 16,
-        "bodysize": "L",
-        "hitdice": 11,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "OGRE_MAGE": {
-        "threat": 12,
-        "name": "オーガ・メイジ",
-        "strength": 32,
-        "arcane": 17,
-        "endurance": 44,
-        "speed": 11,
-        "luck": 5,
-        "level": 1,
-        "exp": 158,
-        "gold": 17,
-        "bodysize": "L",
-        "hitdice": 11,
-        "defvalue": 8,
-        "magpenalty": 2,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GREEN_DRAGON_YOUNG": {
-        "threat": 12,
-        "name": "グリーン・ドラゴン(ヤング)",
-        "strength": 29,
-        "arcane": 27,
-        "endurance": 44,
-        "speed": 12,
-        "luck": 7,
-        "level": 1,
-        "exp": 169,
-        "gold": 19,
-        "bodysize": "L",
-        "hitdice": 11,
-        "defvalue": 8,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GORGON": {
-        "threat": 12,
-        "name": "ゴルゴン",
-        "strength": 26,
-        "arcane": 23,
-        "endurance": 41,
-        "speed": 14,
-        "luck": 6,
-        "level": 1,
-        "exp": 179,
-        "gold": 20,
-        "bodysize": "L",
-        "hitdice": 11,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "STONE_GIANT": {
-        "threat": 12,
-        "name": "ストーン・ジャイアント",
-        "strength": 32,
-        "arcane": 17,
-        "endurance": 44,
-        "speed": 11,
-        "luck": 5,
-        "level": 1,
-        "exp": 189,
-        "gold": 21,
-        "bodysize": "L",
-        "hitdice": 11,
-        "defvalue": 8,
-        "magpenalty": 2,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TRICERATOPS": {
-        "threat": 12,
-        "name": "トリケラトプス",
-        "strength": 26,
-        "arcane": 13,
-        "endurance": 38,
-        "speed": 14,
-        "luck": 6,
-        "level": 1,
-        "exp": 200,
-        "gold": 22,
-        "bodysize": "XL",
-        "hitdice": 12,
-        "defvalue": 8,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "VAMPIRE": {
-        "threat": 13,
-        "name": "ヴァンパイア",
-        "strength": 27,
-        "arcane": 30,
-        "endurance": 43,
-        "speed": 14,
-        "luck": 6,
-        "level": 1,
-        "exp": 188,
-        "gold": 20,
-        "bodysize": "M",
-        "hitdice": 11,
-        "defvalue": 6,
-        "magpenalty": 3,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "VROCK": {
-        "threat": 13,
-        "name": "ヴロック",
-        "strength": 31,
-        "arcane": 30,
-        "endurance": 46,
-        "speed": 14,
-        "luck": 8,
-        "level": 1,
-        "exp": 201,
-        "gold": 22,
-        "bodysize": "L",
-        "hitdice": 12,
-        "defvalue": 7,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TYRANNOSAURUS": {
-        "threat": 13,
-        "name": "ティラノサウルス",
-        "strength": 29,
-        "arcane": 14,
-        "endurance": 43,
-        "speed": 15,
-        "luck": 7,
-        "level": 1,
-        "exp": 214,
-        "gold": 23,
-        "bodysize": "XL",
-        "hitdice": 13,
-        "defvalue": 8,
-        "magpenalty": 2,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DRAGON_TURTLE": {
-        "threat": 13,
-        "name": "ドラゴン・タートル",
-        "strength": 33,
-        "arcane": 31,
-        "endurance": 51,
-        "speed": 12,
-        "luck": 8,
-        "level": 1,
-        "exp": 227,
-        "gold": 25,
-        "bodysize": "XL",
-        "hitdice": 13,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "NIGHT_HAG": {
-        "threat": 13,
-        "name": "ナイト・ハグ",
-        "strength": 28,
-        "arcane": 29,
-        "endurance": 43,
-        "speed": 15,
-        "luck": 8,
-        "level": 1,
-        "exp": 241,
-        "gold": 26,
-        "bodysize": "M",
-        "hitdice": 11,
-        "defvalue": 6,
-        "magpenalty": 3,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "FROST_GIANT": {
-        "threat": 13,
-        "name": "フロスト・ジャイアント",
-        "strength": 36,
-        "arcane": 19,
-        "endurance": 50,
-        "speed": 12,
-        "luck": 6,
-        "level": 1,
-        "exp": 254,
-        "gold": 28,
-        "bodysize": "L",
-        "hitdice": 12,
-        "defvalue": 8,
-        "magpenalty": 2,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GUARDIAN_NAGA": {
-        "threat": 14,
-        "name": "ガーディアン・ナーガ",
-        "strength": 33,
-        "arcane": 30,
-        "endurance": 53,
-        "speed": 16,
-        "luck": 7,
-        "level": 1,
-        "exp": 235,
-        "gold": 25,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 8,
-        "magpenalty": 3,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CLAY_GOLEM": {
-        "threat": 14,
-        "name": "クレイ・ゴーレム",
-        "strength": 34,
-        "arcane": 14,
-        "endurance": 67,
-        "speed": 12,
-        "luck": 6,
-        "level": 1,
-        "exp": 251,
-        "gold": 27,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "NONE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "COUATL": {
-        "threat": 14,
-        "name": "コアトル",
-        "strength": 33,
-        "arcane": 34,
-        "endurance": 53,
-        "speed": 16,
-        "luck": 8,
-        "level": 1,
-        "exp": 268,
-        "gold": 29,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 8,
-        "magpenalty": 3,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SILVER_DRAGON_YOUNG": {
-        "threat": 14,
-        "name": "シルヴァー・ドラゴン(ヤング)",
-        "strength": 35,
-        "arcane": 35,
-        "endurance": 57,
-        "speed": 14,
-        "luck": 8,
-        "level": 1,
-        "exp": 284,
-        "gold": 31,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "FIRE_GIANT": {
-        "threat": 14,
-        "name": "ファイアー・ジャイアント",
-        "strength": 40,
-        "arcane": 22,
-        "endurance": 57,
-        "speed": 13,
-        "luck": 6,
-        "level": 1,
-        "exp": 301,
-        "gold": 33,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 9,
-        "magpenalty": 2,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RED_DRAGON_YOUNG": {
-        "threat": 14,
-        "name": "レッド・ドラゴン(ヤング)",
-        "strength": 35,
-        "arcane": 35,
-        "endurance": 57,
-        "speed": 14,
-        "luck": 8,
-        "level": 1,
-        "exp": 317,
-        "gold": 35,
-        "bodysize": "L",
-        "hitdice": 13,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CLOUD_GIANT": {
-        "threat": 15,
-        "name": "クラウド・ジャイアント",
-        "strength": 46,
-        "arcane": 25,
-        "endurance": 66,
-        "speed": 12,
-        "luck": 6,
-        "level": 1,
-        "exp": 290,
-        "gold": 31,
-        "bodysize": "XL",
-        "hitdice": 15,
-        "defvalue": 10,
-        "magpenalty": 3,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GOLD_DRAGON_YOUNG": {
-        "threat": 15,
-        "name": "ゴールド・ドラゴン(ヤング)",
-        "strength": 40,
-        "arcane": 40,
-        "endurance": 65,
-        "speed": 15,
-        "luck": 8,
-        "level": 1,
-        "exp": 310,
-        "gold": 33,
-        "bodysize": "L",
-        "hitdice": 14,
-        "defvalue": 9,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "STONE_GOLEM": {
-        "threat": 15,
-        "name": "ストーン・ゴーレム",
-        "strength": 38,
-        "arcane": 16,
-        "endurance": 75,
-        "speed": 13,
-        "luck": 6,
-        "level": 1,
-        "exp": 331,
-        "gold": 36,
-        "bodysize": "L",
-        "hitdice": 14,
-        "defvalue": 9,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "NONE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "DEVOURER": {
-        "threat": 15,
-        "name": "ディヴァウラー",
-        "strength": 34,
-        "arcane": 39,
-        "endurance": 56,
-        "speed": 16,
-        "luck": 6,
-        "level": 1,
-        "exp": 351,
-        "gold": 38,
-        "bodysize": "M",
-        "hitdice": 13,
-        "defvalue": 7,
-        "magpenalty": 4,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "HEZROU": {
-        "threat": 15,
-        "name": "ヘズロウ",
-        "strength": 38,
-        "arcane": 39,
-        "endurance": 59,
-        "speed": 16,
-        "luck": 8,
-        "level": 1,
-        "exp": 371,
-        "gold": 41,
-        "bodysize": "L",
-        "hitdice": 14,
-        "defvalue": 8,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RETRIEVER": {
-        "threat": 15,
-        "name": "リトリーヴァー",
-        "strength": 39,
-        "arcane": 16,
-        "endurance": 76,
-        "speed": 12,
-        "luck": 6,
-        "level": 1,
-        "exp": 392,
-        "gold": 43,
-        "bodysize": "XL",
-        "hitdice": 15,
-        "defvalue": 10,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "NONE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "COPPER_DRAGON_ADULT": {
-        "threat": 16,
-        "name": "カッパー・ドラゴン(アダルト)",
-        "strength": 45,
-        "arcane": 46,
-        "endurance": 73,
-        "speed": 16,
-        "luck": 9,
-        "level": 1,
-        "exp": 355,
-        "gold": 38,
-        "bodysize": "L",
-        "hitdice": 15,
-        "defvalue": 10,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SHOCK"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GREEN_DRAGON_ADULT": {
-        "threat": 16,
-        "name": "グリーン・ドラゴン(アダルト)",
-        "strength": 45,
-        "arcane": 46,
-        "endurance": 73,
-        "speed": 16,
-        "luck": 9,
-        "level": 1,
-        "exp": 380,
-        "gold": 41,
-        "bodysize": "L",
-        "hitdice": 15,
-        "defvalue": 10,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SEA_SERPENT": {
-        "threat": 16,
-        "name": "シー・サーペント",
-        "strength": 46,
-        "arcane": 46,
-        "endurance": 74,
-        "speed": 15,
-        "luck": 9,
-        "level": 1,
-        "exp": 405,
-        "gold": 44,
-        "bodysize": "XL",
-        "hitdice": 16,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "PURPLE_WORM": {
-        "threat": 16,
-        "name": "パープル・ワーム",
-        "strength": 40,
-        "arcane": 14,
-        "endurance": 68,
-        "speed": 17,
-        "luck": 7,
-        "level": 1,
-        "exp": 430,
-        "gold": 47,
-        "bodysize": "XL",
-        "hitdice": 16,
-        "defvalue": 10,
-        "magpenalty": 3,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "LICH": {
-        "threat": 16,
-        "name": "リッチ",
-        "strength": 38,
-        "arcane": 44,
-        "endurance": 63,
-        "speed": 17,
-        "luck": 7,
-        "level": 1,
-        "exp": 454,
-        "gold": 50,
-        "bodysize": "M",
-        "hitdice": 14,
-        "defvalue": 8,
-        "magpenalty": 4,
-        "guardtype": "STUB",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ROPER": {
-        "threat": 16,
-        "name": "ローパー",
-        "strength": 37,
-        "arcane": 42,
-        "endurance": 67,
-        "speed": 15,
-        "luck": 8,
-        "level": 1,
-        "exp": 479,
-        "gold": 53,
-        "bodysize": "L",
-        "hitdice": 15,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "IRON_GOLEM": {
-        "threat": 17,
-        "name": "アイアン・ゴーレム",
-        "strength": 47,
-        "arcane": 20,
-        "endurance": 95,
-        "speed": 14,
-        "luck": 6,
-        "level": 1,
-        "exp": 430,
-        "gold": 46,
-        "bodysize": "L",
-        "hitdice": 16,
-        "defvalue": 10,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "NONE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ICE_DEVIL": {
-        "threat": 17,
-        "name": "アイス・デヴィル",
-        "strength": 47,
-        "arcane": 49,
-        "endurance": 75,
-        "speed": 18,
-        "luck": 9,
-        "level": 1,
-        "exp": 460,
-        "gold": 50,
-        "bodysize": "L",
-        "hitdice": 16,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GLABREZU": {
-        "threat": 17,
-        "name": "グラブレズゥ",
-        "strength": 48,
-        "arcane": 49,
-        "endurance": 76,
-        "speed": 17,
-        "luck": 9,
-        "level": 1,
-        "exp": 490,
-        "gold": 53,
-        "bodysize": "XL",
-        "hitdice": 17,
-        "defvalue": 10,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "STORM_GIANT": {
-        "threat": 17,
-        "name": "ストーム・ジャイアント",
-        "strength": 57,
-        "arcane": 31,
-        "endurance": 82,
-        "speed": 14,
-        "luck": 7,
-        "level": 1,
-        "exp": 520,
-        "gold": 57,
-        "bodysize": "XL",
-        "hitdice": 17,
-        "defvalue": 11,
-        "magpenalty": 3,
-        "guardtype": "CHOP",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BLUE_DRAGON_ADULT": {
-        "threat": 17,
-        "name": "ブルー・ドラゴン(アダルト)",
-        "strength": 50,
-        "arcane": 51,
-        "endurance": 82,
-        "speed": 16,
-        "luck": 9,
-        "level": 1,
-        "exp": 550,
-        "gold": 61,
-        "bodysize": "XL",
-        "hitdice": 17,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "FROGHEMOTH": {
-        "threat": 17,
-        "name": "フロフェモス",
-        "strength": 42,
-        "arcane": 47,
-        "endurance": 76,
-        "speed": 15,
-        "luck": 8,
-        "level": 1,
-        "exp": 580,
-        "gold": 64,
-        "bodysize": "XL",
-        "hitdice": 17,
-        "defvalue": 10,
-        "magpenalty": 4,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ASTRAL_DEVA": {
-        "threat": 18,
-        "name": "アストラル・デーヴァ",
-        "strength": 49,
-        "arcane": 55,
-        "endurance": 82,
-        "speed": 21,
-        "luck": 10,
-        "level": 1,
-        "exp": 520,
-        "gold": 56,
-        "bodysize": "M",
-        "hitdice": 16,
-        "defvalue": 9,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "CRAG_LINNORM": {
-        "threat": 18,
-        "name": "クラッグ・リノーム",
-        "strength": 56,
-        "arcane": 57,
-        "endurance": 92,
-        "speed": 17,
-        "luck": 9,
-        "level": 1,
-        "exp": 556,
-        "gold": 60,
-        "bodysize": "XL",
-        "hitdice": 18,
-        "defvalue": 12,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SILVER_DRAGON_ADULT": {
-        "threat": 18,
-        "name": "シルヴァー・ドラゴン(アダルト)",
-        "strength": 56,
-        "arcane": 57,
-        "endurance": 92,
-        "speed": 17,
-        "luck": 9,
-        "level": 1,
-        "exp": 593,
-        "gold": 65,
-        "bodysize": "XL",
-        "hitdice": 18,
-        "defvalue": 12,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "TRUMPET_ARCHON": {
-        "threat": 18,
-        "name": "トランペット・アルコン",
-        "strength": 50,
-        "arcane": 55,
-        "endurance": 83,
-        "speed": 20,
-        "luck": 10,
-        "level": 1,
-        "exp": 629,
-        "gold": 69,
-        "bodysize": "L",
-        "hitdice": 17,
-        "defvalue": 10,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "NALFESHNEE": {
-        "threat": 18,
-        "name": "ナルフェシュネー",
-        "strength": 53,
-        "arcane": 55,
-        "endurance": 83,
-        "speed": 19,
-        "luck": 9,
-        "level": 1,
-        "exp": 666,
-        "gold": 74,
-        "bodysize": "L",
-        "hitdice": 17,
-        "defvalue": 10,
-        "magpenalty": 4,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RED_DRAGON_ADULT": {
-        "threat": 18,
-        "name": "レッド・ドラゴン(アダルト)",
-        "strength": 56,
-        "arcane": 57,
-        "endurance": 92,
-        "speed": 17,
-        "luck": 9,
-        "level": 1,
-        "exp": 702,
-        "gold": 78,
-        "bodysize": "XL",
-        "hitdice": 18,
-        "defvalue": 12,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GOLD_DRAGON_ADULT": {
-        "threat": 19,
-        "name": "ゴールド・ドラゴン(アダルト)",
-        "strength": 62,
-        "arcane": 64,
-        "endurance": 103,
-        "speed": 18,
-        "luck": 10,
-        "level": 1,
-        "exp": 625,
-        "gold": 68,
-        "bodysize": "XL",
-        "hitdice": 19,
-        "defvalue": 12,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "NEOTHELID": {
-        "threat": 19,
-        "name": "ネオセリッド",
-        "strength": 51,
-        "arcane": 59,
-        "endurance": 94,
-        "speed": 17,
-        "luck": 9,
-        "level": 1,
-        "exp": 669,
-        "gold": 73,
-        "bodysize": "XL",
-        "hitdice": 19,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "PHOENIX": {
-        "threat": 19,
-        "name": "フェニックス",
-        "strength": 56,
-        "arcane": 54,
-        "endurance": 93,
-        "speed": 21,
-        "luck": 9,
-        "level": 1,
-        "exp": 713,
-        "gold": 79,
-        "bodysize": "L",
-        "hitdice": 18,
-        "defvalue": 10,
-        "magpenalty": 5,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "WHITE_DRAGON_ANCIENT": {
-        "threat": 19,
-        "name": "ホワイト・ドラゴン(エインシャント)",
-        "strength": 62,
-        "arcane": 64,
-        "endurance": 103,
-        "speed": 18,
-        "luck": 10,
-        "level": 1,
-        "exp": 756,
-        "gold": 84,
-        "bodysize": "XL",
-        "hitdice": 19,
-        "defvalue": 12,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BRASS_DRAGON_ANCIENT": {
-        "threat": 20,
-        "name": "ブラス・ドラゴン(エインシャント)",
-        "strength": 68,
-        "arcane": 72,
-        "endurance": 114,
-        "speed": 19,
-        "luck": 10,
-        "level": 1,
-        "exp": 745,
-        "gold": 82,
-        "bodysize": "XL",
-        "hitdice": 20,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BLACK_DRAGON_ANCIENT": {
-        "threat": 20,
-        "name": "ブラック・ドラゴン(エインシャント)",
-        "strength": 68,
-        "arcane": 72,
-        "endurance": 114,
-        "speed": 19,
-        "luck": 10,
-        "level": 1,
-        "exp": 797,
-        "gold": 89,
-        "bodysize": "XL",
-        "hitdice": 20,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "PLANETAR": {
-        "threat": 20,
-        "name": "プラネター",
-        "strength": 61,
-        "arcane": 69,
-        "endurance": 103,
-        "speed": 22,
-        "luck": 11,
-        "level": 1,
-        "exp": 849,
-        "gold": 95,
-        "bodysize": "L",
-        "hitdice": 19,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "HORNED_DEVIL": {
-        "threat": 20,
-        "name": "ホーンド・デヴィル",
-        "strength": 64,
-        "arcane": 69,
-        "endurance": 103,
-        "speed": 21,
-        "luck": 10,
-        "level": 1,
-        "exp": 901,
-        "gold": 102,
-        "bodysize": "L",
-        "hitdice": 19,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "ICE_LINNORM": {
-        "threat": 21,
-        "name": "アイス・リノーム",
-        "strength": 74,
-        "arcane": 79,
-        "endurance": 126,
-        "speed": 20,
-        "luck": 10,
-        "level": 1,
-        "exp": 885,
-        "gold": 98,
-        "bodysize": "XL",
-        "hitdice": 21,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "COPPER_DRAGON_ANCIENT": {
-        "threat": 21,
-        "name": "カッパー・ドラゴン(エインシャント)",
-        "strength": 74,
-        "arcane": 79,
-        "endurance": 126,
-        "speed": 20,
-        "luck": 10,
-        "level": 1,
-        "exp": 947,
-        "gold": 106,
-        "bodysize": "XL",
-        "hitdice": 21,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SHOCK"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GREEN_DRAGON_ANCIENT": {
-        "threat": 21,
-        "name": "グリーン・ドラゴン(エインシャント)",
-        "strength": 74,
-        "arcane": 79,
-        "endurance": 126,
-        "speed": 20,
-        "luck": 10,
-        "level": 1,
-        "exp": 1009,
-        "gold": 114,
-        "bodysize": "XL",
-        "hitdice": 21,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "CURCE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "MARILITH": {
-        "threat": 21,
-        "name": "マリリス",
-        "strength": 70,
-        "arcane": 76,
-        "endurance": 114,
-        "speed": 22,
-        "luck": 10,
-        "level": 1,
-        "exp": 1071,
-        "gold": 122,
-        "bodysize": "L",
-        "hitdice": 20,
-        "defvalue": 11,
-        "magpenalty": 5,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "KRAKEN": {
-        "threat": 22,
-        "name": "クラーケン",
-        "strength": 74,
-        "arcane": 74,
-        "endurance": 127,
-        "speed": 23,
-        "luck": 10,
-        "level": 1,
-        "exp": 1050,
-        "gold": 118,
-        "bodysize": "XL",
-        "hitdice": 22,
-        "defvalue": 13,
-        "magpenalty": 5,
-        "guardtype": "NONE",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BLUE_DRAGON_ANCIENT": {
-        "threat": 22,
-        "name": "ブルー・ドラゴン(エインシャント)",
-        "strength": 81,
-        "arcane": 87,
-        "endurance": 139,
-        "speed": 21,
-        "luck": 11,
-        "level": 1,
-        "exp": 1124,
-        "gold": 127,
-        "bodysize": "XL",
-        "hitdice": 22,
-        "defvalue": 14,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BRONZE_DRAGON_ANCIENT": {
-        "threat": 22,
-        "name": "ブロンズ・ドラゴン(エインシャント)",
-        "strength": 81,
-        "arcane": 87,
-        "endurance": 139,
-        "speed": 21,
-        "luck": 11,
-        "level": 1,
-        "exp": 1197,
-        "gold": 137,
-        "bodysize": "XL",
-        "hitdice": 22,
-        "defvalue": 14,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SHOGGOTH": {
-        "threat": 23,
-        "name": "ショゴス",
-        "strength": 74,
-        "arcane": 89,
-        "endurance": 141,
-        "speed": 20,
-        "luck": 10,
-        "level": 1,
-        "exp": 1240,
-        "gold": 140,
-        "bodysize": "XL",
-        "hitdice": 23,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "STUB",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "SILVER_DRAGON_ANCIENT": {
-        "threat": 23,
-        "name": "シルヴァー・ドラゴン(エインシャント)",
-        "strength": 89,
-        "arcane": 96,
-        "endurance": 153,
-        "speed": 22,
-        "luck": 11,
-        "level": 1,
-        "exp": 1327,
-        "gold": 151,
-        "bodysize": "XL",
-        "hitdice": 23,
-        "defvalue": 14,
-        "magpenalty": 7,
-        "guardtype": "FULL",
-        "weaktype": [
-            "FIRE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "RED_DRAGON_ANCIENT": {
-        "threat": 23,
-        "name": "レッド・ドラゴン(エインシャント)",
-        "strength": 89,
-        "arcane": 96,
-        "endurance": 153,
-        "speed": 22,
-        "luck": 11,
-        "level": 1,
-        "exp": 1414,
-        "gold": 162,
-        "bodysize": "XL",
-        "hitdice": 23,
-        "defvalue": 14,
-        "magpenalty": 7,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "GOLD_DRAGON_ANCIENT": {
-        "threat": 24,
-        "name": "ゴールド・ドラゴン(エインシャント)",
-        "strength": 97,
-        "arcane": 105,
-        "endurance": 169,
-        "speed": 23,
-        "luck": 11,
-        "level": 1,
-        "exp": 1460,
-        "gold": 168,
-        "bodysize": "XL",
-        "hitdice": 24,
-        "defvalue": 15,
-        "magpenalty": 7,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ICE"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-        ],
-        "description": ""
-    },
-    "TARN_LINNORM": {
-        "threat": 24,
-        "name": "ターン・リノーム",
-        "strength": 97,
-        "arcane": 105,
-        "endurance": 169,
-        "speed": 23,
-        "luck": 11,
-        "level": 1,
-        "exp": 1562,
-        "gold": 181,
-        "bodysize": "XL",
-        "hitdice": 24,
-        "defvalue": 15,
-        "magpenalty": 7,
-        "guardtype": "FULL",
-        "weaktype": [
-            "ALL"
-        ],
-        "action_pattern": [
-            "defend",
-            "defend",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "BALOR": {
-        "threat": 24,
-        "name": "バロール",
-        "strength": 93,
-        "arcane": 101,
-        "endurance": 155,
-        "speed": 24,
-        "luck": 11,
-        "level": 1,
-        "exp": 1664,
-        "gold": 195,
-        "bodysize": "XL",
-        "hitdice": 24,
-        "defvalue": 14,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
-        ],
-        "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "escape"
-        ],
-        "skills": [
-
-        ],
-        "description": ""
-    },
-    "PIT_FIEND": {
-        "threat": 24,
-        "name": "ピット・フィーンド",
-        "strength": 92,
-        "arcane": 101,
-        "endurance": 154,
-        "speed": 25,
-        "luck": 11,
-        "level": 1,
-        "exp": 1767,
-        "gold": 208,
-        "bodysize": "L",
-        "hitdice": 23,
-        "defvalue": 13,
-        "magpenalty": 6,
-        "guardtype": "FULL",
-        "weaktype": [
-            "SACRED"
         ],
         "action_pattern": [
             "attack",
@@ -4056,57 +27,57 @@
             "defend"
         ],
         "skills": [
-
+            ""
         ],
-        "description": ""
+        "description": " この背の低い爬虫類の人型生物は、鱗の生えた肌と、小さな牙がびっしり生えた鼻づらと、長い尻尾を持つ。"
     },
-    "SOLAR": {
-        "threat": 25,
-        "name": "ソーラー",
-        "strength": 118,
-        "arcane": 135,
-        "endurance": 200,
-        "speed": 28,
-        "luck": 13,
+    "RAT": {
+        "threat": 0,
+        "name": "ラット",
+        "strength": 9,
+        "arcane": 5,
+        "endurance": 11,
+        "speed": 12,
+        "luck": 5,
         "level": 1,
-        "exp": 2400,
-        "gold": 280,
-        "bodysize": "XL",
-        "hitdice": 28,
-        "defvalue": 16,
-        "magpenalty": 6,
-        "guardtype": "FULL",
+        "exp": 10,
+        "gold": 1,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 2,
+        "magpenalty": 0,
+        "guardtype": "NONE",
         "weaktype": [
-            "CURCE"
+            "ALL"
         ],
         "action_pattern": [
-            "defend",
             "attack",
             "attack",
             "attack",
             "attack",
+            "escape",
             "escape"
         ],
         "skills": [
-
+            ""
         ],
-        "description": ""
+        "description": " この不潔な鼠は小さな犬ほどの大きさがある。粗い毛皮のコートをまとい、長くかさぶただらけの尻尾と2つのきらめく目を持つ。"
     },
-    "TARRASQUE": {
-        "threat": 26,
-        "name": "タラスク",
-        "strength": 142,
-        "arcane": 83,
-        "endurance": 227,
-        "speed": 35,
-        "luck": 12,
-        "level": 1,
-        "exp": 3800,
-        "gold": 450,
-        "bodysize": "XL",
-        "hitdice": 32,
-        "defvalue": 18,
-        "magpenalty": 6,
+    "TOAD": {
+        "threat": 1,
+        "name": "トード",
+        "strength": 12,
+        "arcane": 5,
+        "endurance": 12,
+        "speed": 12,
+        "luck": 5,
+        "level": 2,
+        "exp": 11,
+        "gold": 2,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
         "guardtype": "NONE",
         "weaktype": [
             "ALL"
@@ -4117,11 +88,2372 @@
             "attack",
             "attack",
             "attack",
-            "escape"
+            "defend"
         ],
         "skills": [
-
+            ""
         ],
-        "description": ""
+        "description": " このクリーチャーは、斑のある暗緑色の湿った皮膚を持つ通常のカエルのように見えるが、実に怪物じみたサイズにまで育っている。"
+    },
+    "JACK-O-LANTERN": {
+        "threat": 1,
+        "name": "かぼちゃのランタン",
+        "strength": 15,
+        "arcane": 8,
+        "endurance": 12,
+        "speed": 7,
+        "luck": 7,
+        "level": 2,
+        "exp": 11,
+        "gold": 2,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 2,
+        "magpenalty": 1,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "skill",
+            "skill",
+            "skill",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "FIRE_BOLT"
+        ],
+        "description": " 彫られた南瓜が太い縄のような蔓のもつれの上に座っている。不吉な炎がにやにや笑いのぞんざいに彫られた顔の中で踊っている。"
+    },
+    "BAT": {
+        "threat": 2,
+        "name": "バット",
+        "strength": 17,
+        "arcane": 8,
+        "endurance": 13,
+        "speed": 15,
+        "luck": 6,
+        "level": 3,
+        "exp": 12,
+        "gold": 3,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "FIRE",
+            "BOLT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "SHOCK_BULLET"
+        ],
+        "description": " この柔らかい毛で覆われた巨大なコウモリは、牛に近い大きさをしている。暗い色の皮膜の翼は広げると腕を横に伸ばした人間2人分よりも幅広い。"
+    },
+    "CAT": {
+        "threat": 2,
+        "name": "キャット",
+        "strength": 17,
+        "arcane": 7,
+        "endurance": 15,
+        "speed": 19,
+        "luck": 6,
+        "level": 3,
+        "exp": 12,
+        "gold": 3,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "FIRE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この大きくて毛並みのなめらかな猫科動物は黒い斑点のある金色の毛皮に覆われている。その長くて力強い脚は明らかにすさまじい速さを出すことができる。"
+    },
+    "LIZARD": {
+        "threat": 2,
+        "name": "リザード",
+        "strength": 17,
+        "arcane": 7,
+        "endurance": 17,
+        "speed": 15,
+        "luck": 6,
+        "level": 3,
+        "exp": 12,
+        "gold": 3,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "FIRE",
+            "ICE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大なトカゲの動きはのろのろとしたものだが、その歩みは絶え間ない。足先には大きな鉤爪を備え、尾を引くよだれが牙むく口から垂れている。"
+    },
+    "SCORPION": {
+        "threat": 3,
+        "name": "スコーピオン",
+        "strength": 19,
+        "arcane": 5,
+        "endurance": 16,
+        "speed": 10,
+        "luck": 2,
+        "level": 4,
+        "exp": 16,
+        "gold": 4,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 2,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 全長16フィートのサソリが、凶悪な爪を挑むようにかざしながら這い進んでくる。針のある尾が背の上で弧を描いている。"
+    },
+    "SKELTON": {
+        "threat": 3,
+        "name": "スケルトン",
+        "strength": 12,
+        "arcane": 12,
+        "endurance": 0,
+        "speed": 12,
+        "luck": 15,
+        "level": 4,
+        "exp": 16,
+        "gold": 4,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この歩く屍の肉は腐って悪臭がする。その体はところどころ骨がのぞき、その眼窩は赤い光を放っている。"
+    },
+    "MANDRAGORA": {
+        "threat": 4,
+        "name": "マンドラゴラ",
+        "strength": 15,
+        "arcane": 11,
+        "endurance": 17,
+        "speed": 18,
+        "luck": 10,
+        "level": 5,
+        "exp": 17,
+        "gold": 5,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 2,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "FIRE",
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この汚れたクリーチャーは、葉、蔦、樹皮、泥、青白い根でできた、口の幅広い太った子供に似ている。"
+    },
+    "SCARECROW": {
+        "threat": 4,
+        "name": "スケアクロウ",
+        "strength": 16,
+        "arcane": 6,
+        "endurance": 0,
+        "speed": 10,
+        "luck": 14,
+        "level": 5,
+        "exp": 17,
+        "gold": 5,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "FIRE",
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " その目が輝き、ギクシャクした生命を得て、これがただのカボチャ頭の案山子ではないことが突然明らかになる。"
+    },
+    "TROLL": {
+        "threat": 5,
+        "name": "トロル",
+        "strength": 21,
+        "arcane": 8,
+        "endurance": 23,
+        "speed": 14,
+        "luck": 6,
+        "level": 6,
+        "exp": 38,
+        "gold": 6,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "CURCE",
+            "ICE",
+            "MIND"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この背の高いクリーチャーは、ザラザラした緑色の皮膚をしている。その手の先は爪があり、獣めいた顔にはぞっとするような牙の生えた下顎がある。"
+    },
+    "WRAITH": {
+        "threat": 5,
+        "name": "レイス",
+        "strength": 0,
+        "arcane": 14,
+        "endurance": 0,
+        "speed": 16,
+        "luck": 21,
+        "level": 6,
+        "exp": 21,
+        "gold": 6,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この幽霊のようなクリーチャーは、目があったであろうところに2つのちらつく光点がある黒っぽい姿以上のものではない。"
+    },
+    "ETTIN": {
+        "threat": 6,
+        "name": "エティン",
+        "strength": 23,
+        "arcane": 8,
+        "endurance": 15,
+        "speed": 8,
+        "luck": 11,
+        "level": 7,
+        "exp": 30,
+        "gold": 7,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "CURCE",
+            "BOLT",
+            "MIND"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この重たげな動きの不潔な双頭の巨人は、ぼろぼろになったレザー・アーマーのなごりを着て、両方の手に大きなフレイルを握っている。"
+    },
+    "SALAMANDER": {
+        "threat": 6,
+        "name": "サラマンダー",
+        "strength": 16,
+        "arcane": 15,
+        "endurance": 18,
+        "speed": 13,
+        "luck": 13,
+        "level": 7,
+        "exp": 27,
+        "gold": 7,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "ICE",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この胴体が蛇のクリーチャーは怒りでシューシューと声を上げている。パチパチ音を立てる炎が棘のように、このクリーチャーの炎のように赤く黒ずんだ鱗の周りを舞っている。"
+    },
+    "WILL-O-WISP": {
+        "threat": 6,
+        "name": "ウィルオウィスプ",
+        "strength": 1,
+        "arcane": 16,
+        "endurance": 10,
+        "speed": 29,
+        "luck": 14,
+        "level": 7,
+        "exp": 27,
+        "gold": 7,
+        "bodysize": "S",
+        "hitdice": 2,
+        "defvalue": 1,
+        "magpenalty": 0,
+        "guardtype": "FULL",
+        "weaktype": [
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この微かに輝く光球は静かに空中に浮いている。その奥の方には髑髏のような像が漠然と見えている。"
+    },
+    "DEMON_SUCCUBUS": {
+        "threat": 7,
+        "name": "サキュバス",
+        "strength": 13,
+        "arcane": 16,
+        "endurance": 20,
+        "speed": 17,
+        "luck": 27,
+        "level": 8,
+        "exp": 33,
+        "gold": 8,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 8,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "BOLT",
+            "MIND"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 小さな角、コウモリのような翼、曲がりくねった尾が、この魅力的な女性のデーモンの本性を暴露している。"
+    },
+    "DULLAHAN": {
+        "threat": 7,
+        "name": "デュラハン",
+        "strength": 20,
+        "arcane": 15,
+        "endurance": 0,
+        "speed": 14,
+        "luck": 18,
+        "level": 8,
+        "exp": 33,
+        "gold": 8,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "BASH",
+        "weaktype": [
+            "SACRED",
+            "BOLT",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " ボロボロの黒いローブと錆びた鎧を着た、この厳酷な頭部のない騎手は、恐るべきオーラに囲まれている。"
+    },
+    "MEDUSA": {
+        "threat": 7,
+        "name": "メドゥサ",
+        "strength": 10,
+        "arcane": 13,
+        "endurance": 18,
+        "speed": 15,
+        "luck": 15,
+        "level": 8,
+        "exp": 33,
+        "gold": 8,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "STUB",
+        "weaktype": [
+            "CURCE",
+            "ICE",
+            "MIND"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "STATUE_GAZE"
+        ],
+        "description": " このスレンダーで魅力的な女性は、不思議な眼と無数の毒蛇の髪を持っている。"
+    },
+    "SPECTRE": {
+        "threat": 7,
+        "name": "スペクター",
+        "strength": 0,
+        "arcane": 15,
+        "endurance": 0,
+        "speed": 16,
+        "luck": 15,
+        "level": 8,
+        "exp": 29,
+        "gold": 8,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "FULL",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この透明な幽霊めいた姿は濃い霧の中に消えていく。その顔は怒りに歪んだ醜い仮面のようだ。"
+    },
+    "DEVIL_ERINYES": {
+        "threat": 8,
+        "name": "エリニュス",
+        "strength": 20,
+        "arcane": 16,
+        "endurance": 21,
+        "speed": 23,
+        "luck": 21,
+        "level": 9,
+        "exp": 100,
+        "gold": 9,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 何らかの災厄が、この天使のような戦士に降りかかっている。無慈悲な瞳で目標を探しながら、黒く染まった翼が空を切り裂く。"
+    },
+    "GORGON": {
+        "threat": 8,
+        "name": "ゴルゴン",
+        "strength": 24,
+        "arcane": 9,
+        "endurance": 24,
+        "speed": 10,
+        "luck": 9,
+        "level": 9,
+        "exp": 100,
+        "gold": 9,
+        "bodysize": "M",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この雄牛のようなクリーチャーは金属板が重なり合ってできているかのように見える。口からは緑色のかすかな渦巻く煙を吹き出している。"
+    },
+    "NEPHILIM": {
+        "threat": 8,
+        "name": "ネフィリム",
+        "strength": 25,
+        "arcane": 15,
+        "endurance": 18,
+        "speed": 15,
+        "luck": 17,
+        "level": 9,
+        "exp": 100,
+        "gold": 9,
+        "bodysize": "M",
+        "hitdice": 2,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この人間が持つ巨人のような力と体躯は、その振る舞いの気高さにこそ相応しい。"
+    },
+    "DEMON": {
+        "threat": 9,
+        "name": "デーモン",
+        "strength": 21,
+        "arcane": 15,
+        "endurance": 25,
+        "speed": 15,
+        "luck": 16,
+        "level": 10,
+        "exp": 218,
+        "gold": 10,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 7,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 胞子の雲とたなびく羽毛が、この人間と巨大なハゲタカの歪んだ雑種を取り囲んでいる。"
+    },
+    "GEIST": {
+        "threat": 9,
+        "name": "ガイスト",
+        "strength": 0,
+        "arcane": 15,
+        "endurance": 0,
+        "speed": 20,
+        "luck": 21,
+        "level": 10,
+        "exp": 114,
+        "gold": 10,
+        "bodysize": "S",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この物理的な肉体を持たない幻影は、鋭い歯を生やす大口の周辺を飛び交う黒いローブを纏っている。"
+    },
+    "LEANAN_SIDHE": {
+        "threat": 9,
+        "name": "リャナン・シー",
+        "strength": 10,
+        "arcane": 13,
+        "endurance": 18,
+        "speed": 17,
+        "luck": 21,
+        "level": 10,
+        "exp": 133,
+        "gold": 10,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この穏やかな女性にはとがった耳と流れるような深紅の髪があり、美しいドレスと小枝の王冠を着けている。"
+    },
+    "VAMPIRE": {
+        "threat": 9,
+        "name": "ヴァンパイア",
+        "strength": 16,
+        "arcane": 15,
+        "endurance": 0,
+        "speed": 18,
+        "luck": 26,
+        "level": 10,
+        "exp": 133,
+        "gold": 10,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この魅惑的で碧の黒髪を持つ美人は青褪めた頬に付いたしたたる血を無造作にぬぐい、しかる後に笑うや、針のように鋭い牙があらわになる。"
+    },
+    "EINHERJI": {
+        "threat": 10,
+        "name": "エインヘリヤル",
+        "strength": 19,
+        "arcane": 12,
+        "endurance": 19,
+        "speed": 16,
+        "luck": 11,
+        "level": 11,
+        "exp": 173,
+        "gold": 11,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この背の高い戦士は巨大なバトルアックスと盾を手にし、兜をかぶっている。その姿は恐ろしく、すさまじい。"
+    },
+    "GOLEM": {
+        "threat": 10,
+        "name": "ゴーレム",
+        "strength": 24,
+        "arcane": 6,
+        "endurance": 25,
+        "speed": 9,
+        "luck": 1,
+        "level": 11,
+        "exp": 284,
+        "gold": 11,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この重たげに動く人形は軟らかな粘土を彫り刻んで作ったもの。汚らしいぼろ切れと粗末な装身具を身にまとい、その顔立ちはおおまかに人型をしているにすぎない。"
+    },
+    "NAGA": {
+        "threat": 10,
+        "name": "ナーガ",
+        "strength": 21,
+        "arcane": 18,
+        "endurance": 20,
+        "speed": 23,
+        "luck": 18,
+        "level": 11,
+        "exp": 284,
+        "gold": 11,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 瞑想的な人型生物の顔が、コブラに似たフードで飾られた、この明るい色をした長い大蛇の身体に支えられている。"
+    },
+    "NEREID": {
+        "threat": 10,
+        "name": "ネレイド",
+        "strength": 11,
+        "arcane": 18,
+        "endurance": 24,
+        "speed": 29,
+        "luck": 21,
+        "level": 11,
+        "exp": 173,
+        "gold": 11,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 10,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この美しい女性は真珠のように輝く肌と長く暗い髪を持つ。彼女の裸体は大胆にも透明に近い濡れた肩掛けで隠されている。"
+    },
+    "BHUTA": {
+        "threat": 11,
+        "name": "ブータ",
+        "strength": 0,
+        "arcane": 10,
+        "endurance": 0,
+        "speed": 25,
+        "luck": 22,
+        "level": 12,
+        "exp": 350,
+        "gold": 12,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 10,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 幽き姿が脚を逆向きに曲げて空気中を浮遊している。その指先からは鋭い鉤爪が伸び、その目は青い火で輝いている。"
+    },
+    "LLORONA": {
+        "threat": 11,
+        "name": "ヨローナ",
+        "strength": 0,
+        "arcane": 12,
+        "endurance": 0,
+        "speed": 25,
+        "luck": 24,
+        "level": 12,
+        "exp": 350,
+        "gold": 12,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この泣いていて濡れた喪服を身につけている幽霊のような女性は、危険な雰囲気と圧倒的な絶望を備えている。"
+    },
+    "THUNDERBIRD": {
+        "threat": 11,
+        "name": "サンダーバード",
+        "strength": 26,
+        "arcane": 14,
+        "endurance": 21,
+        "speed": 17,
+        "luck": 13,
+        "level": 12,
+        "exp": 1050,
+        "gold": 12,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 7,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大な鳥は嵐の空に色をした羽毛を持ち、その体の上を踊る稲妻により、類似性がより一層高まっている。"
+    },
+    "CATOBLEPAS": {
+        "threat": 12,
+        "name": "カトブレパス",
+        "strength": 20,
+        "arcane": 10,
+        "endurance": 22,
+        "speed": 8,
+        "luck": 10,
+        "level": 13,
+        "exp": 785,
+        "gold": 13,
+        "bodysize": "L",
+        "hitdice": 3,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この醜いクリーチャーは短い枝角の生えた猪のような頭部と、棘で覆われた雄牛のような太い胴、切り株のような脚には割れた蹄を持つ。"
+    },
+    "LORELEI": {
+        "threat": 12,
+        "name": "ローレライ",
+        "strength": 28,
+        "arcane": 14,
+        "endurance": 29,
+        "speed": 13,
+        "luck": 20,
+        "level": 13,
+        "exp": 785,
+        "gold": 13,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 9,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この奇妙なクリーチャーは太い触手が頭皮から生えている、石を刻んで作られた巨大な人間の頭のように見える。"
+    },
+    "RUSALKA": {
+        "threat": 12,
+        "name": "ルサルカ",
+        "strength": 20,
+        "arcane": 13,
+        "endurance": 19,
+        "speed": 23,
+        "luck": 24,
+        "level": 13,
+        "exp": 480,
+        "gold": 13,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この美女の姿は、水中にあるかのように踊る、流れるような長髪で一部が隠されている。"
+    },
+    "VALKYRIE": {
+        "threat": 12,
+        "name": "ワルキューレ",
+        "strength": 18,
+        "arcane": 17,
+        "endurance": 20,
+        "speed": 17,
+        "luck": 23,
+        "level": 13,
+        "exp": 480,
+        "gold": 13,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 稲光を周囲に従える荘厳な女戦士は、煌めく金色のブレストプレートを纏い、まばゆく輝くスピアを掲げている。"
+    },
+    "VOUIVRE": {
+        "threat": 12,
+        "name": "ヴィーヴル",
+        "strength": 19,
+        "arcane": 13,
+        "endurance": 18,
+        "speed": 13,
+        "luck": 18,
+        "level": 13,
+        "exp": 785,
+        "gold": 13,
+        "bodysize": "L",
+        "hitdice": 3,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " このクリーチャーの半分は裸の女性だが、残り半分は這いずる翼の生えた竜の前半身だ。"
+    },
+    "ALRAUNE": {
+        "threat": 13,
+        "name": "アルラウネ",
+        "strength": 24,
+        "arcane": 14,
+        "endurance": 22,
+        "speed": 13,
+        "luck": 21,
+        "level": 14,
+        "exp": 1015,
+        "gold": 14,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 9,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 緑色の肌をした魅力的な女性が巨大な甘い匂いのする花の底深くに座っている。"
+    },
+    "BANSHEE": {
+        "threat": 13,
+        "name": "バンシー",
+        "strength": 0,
+        "arcane": 13,
+        "endurance": 0,
+        "speed": 32,
+        "luck": 19,
+        "level": 14,
+        "exp": 620,
+        "gold": 14,
+        "bodysize": "M",
+        "hitdice": 14,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この美しい亡霊じみたエルフの女性は空中を滑ってくる。彼女の長い髪は怒りの仮面を縛り付けた顔の回りを漂っている。"
+    },
+    "CHARYBDIS": {
+        "threat": 13,
+        "name": "カリビュディス",
+        "strength": 34,
+        "arcane": 12,
+        "endurance": 25,
+        "speed": 9,
+        "luck": 6,
+        "level": 14,
+        "exp": 1860,
+        "gold": 14,
+        "bodysize": "XL",
+        "hitdice": 2,
+        "defvalue": 6,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " キチン質の背甲と腹に厚く折り重なった脂肪を持つ巨大な棘だらけのモンスターが、渦巻きの中心から飢えきって浮上してくる。"
+    },
+    "DEVIL": {
+        "threat": 13,
+        "name": "デヴィル",
+        "strength": 23,
+        "arcane": 24,
+        "endurance": 22,
+        "speed": 21,
+        "luck": 20,
+        "level": 14,
+        "exp": 1015,
+        "gold": 14,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 1対の凍りつくような複眼で、このそびえ立つ昆虫のような怪物は、前に立つもの全てを冷たく値踏みしている。"
+    },
+    "ANGEL": {
+        "threat": 14,
+        "name": "エンジェル",
+        "strength": 26,
+        "arcane": 18,
+        "endurance": 21,
+        "speed": 19,
+        "luck": 23,
+        "level": 15,
+        "exp": 800,
+        "gold": 15,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この背の高い人間に似たクリーチャーは羽根のある長い翼を持ち、温和な内なる輝きはこの者を直視しがたくしている。"
+    },
+    "BODYTHIEF": {
+        "threat": 14,
+        "name": "ボディシーフ",
+        "strength": 34,
+        "arcane": 19,
+        "endurance": 25,
+        "speed": 1,
+        "luck": 14,
+        "level": 15,
+        "exp": 686,
+        "gold": 15,
+        "bodysize": "S",
+        "hitdice": 2,
+        "defvalue": 6,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大な植物は、中央の花の中にあぎとと、空気を撹拌する蔓を持つ。この胚珠の莢は心臓の鼓動のように脈打つ。"
+    },
+    "ONI": {
+        "threat": 14,
+        "name": "オニ",
+        "strength": 29,
+        "arcane": 14,
+        "endurance": 25,
+        "speed": 14,
+        "luck": 18,
+        "level": 15,
+        "exp": 1309,
+        "gold": 15,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 9,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この青い肌をした巨人は3つの眼、牙、爪を持つ。その髪は繊細に縒り合わさった氷の糸のように見える。"
+    },
+    "XANTHOS": {
+        "threat": 14,
+        "name": "ザンソス",
+        "strength": 26,
+        "arcane": 14,
+        "endurance": 21,
+        "speed": 15,
+        "luck": 13,
+        "level": 15,
+        "exp": 2400,
+        "gold": 15,
+        "bodysize": "XL",
+        "hitdice": 2,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この象のサイズの馬のクリーチャーには赤い皮膚と牙、6つの目があり、その頭と首と背中にプレートを着用している。"
+    },
+    "BAROMETZ": {
+        "threat": 15,
+        "name": "バロメッツ",
+        "strength": 30,
+        "arcane": 9,
+        "endurance": 24,
+        "speed": 21,
+        "luck": 9,
+        "level": 16,
+        "exp": 3150,
+        "gold": 16,
+        "bodysize": "XL",
+        "hitdice": 5,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " これらの大きな緑色の牡羊のようなクリーチャーの毛皮は実際には蔓のもつれであり、角は鋭い木の枝である。"
+    },
+    "CRONE_QUEEN": {
+        "threat": 15,
+        "name": "クロウン・クイーン",
+        "strength": 23,
+        "arcane": 18,
+        "endurance": 0,
+        "speed": 20,
+        "luck": 18,
+        "level": 16,
+        "exp": 1050,
+        "gold": 16,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この死体のようなクリーチャーの眼窩では冷えた憎悪の光が灯り、皴深い皮膚はその氷の骨の上に引っ張られている。"
+    },
+    "NEMHAIN": {
+        "threat": 15,
+        "name": "ネムハイン",
+        "strength": 0,
+        "arcane": 24,
+        "endurance": 0,
+        "speed": 26,
+        "luck": 25,
+        "level": 16,
+        "exp": 900,
+        "gold": 16,
+        "bodysize": "S",
+        "hitdice": 3,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 半透明の人型生物の霊の雲が、この幽き乾燥した死体の周囲を旋回している。"
+    },
+    "PHOENIX": {
+        "threat": 15,
+        "name": "フェニックス",
+        "strength": 27,
+        "arcane": 23,
+        "endurance": 20,
+        "speed": 25,
+        "luck": 22,
+        "level": 16,
+        "exp": 1718,
+        "gold": 16,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 12,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この大きな鳥は生きている火でできているかのように見える。翼を広げ、空中に飛び上がりながら力強い鳴き声を上げた。"
+    },
+    "RAKSHASA": {
+        "threat": 15,
+        "name": "ラークシャサ",
+        "strength": 24,
+        "arcane": 13,
+        "endurance": 25,
+        "speed": 16,
+        "luck": 20,
+        "level": 16,
+        "exp": 1050,
+        "gold": 16,
+        "bodysize": "M",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この背の高い、青い肌をした女性は逆向きになった手を持ち、不自然な特徴を持つ野生動物のような顔立ちをしている。"
+    },
+    "COLOSSUS": {
+        "threat": 16,
+        "name": "コロッサス",
+        "strength": 42,
+        "arcane": 7,
+        "endurance": 0,
+        "speed": 11,
+        "luck": 7,
+        "level": 17,
+        "exp": 4050,
+        "gold": 17,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 7,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大な怪物は、よろよろと歩く人型生物の形状に押し込まれた大量の人型生物の肉の体のように見える。"
+    },
+    "DAEMON": {
+        "threat": 16,
+        "name": "ダイモン",
+        "strength": 21,
+        "arcane": 15,
+        "endurance": 24,
+        "speed": 25,
+        "luck": 24,
+        "level": 17,
+        "exp": 2209,
+        "gold": 17,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " おぼろげに人型生物のような形をしたこの痩せこけたフィーンドは、恐るべき魚の顔とひょろながい手足、うねくる触手を持っている。"
+    },
+    "GROOTSLANG": {
+        "threat": 16,
+        "name": "グローツラング",
+        "strength": 36,
+        "arcane": 18,
+        "endurance": 26,
+        "speed": 19,
+        "luck": 15,
+        "level": 17,
+        "exp": 4050,
+        "gold": 17,
+        "bodysize": "XL",
+        "hitdice": 4,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨体の獣は象と蛇の特徴を兼ね備えている。そのぞっとするような大口は6本の恐るべき牙を誇示している。"
+    },
+    "MUSE": {
+        "threat": 16,
+        "name": "ミューズ",
+        "strength": 14,
+        "arcane": 19,
+        "endurance": 20,
+        "speed": 27,
+        "luck": 29,
+        "level": 17,
+        "exp": 1350,
+        "gold": 17,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 3,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この美しい女性は有り得ない程の優美さで、唇に知性を湛えた笑みを浮かべながら動く。"
+    },
+    "BANDERSNATCH": {
+        "threat": 17,
+        "name": "バンダースナッチ",
+        "strength": 36,
+        "arcane": 9,
+        "endurance": 27,
+        "speed": 25,
+        "luck": 18,
+        "level": 18,
+        "exp": 4800,
+        "gold": 18,
+        "bodysize": "XL",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この6本足の獣は流れるような優雅さで前へと足を踏み出す。トゲトゲが背中を走っており、その両目は青く輝いている。"
+    },
+    "DEMON_LILITU": {
+        "threat": 17,
+        "name": "リリス",
+        "strength": 27,
+        "arcane": 22,
+        "endurance": 30,
+        "speed": 20,
+        "luck": 26,
+        "level": 18,
+        "exp": 1600,
+        "gold": 18,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 12,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この魅惑的な女性は、山羊の角、山羊の蹄、蛇のような尾があるが、彼女の目のない顔は最も不穏な特徴である。"
+    },
+    "KHALA": {
+        "threat": 17,
+        "name": "カラ",
+        "strength": 30,
+        "arcane": 22,
+        "endurance": 27,
+        "speed": 22,
+        "luck": 25,
+        "level": 18,
+        "exp": 2618,
+        "gold": 18,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 12,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " このドラゴンには、幅広いぼろぼろの翼がある。その蛇のような体は、暴れまわる三角形の頭のある3本の長く暴れまわる首で終わっている。"
+    },
+    "SHINIGAMI": {
+        "threat": 17,
+        "name": "シニガミ",
+        "strength": 21,
+        "arcane": 20,
+        "endurance": 24,
+        "speed": 20,
+        "luck": 29,
+        "level": 18,
+        "exp": 2618,
+        "gold": 18,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "SACRED",
+            "LIGHT"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この異常なほど窶れた、ローブを着た人型は骨でできたサイズを持ち、それに似合う骨組みの両翼を肩から生やしている。"
+    },
+    "WENDIGO": {
+        "threat": 17,
+        "name": "ウェンディゴ",
+        "strength": 29,
+        "arcane": 23,
+        "endurance": 31,
+        "speed": 29,
+        "luck": 24,
+        "level": 18,
+        "exp": 2618,
+        "gold": 18,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 5,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " このぞっとするような姿のものはギザギザの歯と鋭い枝角を持つ野蛮なエルクの頭をしている。その人型の足の先端は黒ずみ焼け焦げた切れ残りになっている。"
+    },
+    "ANEMOS": {
+        "threat": 18,
+        "name": "アネモイ",
+        "strength": 18,
+        "arcane": 25,
+        "endurance": 30,
+        "speed": 31,
+        "luck": 31,
+        "level": 19,
+        "exp": 2000,
+        "gold": 19,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 5,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 強風がこの堂々とした存在の回りを吹きすさび、彼女の目から電光が走り、皮膚に沿ってちらつく。"
+    },
+    "ANUNNAKI": {
+        "threat": 18,
+        "name": "アヌンナキ",
+        "strength": 29,
+        "arcane": 27,
+        "endurance": 24,
+        "speed": 20,
+        "luck": 26,
+        "level": 19,
+        "exp": 3273,
+        "gold": 19,
+        "bodysize": "L",
+        "hitdice": 3,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " このそびえたつ人型には奇妙な石の頭がある。小さな機械の翼がその背中から広がっている。"
+    },
+    "KRAKEN": {
+        "threat": 18,
+        "name": "クラーケン",
+        "strength": 30,
+        "arcane": 21,
+        "endurance": 29,
+        "speed": 10,
+        "luck": 21,
+        "level": 19,
+        "exp": 6000,
+        "gold": 19,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 10,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この途方もないサイズの大海獣は巨大なイカのようにも見えるが、それにしては体表の模様が見る者に妙な不安を与える。"
+    },
+    "LINNORM": {
+        "threat": 18,
+        "name": "リノーム",
+        "strength": 37,
+        "arcane": 13,
+        "endurance": 26,
+        "speed": 24,
+        "luck": 27,
+        "level": 19,
+        "exp": 6000,
+        "gold": 19,
+        "bodysize": "XL",
+        "hitdice": 3,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大だがやつれた竜に似たクリーチャーは、青白くぞっとするほど荒涼としている。彼らは2つの前肢を持つが翼は有していない。"
+    },
+    "NORN": {
+        "threat": 18,
+        "name": "ノルン",
+        "strength": 25,
+        "arcane": 23,
+        "endurance": 30,
+        "speed": 14,
+        "luck": 31,
+        "level": 19,
+        "exp": 2000,
+        "gold": 19,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 5,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この非常に背の高い、厳格な女性は彼女の長いブロンドの髪を三つ編みにしており、金色の縫い糸の糸車と裁ち鋏を持っている。"
+    },
+    "SIMURGH": {
+        "threat": 18,
+        "name": "シムルグ",
+        "strength": 34,
+        "arcane": 18,
+        "endurance": 27,
+        "speed": 16,
+        "luck": 23,
+        "level": 19,
+        "exp": 6000,
+        "gold": 19,
+        "bodysize": "XL",
+        "hitdice": 2,
+        "defvalue": 4,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この巨大なクリーチャーはきらびやかな鳥の肉体を持つが、頭部は荘厳な犬のようである。"
+    },
+    "BLIGHT": {
+        "threat": 19,
+        "name": "ブライト",
+        "strength": 40,
+        "arcane": 26,
+        "endurance": 32,
+        "speed": 34,
+        "luck": 24,
+        "level": 20,
+        "exp": 2500,
+        "gold": 20,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 淡い褐色のスライムからは、石筍のような針で終わっている筋骨隆々とした触手が伸びている。"
+    },
+    "GRENDEL": {
+        "threat": 19,
+        "name": "グレンデル",
+        "strength": 36,
+        "arcane": 12,
+        "endurance": 26,
+        "speed": 19,
+        "luck": 8,
+        "level": 20,
+        "exp": 4091,
+        "gold": 20,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 10,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この荒れ狂う巨体は武器を運ばないが、その眼は剣呑に燃え、長い爪には血が詰まっている。"
+    },
+    "TURUL": {
+        "threat": 19,
+        "name": "トゥルル",
+        "strength": 38,
+        "arcane": 20,
+        "endurance": 24,
+        "speed": 17,
+        "luck": 21,
+        "level": 20,
+        "exp": 7500,
+        "gold": 20,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 光とエネルギーの揺らぎは、この畏敬の念を抱かせる鳥のようなクリーチャーから放射されている。"
+    },
+    "TZITZIMITL": {
+        "threat": 19,
+        "name": "チチミトル",
+        "strength": 39,
+        "arcane": 22,
+        "endurance": 0,
+        "speed": 21,
+        "luck": 30,
+        "level": 20,
+        "exp": 7500,
+        "gold": 20,
+        "bodysize": "XL",
+        "hitdice": 2,
+        "defvalue": 0,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " 岩に覆われたこの巨大な骨でできた人形は、空を素早く飛び回る。その恐るべき姿の周りを奇妙なガスがまとわりついている。"
+    },
+    "DEMON_BALOR": {
+        "threat": 20,
+        "name": "バロール",
+        "strength": 35,
+        "arcane": 24,
+        "endurance": 36,
+        "speed": 25,
+        "luck": 27,
+        "level": 21,
+        "exp": 4909,
+        "gold": 21,
+        "bodysize": "L",
+        "hitdice": 2,
+        "defvalue": 6,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " この翼のあるフィーンドの角の生えた頭部と牙を持つ顔は、完璧な悪魔の姿をあらわすものである。肉体からは炎が噴き上がっている。"
+    },
+    "EURYALE": {
+        "threat": 20,
+        "name": "エウリュアレ",
+        "strength": 28,
+        "arcane": 28,
+        "endurance": 35,
+        "speed": 32,
+        "luck": 31,
+        "level": 21,
+        "exp": 3000,
+        "gold": 21,
+        "bodysize": "M",
+        "hitdice": 1,
+        "defvalue": 5,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " このクリーチャーは、女性の上半身と蛇の下半身を持ち、髪はうねうねしたコブラの塊だ。"
+    },
+    "OBLIVION": {
+        "threat": 20,
+        "name": "オブリヴィオン",
+        "strength": 43,
+        "arcane": 18,
+        "endurance": 31,
+        "speed": 36,
+        "luck": 21,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "NONE",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": " うねる闇の蜘蛛の中心から不吉な一筋の目が光っている。その下には、煙の触手がうねり、のたうつ。"
+    },
+    "QLIPPOTH": {
+        "threat": 20,
+        "name": "クリフォト",
+        "strength": 40,
+        "arcane": 30,
+        "endurance": 31,
+        "speed": 8,
+        "luck": 27,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "BASH",
+        "weaktype": [
+            "SACRED"
+        ],
+        "action_pattern": [
+            "skill",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "STATUE_GAZE"
+        ],
+        "description": " この巨大なクリーチャーは4枚のコウモリのような翼と球形の体を持つ。赤い目が全方向に突き出、2つの大きな爪が下に垂れ下がっている。"
+    },
+    "WHISPERER": {
+        "threat": 20,
+        "name": "ウィスパラー",
+        "strength": 0,
+        "arcane": 24,
+        "endurance": 36,
+        "speed": 31,
+        "luck": 29,
+        "level": 21,
+        "exp": 4909,
+        "gold": 21,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "CHOP",
+        "weaktype": [
+            "CURCE"
+        ],
+        "action_pattern": [
+            "skill",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "BLOW_AWAY"
+        ],
+        "description": " この発行体は、人間の2倍の高さに立っている。顔のあるべきところには淡い光が輝いている。"
     }
 }

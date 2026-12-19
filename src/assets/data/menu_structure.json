@@ -5,6 +5,11 @@
         [{"id": "データロード", "action": "to_dataload"}],
         [{"id": "コンフィグ", "action": "to_config"}]
     ],
+    "MenuReset": [
+        [{"id": "ゲームを再開する", "action": "to_previous"}],
+        [{"id": "タイトル画面へ", "action": "to_title"}],
+        [{"id": "ゲームを終了する", "action": "to_exit"}]
+    ],
     "MenuDataload": [
         [{"id": "データ１", "action": "load_data", "args": 0}],
         [{"id": "データ２", "action": "load_data", "args": 1}],

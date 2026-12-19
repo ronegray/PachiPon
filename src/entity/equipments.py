@@ -28,7 +28,7 @@ class EquipSlot(StrEnum):
 class Equips:
     """装備品管理クラス（Chacacterのコンポーネント）"""
 
-    def __init__(self, owner_id: int):
+    def __init__(self, owner_id: int) -> None:
         self.owner = owner_id
         # 現在装備しているアイテム
         self._equipped_items: dict[EquipSlot, PooledItem | None] = {
@@ -40,6 +40,14 @@ class Equips:
             EquipSlot.CONSUME_2: None,
         }
         self._effect_cache: dict[SkillID, int | float] = {}
+
+    def change_owner(self, new_owner_id: int) -> None:
+        """インスタンス自体を他キャラの持ち物へ変更"""
+        self.owner = new_owner_id
+        new_item_state = ItemState(new_owner_id)
+        for eq_item in self._equipped_items.values():
+            if eq_item is not None:
+                eq_item[1].stat = new_item_state
 
     def get_slot(self, slot: EquipSlot) -> PooledItem | None:
         """指定したスロットのアイテムを返す"""
@@ -130,7 +138,7 @@ class Equips:
         self.equip_on_pool(slot, pooled_item)
         return True
 
-    def equip_off(self, slot: EquipSlot):
+    def equip_off(self, slot: EquipSlot) -> None:
         """アイテムの装備解除（消耗品の場合はスタック変換）"""
         target = self.get_slot(slot)
         if target is None:

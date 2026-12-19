@@ -45,6 +45,9 @@ class GrantReward(CommandBaseEntity):
         reward_exp = sum([enemy.param.exp for enemy in enemy_list])
         num = pt.get_member_count()
         for member in pt.get_allmember():
+            if not member.is_alive:
+                yield [f"{member.param.name}は　意識を取り戻した"]
+                member.param.hp = member.max_hp // 4
             getexp = px.ceil(reward_exp / num)
             member.gain_exp(getexp)
             yield [f"{member.param.name}は　経験値{upper_int(getexp)}　を稼いだ！"]

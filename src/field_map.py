@@ -90,14 +90,20 @@ class EventPoint:
         self.name: str = point_data.get("name", "Unknown")
         self.event_key: str = tmp_evkey
         self.event_type: EventType = EventType[event_dict.get("eventpoint_type", "NORMAL")]
-        self.is_ready: bool = True
-        self.ready_count: int = 0
-        self.dices = EventPoint.ready_timer[self.event_type.name]
-        self.dice_values: list[int] = diceroll_values(self.dices)
+        # self.is_ready: bool = True
+        # self.ready_count: int = 0
+        # self.dices = EventPoint.ready_timer[self.event_type.name]
+        # self.dice_values: list[int] = diceroll_values(self.dices)
+        self.is_ready: bool
+        self.ready_count: int
+        self.dices: int
+        self.dice_values: list[int]
         self.x: int = point_data.get("x", 0)
         self.y: int = point_data.get("y", 0)
         self.routes: list[Route] = []
-        self.nextevent: Event | None = None
+        # self.nextevent: Event | None = None
+        self.nextevent: Event | None
+        self.reset_point_state()
 
         # イベントポイントのイベント状態を定義
         self.event_list: EventList
@@ -112,6 +118,19 @@ class EventPoint:
                 is_first = False
             else:
                 self.event_list.event_stat[EventID[key]] = EventStat(ev_def["threshold"])
+
+    def reset_point_state(self) -> None:
+        """状態をもつパラメタの初期化"""
+        self.is_ready = True
+        self.ready_count = 0
+        self.dices = EventPoint.ready_timer[self.event_type.name]
+        self.dice_values = diceroll_values(self.dices)
+        self.nextevent = None
+
+    def reset_event_openstate(self) -> None:
+        """イベントの開放状態をリセット"""
+        for event_stat in self.event_list.event_stat.values():
+            event_stat.is_opened = False
 
     def add_route(self, route: Route) -> None:
         """イベントポイントにルートを結合"""
@@ -394,6 +413,12 @@ class MapGraph:
         # 点（EventPoint）の描画
         for point in draw_target_points:
             point.draw(offset_x, offset_y)
+
+    def reset_event(self) -> None:
+        """イベントポイントの状態リセット"""
+        for ev_p in self.points.values():
+            ev_p.reset_event_openstate()
+            ev_p.reset_point_state()
 
     def save_event(self) -> dict:
         """セーブデータに保存するパラメタを辞書形式で返す"""
