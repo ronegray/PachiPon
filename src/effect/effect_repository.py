@@ -21,7 +21,7 @@ class EffectRepository:
     _image_weapon: px.Image  # = px.Image(0,0)
     _efx_skill_def: dict[SkillID, tuple[int, list[int]]]
     _image_skill: px.Image  # = px.Image(0,0)
-    _efx_size: int = 16
+    _efx_size: int = 32
 
     @property
     def efx_img_size(self) -> int:
