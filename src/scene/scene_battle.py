@@ -145,6 +145,7 @@ class SceneBattle(BaseScene):
                 luck=enemy_data["luck"],
                 max_hp=diceroll(enemy_data["threat"] + enemy_data["level"]),
                 max_mp=diceroll(enemy_data["threat"] + enemy_data["level"]),
+                level=enemy_data["level"],
                 exp=enemy_data["exp"],
             )
             enemy_param = EnemyParam(

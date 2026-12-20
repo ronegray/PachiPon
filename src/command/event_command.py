@@ -457,42 +457,42 @@ def crown(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_CROWN)
+    yield from start_battle(cmd, 1, "BERITH", GET_CROWN)
 
 
 def mirror(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_MIRROR)
+    yield from start_battle(cmd, 1, "GUARDIAN", GET_MIRROR)
 
 
 def cepter(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_CEPTER)
+    yield from start_battle(cmd, 1, "LICH", GET_CEPTER)
 
 
 def grail(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "TOAD", GET_GRAIL)
+    yield from start_battle(cmd, 1, "ANGRA-MAINYU", GET_GRAIL)
 
 
 def satan(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", DEFEAT_SATAN)
+    yield from start_battle(cmd, 1, "SATAN", DEFEAT_SATAN)
 
 
 def king(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", SAVE_THE_PLANET)
+    yield from start_battle(cmd, 1, "KING", SAVE_THE_PLANET)
 
 
 def get_artifact(cmd: PlayEvent, flag: FlagID, item_id: ItemID) -> Generator[list, None, None]:

@@ -64,9 +64,9 @@ class Skills:
                     result.append(skill_def)
         return result
 
-    def calc_damage(self, skill_def: SkillDef) -> int:
+    def calc_damage(self, skill_damage_dice: int) -> int:
         """魔法ダメージ計算（実処理）"""
-        return diceroll(int(skill_def.effect_value))
+        return diceroll(skill_damage_dice)
 
     def save_skill(self) -> list:
         """セーブデータに保存するパラメタをlist形式で返す

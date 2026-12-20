@@ -70,6 +70,11 @@ class EntityBase(ABC):
     def luck(self) -> int:
         return int(self.param.luck + self.param_bonus[4])
 
+    @property
+    def attack_count(self) -> int:
+        T = self.param.level + (self.bonus_str + self.bonus_spd) // 2
+        return 1 + max(0, (T - 1) // 5)
+
     # 装備効果を含めたパラメータから算出する能力値ボーナス
     @property
     def bonus_str(self) -> int:
@@ -267,7 +272,9 @@ class EntityBase(ABC):
 
     def damageroll_skill(self, skill_def: SkillDef) -> int:
         """魔法ダメージ計算（呼び出し）"""
-        return self.skills.calc_damage(skill_def) - self.reduce_dice
+        return self.skills.calc_damage(
+            int(skill_def.effect_value) + self.bonus_arc - self.reduce_dice
+        )
 
     def suppress_damage_skill(self) -> int:
         """魔法ダメージの防御による相殺値"""
