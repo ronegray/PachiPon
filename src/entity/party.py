@@ -30,36 +30,15 @@ class Party:
     - フィールドでの先頭キャラ描画およびフィールド移動処理
     """
 
-    # _member_list: list[Character] = []
     _max_members = 3  # 最大パーティメンバー数
-    # _top_index = 0  # リスト先頭キャラのインデックス
-    # _field_sprite: FieldSprite
-    # _is_event_point: bool
-    # _pt_is_moving: bool
-    # _pt_is_encount: bool
-    # _pt_on_route: Route | None
-    # _move_speed: float
-    # _current_point: EventPoint
-    # _move_target_point_id: str = ""
-    # _world_x: float
-    # _world_y: float
-    # _pt_foods: int
-    # _pt_golds: int
-    # past_turns: int = 0
-    # info_window: Window
-    # pt_msg_window: Window
     dummy_window: Window
 
     def __init__(self, map: MapGraph):
         """初期化"""
         self.map = map
-        # di.ref.cmdmgr = di.ref.cmdmgr
-        # di.ref.scnmgr = di.ref.scnmgr
 
         self._member_list: list[Character] = []
-        # self._max_members = 3  # 最大パーティメンバー数
         self._top_index = 0  # リスト先頭キャラのインデックス
-        # self._field_sprite: FieldSprite
         self._move_target_point_id: str = ""
         self.past_turns: int = 0
         self.info_window: Window
@@ -211,7 +190,6 @@ class Party:
         if path:
             candidate_name_list = read_json(path)
             member_name_list = [member.param.name for member in self.get_allmember()]
-            # newbie_name = choice(candidate_name_list[newbie_sprite_type.name])
             candidates = [
                 name
                 for name in candidate_name_list[newbie_sprite_type.name]
@@ -291,16 +269,6 @@ class Party:
             return False
         self._member_list.append(new_member)
         return True
-
-    # def remove_ptmember(self, chara_id: int) -> None:
-    #     """パーティーメンバーの削除"""
-    #     if len(self._member_list) == 1 or chara_id == 0:
-    #         return
-
-    #     for i, mem in enumerate(self._member_list):
-    #         if mem.chara_id == chara_id:
-    #             break
-    #     self._member_list.pop(i)  # type: ignore
 
     def set_field_sprite(self):
         """先頭キャラのスプライトイメージをフィールド描画用として設定"""
@@ -581,7 +549,6 @@ class Party:
                         factor = uniform(0.8, 1.2)  # ±20%
                         exp = max(1, round(1.33**threat * (1 + 0.2 * threat) * factor))
                         for mem in self.get_allmember():
-                            # mem.param.exp += exp
                             mem.gain_exp(exp)
                         gold = max(1, round((threat + 1) * factor))
                         self.earn_gold(gold)
@@ -597,7 +564,6 @@ class Party:
                         )
                         di.ref.cmdmgr.push_command(cmd)
 
-                        # self._pt_is_encount = False
                         # レベルアップ処理制御シーンへ
                         parent = di.ref.scnmgr.get_now_scene()
                         di.ref.scnmgr.next_scene(

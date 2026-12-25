@@ -212,15 +212,6 @@ class EnemyEscape(CommandBaseBattle):
             actor.activate_debuff(DebuffType.INITIATIVE_ZERO, 1)
 
 
-# class EnemySpecial(CommandBaseBattle):
-#     """エネミー専用行動：特殊攻撃"""
-
-#     def _sequence_action(self) -> Generator[list, None, None]:
-#         actor = self.ctx.actor
-#         # ファーストメッセージ
-#         yield [f"{actor.param.name}の 特殊攻撃！", ""]
-
-
 class UseItemBattle(CommandBaseBattle):
     """消費アイテム用バトルシーン向け共通クラス"""
 

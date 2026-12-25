@@ -128,36 +128,6 @@ _ASSIGNABLE_KEYS = (
 )
 
 
-# # デフォルトキーマップ
-# _DEFAULT_BINDS_PAD: dict[ACTION_NAME, int] = {  # パッド
-#     "up": px.GAMEPAD1_BUTTON_DPAD_UP,
-#     "down": px.GAMEPAD1_BUTTON_DPAD_DOWN,
-#     "left": px.GAMEPAD1_BUTTON_DPAD_LEFT,
-#     "right": px.GAMEPAD1_BUTTON_DPAD_RIGHT,
-#     "decide": px.GAMEPAD1_BUTTON_A,
-#     "cancel": px.GAMEPAD1_BUTTON_B,
-#     "action": px.GAMEPAD1_BUTTON_X,
-#     "menu": px.GAMEPAD1_BUTTON_Y,
-#     "start": px.GAMEPAD1_BUTTON_START,
-#     "select": px.GAMEPAD1_BUTTON_BACK,
-#     "LS": px.GAMEPAD1_BUTTON_LEFTSHOULDER,
-#     "RS": px.GAMEPAD1_BUTTON_RIGHTSHOULDER,
-# }
-# _DEFAULT_BINDS_KBD: dict[ACTION_NAME, int] = {  # キーボード
-#     "up": px.KEY_UP,
-#     "down": px.KEY_DOWN,
-#     "left": px.KEY_LEFT,
-#     "right": px.KEY_RIGHT,
-#     "decide": px.KEY_Z,
-#     "cancel": px.KEY_X,
-#     "action": px.KEY_C,
-#     "menu": px.KEY_V,
-#     "start": px.KEY_RETURN,
-#     "select": px.KEY_SHIFT,
-#     "LS": px.KEY_LSHIFT,
-#     "RS": px.KEY_RSHIFT,
-# }
-
 # --- デフォルトキーマップ ---
 # 各アクションは int（単純ボタン）または
 # {"code": .., "input_sign": ..}（符号付き。主にアナログ軸用）を

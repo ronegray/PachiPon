@@ -8,7 +8,6 @@ def change_target_item(cmd):
     """選択アイテムを示す内部情報の変更"""
     try:
         cmd.target_item = cmd.skill_list[cmd.cursor_position[1]][cmd.cursor_position[0]]
-        # self.set_description_string()
         set_description_string(cmd, cmd.windows["sub"])
     except IndexError:
         pass
@@ -47,7 +46,6 @@ def set_description_string(cmd, window: Window):
 def generate_item_list(cmd, rank: int = -1, is_learn: bool = False):
     """メニュー項目リストの生成：スキル"""
     # コンテキストシチュエーションに応じてメニューカラム数変更
-    # menu_cols = 1
     _menu_col_criteria = {"field": 1, "battle": 2}
     menu_cols = _menu_col_criteria.get(cmd.ctx.situation, 1)
 
@@ -66,7 +64,6 @@ def generate_item_list(cmd, rank: int = -1, is_learn: bool = False):
             tmp_item_list = [
                 [
                     {
-                        # "id": format_leftright(skill_def.name, upper_int(skill_def.cost)), # type: ignore
                         "id": skill_texts(skill_def),  # type: ignore
                         "action": "None",
                         "args": [skill_def, skill_id],
@@ -80,7 +77,6 @@ def generate_item_list(cmd, rank: int = -1, is_learn: bool = False):
             tmp_item_list = [
                 [
                     {
-                        # "id": format_leftright(skill_def.name, upper_int(skill_def.cost)), # type: ignore
                         "id": skill_texts(skill_def),  # type: ignore
                         "action": "select_target",
                         "args": [skill_def],
@@ -96,7 +92,6 @@ def generate_item_list(cmd, rank: int = -1, is_learn: bool = False):
             else:
                 cmd.skill_list = tmp_item_list.copy()
 
-    # cmd.menu_shape = [menu_cols, len(cmd.skill_list)]
     cmd.menu_shape = [min(cmd.item_count, menu_cols), len(cmd.skill_list)]
 
 

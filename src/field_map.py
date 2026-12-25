@@ -8,7 +8,7 @@
 
 import logging
 from typing import Literal
-from enum import IntEnum  # , auto
+from enum import IntEnum
 import pyxel as px
 from assets.asset_map import AssetID, AssetMap
 from gameutils.base.file.file_system import check_file, read_json
