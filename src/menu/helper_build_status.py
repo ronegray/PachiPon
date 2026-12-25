@@ -95,9 +95,11 @@ def build_equips(member: Character) -> dict[EquipSlot | str, str]:
                 defend_pow = plent.ins.param.defvalue
                 magpenalty = plent.ins.param.magpenalty
         equip_dicts[slot] = f"　{label}： {item_name}"
-    equip_dicts["overview1"] = f"　　攻撃：{upper_int_spaced(attack_pow, 2)}"
+    equip_dicts["overview1"] = (
+        f"　　攻撃：{upper_int_spaced(attack_pow, 2)}　回数：{upper_int_spaced(member.attack_count, 2)}"
+    )
     equip_dicts["overview2"] = (
-        f"　　防御：{upper_int_spaced(defend_pow, 2)}　魔法阻害：{upper_int_spaced(magpenalty, 1)}"
+        f"　　防御：{upper_int_spaced(defend_pow, 2)}　魔法阻害：{upper_int(magpenalty)}"
     )
 
     return equip_dicts

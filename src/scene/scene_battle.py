@@ -89,108 +89,12 @@ class SceneBattle(BaseScene):
         self.message_window = Window("basic", *message_pos, *message_size, "view", 0)
         self.message_window.update_row_max(self.message_window._max_msg_rows + 1)
 
-        # # 移動中ルート情報から脅威度を取得
-        # route: Route = di.ref.pt.get_current_route()
-        # threat = route.threat
-        # # 出現エネミーの決定
-        # candidate_list = di.ref.enmrps.get_threat_enemies(threat)
-        # enemy_id = candidate_list[px.rndi(0, len(candidate_list) - 1)]
-        # enemy_data = di.ref.enmrps.get_enemy(enemy_id)
-        # path = check_file(f"assets/image/{enemy_id}.bmp")
-        # if path is None:
-        #     path = check_file("assets/image/unknown.bmp")
-        # enemy_image = px.Image.from_image(str(path))
-
-        # エネミー出現数の算出
-        # from_size = min(enemy_data["bodysize"], diceroll(1))
-        # # 低脅威度で集団に襲われないよう調整
-        # from_threat = min(from_size, px.ceil(threat / 1.5) + 1)
-        # enemy_count = from_threat
-
-        # # エネミーインスタンスの生成
-        # sprite_offset = enemy_image.width // 8
-        # sprite_x = SceneBattle._disp_addr_center - (
-        #     (enemy_image.width * enemy_count + sprite_offset * (enemy_count - 1)) // 2
-        # )
-
-        # self.enemy_list: list[Enemy] = []
-        # for i in range(enemy_count):
-        #     # ベースパラメータ
-        #     suffix = ""
-        #     if enemy_count > 1:
-        #         suffix = SceneBattle._enemy_name_suffix[i]
-        #     base_param = EntityParam(
-        #         name=enemy_data["name"] + suffix,
-        #         strength=enemy_data["strength"],
-        #         arcane=enemy_data["arcane"],
-        #         endurance=enemy_data["endurance"],
-        #         speed=enemy_data["speed"],
-        #         luck=enemy_data["luck"],
-        #         max_hp=diceroll(enemy_data["threat"] + enemy_data["level"]),
-        #         max_mp=diceroll(enemy_data["threat"] + enemy_data["level"]),
-        #         exp=enemy_data["exp"],
-        #     )
-        #     enemy_param = EnemyParam(
-        #         threat=enemy_data["threat"],
-        #         gold=diceroll(enemy_data["gold"]),
-        #         hitdice=enemy_data["hitdice"],
-        #         defvalue=enemy_data["defvalue"],
-        #         magpenalty=enemy_data["magpenalty"],
-        #         guardtype=enemy_data["guardtype"],
-        #         weaktype=enemy_data["weaktype"],
-        #         action_pattern=enemy_data["action_pattern"],
-        #     )
-        #     # スプライト
-        #     enemy_sprite = BaseSprite(
-        #         sprite_x,
-        #         SceneBattle._sprite_under - enemy_image.height,
-        #         enemy_image,
-        #         0,
-        #         0,
-        #         enemy_image.width,
-        #         enemy_image.height,
-        #         px.COLOR_GREEN,
-        #     )
-        #     # 次のスプライト描画位置を更新
-        #     sprite_x += enemy_image.width + sprite_offset
-        #     # インスタンスをリストに追加
-        #     self.enemy_list.append(Enemy(base_param, enemy_param, enemy_sprite, i + ENEMY_ID_BASE))
-        #     # スキル定義
-        #     for skill_name in enemy_data["skills"]:
-        #         if len(skill_name):
-        #             skill_id = SkillID[skill_name]
-        #             self.enemy_list[-1].skills.learn_skill(skill_id)
+        # エネミー情報の生成
         self.enemy_id_label: str = ""
         self.enemy_list: list[Enemy] = []
         self.generate_enemy(enemy_count, enemy_id)
 
         # メンバーステータスウインドウの生成
-        # status_offset = Window._chip_size // 2
-        # pt_mems = di.ref.pt.get_member_count()
-        # status_x = SceneBattle._disp_addr_center - (
-        #     (SceneBattle._status_width * pt_mems + status_offset * (pt_mems - 1)) // 2
-        # )
-        # self.status_windows: list[Window] = []
-        # for i in range(0, pt_mems):
-        #     self.status_windows.append(
-        #         Window(
-        #             "basic",
-        #             status_x,
-        #             0,
-        #             SceneBattle._status_width,
-        #             SceneBattle._status_height,
-        #             "once",
-        #         )
-        #     )
-        #     status_x += SceneBattle._status_width + status_offset
-        # self.barwidth = self.status_windows[0].width - (Window._chip_size * 2)
-
-        # # スプライトアドレスをステータスウインドウに準拠
-        # for i, mem in enumerate(di.ref.pt.get_allmember()):
-        #     mem.sprite.x = self.status_windows[i].x
-        #     mem.sprite.y = self.status_windows[i].y
-        #     mem.sprite.w = self.status_windows[i].width
-        #     mem.sprite.h = self.status_windows[i].height
         self.genarate_partyinfo()
 
         self.load_bgm()
@@ -227,7 +131,6 @@ class SceneBattle(BaseScene):
             (enemy_image.width * enemy_count + sprite_offset * (enemy_count - 1)) // 2
         )
 
-        # self.enemy_list: list[Enemy] = []
         for i in range(enemy_count):
             # ベースパラメータ
             suffix = ""
@@ -242,6 +145,7 @@ class SceneBattle(BaseScene):
                 luck=enemy_data["luck"],
                 max_hp=diceroll(enemy_data["threat"] + enemy_data["level"]),
                 max_mp=diceroll(enemy_data["threat"] + enemy_data["level"]),
+                level=enemy_data["level"],
                 exp=enemy_data["exp"],
             )
             enemy_param = EnemyParam(
@@ -274,8 +178,6 @@ class SceneBattle(BaseScene):
                 if len(skill_name):
                     skill_id = SkillID[skill_name]
                     self.enemy_list[-1].skills.learn_skill(skill_id)
-
-        # return self.enemy_list
 
     def genarate_partyinfo(self) -> None:
         """パーティー関連情報の生成"""
@@ -350,7 +252,6 @@ class SceneBattle(BaseScene):
 
     def command_enemy_skill(self, enemy: Enemy, action: ActionPattern) -> btl_cmd.CommandBaseBattle:
         """エネミー技系コマンドの生成"""
-        # skill_id = choice(list(enemy.skills.get_learned_skill_id()))
         skill_id = choice(enemy.skills.get_learned_skill_id())
         skill_def = di.ref.sklrps.get_def(skill_id)
         if skill_def.target_type in (SkillTargetType.ALLY, SkillTargetType.ALLIES):  # type: ignore
@@ -359,13 +260,14 @@ class SceneBattle(BaseScene):
         else:
             target, target_list = self.select_enemy_target()
         ctx = self.build_context(enemy, target, self.enemy_list, target_list)
-        # enemy_command = getattr(btl_cmd, skill_def.effect_func)  # type: ignore
-        # if enemy_command is None:
-        #     raise NameError
-        # return enemy_command(ctx, self.message_window, {"skillinfo": skill_def})
-        return btl_cmd.CastSpellBattle(
-            ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def}
-        )
+
+        if action == ActionPattern.SKILL:
+            cmds = btl_cmd.CastSpellBattle
+        else:
+            cmds = btl_cmd.EnemySpecial
+
+        # return btl_cmd.CastSpellBattle(
+        return cmds(ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def})
 
     def generate_enemy_commands(self):
         """エネミーのコマンドオブジェクト生成"""
@@ -400,12 +302,6 @@ class SceneBattle(BaseScene):
             di.ref.scnmgr.previous_scene()
             return
 
-        # if self.is_battle_over and di.ref.cmdmgr.is_empty:
-        #     # 戦闘限定デバフの解除
-        #     [member.clear_battle_debuff() for member in di.ref.pt.get_active_member()]
-        #     # 経験値取得＆レベルアップ処理シーンへ遷移
-        #     di.ref.scnmgr.next_scene("afterbattle")
-        #     return
         if self.is_battle_over and di.ref.cmdmgr.is_empty:
             # 戦闘限定デバフの解除
             [member.clear_battle_debuff() for member in di.ref.pt.get_active_member()]

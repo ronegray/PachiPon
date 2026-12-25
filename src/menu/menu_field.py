@@ -62,7 +62,6 @@ class MenuField(Menu):
         """ステータスメニューを開く"""
         from menu.menu_status import MenuStatus
 
-        # return RsltPush(MenuStatus, self)
         return RsltPush(MenuStatus)
 
     def select_item_category(self):

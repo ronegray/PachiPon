@@ -238,5 +238,101 @@
         "cost": 15,
         "effect_func": "recover_spell_area",
         "effect_value": 2
+    },
+    "HOLY_PIERCE": {
+        "name": "聖穿",
+        "target_type": "ENEMY",
+        "effect_func": "holy_pierce",
+        "effect_value": 2
+    },
+    "HOLY_BULLET": {
+        "name": "聖撃",
+        "target_type": "ENEMY",
+        "effect_func": "holy_bullet",
+        "effect_value": 4
+    },
+    "TOXIC_BREATH": {
+        "name": "呪毒ブレス",
+        "target_type": "ENEMIES",
+        "effect_func": "toxic_breath",
+        "effect_value": 1
+    },
+    "PETRIFY_GAS": {
+        "name": "石化ガス",
+        "target_type": "ENEMIES",
+        "effect_func": "petrify_gas",
+        "effect_value": 1
+    },
+    "FIRE_BREATH": {
+        "name": "火炎ブレス",
+        "target_type": "ENEMIES",
+        "effect_func": "fire_breath",
+        "effect_value": 2
+    },
+    "FIRE_SMASH": {
+        "name": "灼滅撃",
+        "target_type": "ENEMY",
+        "effect_func": "fire_smash",
+        "effect_value": 4
+    },
+    "ICE_BREATH": {
+        "name": "氷結ブレス",
+        "target_type": "ENEMIES",
+        "effect_func": "ice_breath",
+        "effect_value": 2
+    },
+    "ICE_COFFIN": {
+        "name": "氷棺撃",
+        "target_type": "ENEMY",
+        "effect_func": "ice_coffin",
+        "effect_value": 2
+    },
+    "BOLT_BREATH": {
+        "name": "電撃ブレス",
+        "target_type": "ENEMIES",
+        "effect_func": "bolt_breath",
+        "effect_value": 2
+    },
+    "BOLT_PARALYSIS": {
+        "name": "麻痺電撃",
+        "target_type": "ENEMY",
+        "effect_func": "bolt_paralysis",
+        "effect_value": 2
+    },
+    "MAGIC_DRAIN": {
+        "name": "魔力吸収",
+        "target_type": "ENEMY",
+        "effect_func": "magic_drain",
+        "effect_value": 2
+    },
+    "HELL_SCREAM": {
+        "name": "地獄からの叫び声",
+        "target_type": "ENEMIES",
+        "effect_func": "hell_scream",
+        "effect_value": 4
+    },
+    "HARD_ATTACK": {
+        "name": "渾身の一撃",
+        "target_type": "ENEMY",
+        "effect_func": "hard_attack",
+        "effect_value": 4
+    },
+    "EARTH_QUAKE": {
+        "name": "地震撃",
+        "target_type": "ENEMIES",
+        "effect_func": "earth_quake",
+        "effect_value": 5
+    },
+    "LIFE_DRAIN": {
+        "name": "生命力吸収",
+        "target_type": "ENEMY",
+        "effect_func": "life_drain",
+        "effect_value": 2
+    },
+    "AUTO_RECOVER": {
+        "name": "自己回復",
+        "target_type": "SELF",
+        "effect_func": "auto_recover",
+        "effect_value": 1
     }
 }

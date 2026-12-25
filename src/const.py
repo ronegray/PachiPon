@@ -9,10 +9,9 @@ APP_HEIGHT = 256
 APP_FPS = 30
 
 APP_TITLE = "PachiPon"
-APP_VERSION = "0.1.4"
+APP_VERSION = "0.1.5"
 
 
-# SE_CH = 3  # 効果音用チャンネル番号
 FOOD_UNITS = 10  # １ゴールドあたりの獲得食糧
 CELL_PRICE_MULTIPLIER = 0.25  # 売却時の価格倍率
 

@@ -19,15 +19,6 @@ class MenuReset(Menu):
         super().__init__("basic", *menu_pos, menu_shape, "MenuReset")
         self.cursor_row_offset += 2  # k8x12Sの縦長分対応
 
-    # def key_check(self) -> WindowAction:
-    #     """キー入力の確認と応答"""
-    #     if self.move_cursor():
-    #         self.se.play(self.ui_se["CURSOR_VERTICAL"])
-    #     elif self.inputkey.decide():
-    #         self.se.play(self.ui_se["DECIDE"])
-    #         return WindowAction.EXECUTE
-    #     return WindowAction.CONTINUE
-
     def exec_menu(self) -> ExecResult:
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
@@ -56,7 +47,6 @@ class MenuReset(Menu):
 
     def to_title(self):
         """タイトル画面への不可逆遷移"""
-        # di.ref.cmdmgr.clear_commands()
         ios(True)
         # パーティー用情報ウィンドウ定義
         di.ref.pt.generate_pt_window()

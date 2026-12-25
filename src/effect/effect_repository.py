@@ -21,7 +21,7 @@ class EffectRepository:
     _image_weapon: px.Image  # = px.Image(0,0)
     _efx_skill_def: dict[SkillID, tuple[int, list[int]]]
     _image_skill: px.Image  # = px.Image(0,0)
-    _efx_size: int = 16
+    _efx_size: int = 32
 
     @property
     def efx_img_size(self) -> int:
@@ -60,34 +60,50 @@ class EffectRepository:
             SkillID.SACRED_ARROW: (0, [2, 4, 6, 3]),
             SkillID.SANCTUARY: (0, [2, 4, 6, 3]),
             SkillID.HOLY_SMITE: (0, [2, 4, 6, 3]),
+            SkillID.HOLY_PIERCE: (0, [2, 4, 6, 3]),
+            SkillID.HOLY_BULLET: (0, [2, 4, 6, 3]),
             # 呪毒(curse)
             SkillID.CURSE_PAIN: (1, [2, 4, 6, 3]),
             SkillID.POISON_CLOUD: (1, [2, 4, 6, 3]),
             SkillID.STATUE_GAZE: (1, [2, 4, 6, 3]),
+            SkillID.TOXIC_BREATH: (1, [2, 4, 6, 3]),
+            SkillID.PETRIFY_GAS: (1, [2, 4, 6, 3]),
             # 火炎(fire)
             SkillID.FIRE_BOLT: (2, [2, 4, 6, 3]),
             SkillID.BURN_FLOOD: (2, [2, 4, 6, 3]),
             SkillID.INFERNO: (2, [2, 4, 6, 3]),
+            SkillID.FIRE_BREATH: (2, [2, 4, 6, 3]),
+            SkillID.FIRE_SMASH: (2, [2, 4, 6, 3]),
             # 氷結(ice)
             SkillID.ICE_NEEDLE: (3, [2, 4, 6, 3]),
             SkillID.FROST_CIRCLE: (3, [2, 4, 6, 3]),
             SkillID.BLIZZARD: (3, [2, 4, 6, 3]),
+            SkillID.ICE_BREATH: (3, [2, 4, 6, 3]),
+            SkillID.ICE_COFFIN: (3, [2, 4, 6, 3]),
             # 雷電(bolt)
             SkillID.BOLT_SHOWER: (4, [2, 4, 6, 3]),
             SkillID.THUNDER_PILLER: (4, [2, 4, 6, 3]),
             SkillID.ELECTROMAGNETIC: (4, [2, 4, 6, 3]),
+            SkillID.BOLT_BREATH: (4, [2, 4, 6, 3]),
+            SkillID.BOLT_PARALYSIS: (4, [2, 4, 6, 3]),
             # 精神(mind)
             SkillID.SLEEP_SONG: (5, [2, 4, 6, 3]),
             SkillID.DISTURB_MIND: (5, [2, 4, 6, 3]),
             SkillID.CHARM_ILLUSION: (5, [2, 4, 6, 3]),
+            SkillID.MAGIC_DRAIN: (5, [2, 4, 6, 3]),
+            SkillID.HELL_SCREAM: (5, [2, 4, 6, 3]),
             # 衝撃(shock)
             SkillID.SHOCK_BULLET: (6, [2, 4, 6, 3]),
             SkillID.SONIC_WAVE: (6, [2, 4, 6, 3]),
             SkillID.BLOW_AWAY: (6, [2, 4, 6, 3]),
+            SkillID.HARD_ATTACK: (6, [2, 4, 6, 3]),
+            SkillID.EARTH_QUAKE: (6, [2, 4, 6, 3]),
             # 霊光(light)
             SkillID.HEALING_HAND: (7, [2, 4, 6, 3]),
             SkillID.CURE_POISON: (7, [2, 4, 6, 3]),
             SkillID.ANGEL_STAIR: (7, [2, 4, 6, 3]),
+            SkillID.LIFE_DRAIN: (7, [2, 4, 6, 3]),
+            SkillID.AUTO_RECOVER: (7, [2, 4, 6, 3]),
         }
 
     def get_efx(self, effect_id: WeaponType | SkillID) -> tuple[px.Image, list[int]]:

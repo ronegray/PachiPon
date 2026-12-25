@@ -90,10 +90,6 @@ class EventPoint:
         self.name: str = point_data.get("name", "Unknown")
         self.event_key: str = tmp_evkey
         self.event_type: EventType = EventType[event_dict.get("eventpoint_type", "NORMAL")]
-        # self.is_ready: bool = True
-        # self.ready_count: int = 0
-        # self.dices = EventPoint.ready_timer[self.event_type.name]
-        # self.dice_values: list[int] = diceroll_values(self.dices)
         self.is_ready: bool
         self.ready_count: int
         self.dices: int
@@ -101,7 +97,6 @@ class EventPoint:
         self.x: int = point_data.get("x", 0)
         self.y: int = point_data.get("y", 0)
         self.routes: list[Route] = []
-        # self.nextevent: Event | None = None
         self.nextevent: Event | None
         self.reset_point_state()
 

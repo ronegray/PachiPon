@@ -131,31 +131,53 @@ class Attack(CommandBaseBattle):
         # ファーストメッセージ
         yield [f"{actor.param.name}は {self.local_target.param.name} に 襲い掛かる！", ""]
 
-        # 命中ロール
-        hit = actor.attackroll_offence()
-        dodge = self.local_target.attackroll_defence()
-        judge = hit - dodge
-        logger.debug(f"actor={actor.param.name},hit={hit}, dodge={dodge}")
-        if judge <= 0:
+        dices = 0
+        damages = 0
+        judge = 0
+        judges = []
+        for _ in range(actor.attack_count):
+            # 命中ロール
+            hit = actor.attackroll_offence()
+            dodge = self.local_target.attackroll_defence()
+            judge = hit - dodge
+            judges.append(judge)
+            logger.debug(f"actor={actor.param.name},hit={hit}, dodge={dodge}")
+            # if judge <= 0:
+            #     yield [SeqSubCmd.SE_INSTANT, SoundID.ATTACK_MISS]
+            #     yield ["だけど、攻撃は かすりもしなかった・・・"]
+            #     return  # ここで終了
+            if judge <= 0:
+                continue
+
+            # ダメージロール
+            crit_rate = actor.get_critical_rate(judge)
+            dice, raw_damage = actor.damageroll_melee()
+            dices += dice
+            # yield from efx_diceroll(self.display_info, dice)  # type: ignore
+            source_damage = max(
+                0, (raw_damage * crit_rate) - self.local_target.suppress_damage_melee()
+            )
+            weapon_type = actor.get_weapon_type()
+            damage = int(source_damage * self.local_target.calc_guard_rate(weapon_type))
+            damages += damage
+
+        if max(judges) <= 0:
             yield [SeqSubCmd.SE_INSTANT, SoundID.ATTACK_MISS]
             yield ["だけど、攻撃は かすりもしなかった・・・"]
             return  # ここで終了
 
-        # ダメージロール
-        crit_rate = actor.get_critical_rate(judge)
-        dice, damage = actor.damageroll_melee()
-        yield from efx_diceroll(self.display_info, dice)  # type: ignore
-        damage = (damage * crit_rate) - self.local_target.suppress_damage_melee()
-        weapon_type = actor.get_weapon_type()
-        damage = int(damage * self.local_target.calc_guard_rate(weapon_type))
-
-        if damage <= 0:
+        # if damage <= 0:
+        if damages <= 0:
             yield [SeqSubCmd.SE_INSTANT, SoundID.ATTACK_MISS]
             yield [f"{self.local_target.param.name}の かたい防御に はばまれた"]
             return
 
+        yield from efx_diceroll(self.display_info, dices)  # type: ignore
+
+        yield [f"{upper_int(sum(1 for judge in judges if judge > 0))}回　命中！"]
+
         yield from efx_physical_attack(self.display_info, self.local_target, weapon_type)  # type: ignore
-        yield from self.apply_damage(self.local_target, damage)
+        yield from self.apply_damage(self.local_target, damages)
 
 
 class DefenceMode(CommandBaseBattle):
@@ -190,13 +212,13 @@ class EnemyEscape(CommandBaseBattle):
             actor.activate_debuff(DebuffType.INITIATIVE_ZERO, 1)
 
 
-class EnemySpecial(CommandBaseBattle):
-    """エネミー専用行動：特殊攻撃"""
+# class EnemySpecial(CommandBaseBattle):
+#     """エネミー専用行動：特殊攻撃"""
 
-    def _sequence_action(self) -> Generator[list, None, None]:
-        actor = self.ctx.actor
-        # ファーストメッセージ
-        yield [f"{actor.param.name}の 特殊攻撃！", ""]
+#     def _sequence_action(self) -> Generator[list, None, None]:
+#         actor = self.ctx.actor
+#         # ファーストメッセージ
+#         yield [f"{actor.param.name}の 特殊攻撃！", ""]
 
 
 class UseItemBattle(CommandBaseBattle):
@@ -294,3 +316,22 @@ class CastSpellBattle(CommandBaseBattle):
         real_heal = target.increase_hp(healing)
         yield [SeqSubCmd.SE_INSTANT, SoundID.RECOVER]
         yield [f"{target.param.name}は {upper_int(real_heal)} のＨＰが　回復した"]
+
+
+class EnemySpecial(CastSpellBattle):
+    """エネミー専用行動：特殊攻撃"""
+
+    def _sequence_action(self) -> Generator[list, None, None]:
+        """バトル内スキル利用の殻。効果関数へのフックを持つ。"""
+        # 引き回されたスキルデータの取得
+        self.skill_def: SkillDef = self.kwargs["sel_cmd_dict"]["skillinfo"]
+
+        from .skill_commands import skill_info_package, use_special
+
+        yield from use_special(
+            skill_info_package(
+                command=self,
+                skill_def=self.skill_def,
+            )
+        )
+        return

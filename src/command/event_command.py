@@ -215,8 +215,6 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
         )
         menu_select_ally.cursor_row_offset = 2
         # サブウインドウ生成２
-        # self.build_subwindow()
-        # self.build_status(newbie, self.windows["main"])
         target_member = self.allies[menu_select_ally.cursor_position[1]]
         self.build_status(target_member, self.windows["sub"])
 
@@ -245,13 +243,7 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
             self.display_info.graphic_command = None
             yield [SeqSubCmd.WAIT, 0]
             yield ["", f"{target_member.param.name}：それでは、お元気で・・・"]
-            # # スキルの継承
-            # newbie.skills.inherit_skill(target_member.skills.get_learned_skill_id())
-            # # 装備の継承
-            # target_member.equipments.inherit_equips(newbie)
-
-            # di.ref.pt.remove_ptmember(target_member.chara_id)
-            # di.ref.pt.add_ptmember(newbie)
+            # スキルの継承
             di.ref.pt.replace_ptmember(target_member, newbie)
         elif rc == WindowAction.CLOSE:
             yield ["", f"{newbie.param.name}：そうですか・・・残念です"]
@@ -272,55 +264,6 @@ class MeetAlly(CommandBaseSequence):  # 仲間ゲット
 
     def build_status(self, member, target) -> None:
         """ステータス表示内容の構築"""
-        # param = member.param
-
-        # # メインステータス
-        # status_lines = f"{param.name}"
-        # status_lines += f"\nレベル： {upper_int_spaced(param.level, 2)}"
-        # status_lines += f"\n次まで： {upper_int_spaced(member.next_exp, 1)}"
-        # status_lines += (
-        #     f"\nＨ　Ｐ： {upper_int_spaced(param.hp, 3)}／{upper_int_spaced(param.max_hp, 3)}"
-        # )
-        # status_lines += (
-        #     f"\nＭ　Ｐ： {upper_int_spaced(param.mp, 3)}／{upper_int_spaced(param.max_mp, 3)}"
-        # )
-        # status_lines += f"\n筋　力： {
-        #     format_leftright(
-        #         upper_int_spaced(member.strength, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_str, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n魔　力： {
-        #     format_leftright(
-        #         upper_int_spaced(member.arcane, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_arc, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n耐　久： {
-        #     format_leftright(
-        #         upper_int_spaced(member.endurance, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_end, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n速　度： {
-        #     format_leftright(
-        #         upper_int_spaced(member.speed, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_spd, 1)}）',
-        #         18,
-        #     )
-        # }"
-        # status_lines += f"\n幸　運： {
-        #     format_leftright(
-        #         upper_int_spaced(member.luck, 3),
-        #         f'（＋{upper_int_spaced(member.bonus_lck, 1)}）',
-        #         18,
-        #     )
-        # }"
-
-        # target.message_list = [status_lines]
         target.message_list = [param for param in build_params(member, "next").values()]
 
 
@@ -492,7 +435,6 @@ def start_battle(
 ) -> Generator[list, None, None]:
     """固定バトルシーン遷移"""
     yield from cmd.wait_finish()
-    # di.ref.scnmgr.next_scene("fixedbattle", enemy_count, enemy_id, after_event)
     di.ref.scnmgr.next_scene("battle", enemy_count, enemy_id, after_event)
 
 
@@ -515,42 +457,42 @@ def crown(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_CROWN)
+    yield from start_battle(cmd, 1, "BERITH", GET_CROWN)
 
 
 def mirror(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_MIRROR)
+    yield from start_battle(cmd, 1, "GUARDIAN", GET_MIRROR)
 
 
 def cepter(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", GET_CEPTER)
+    yield from start_battle(cmd, 1, "LICH", GET_CEPTER)
 
 
 def grail(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "TOAD", GET_GRAIL)
+    yield from start_battle(cmd, 1, "ANGRA-MAINYU", GET_GRAIL)
 
 
 def satan(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", DEFEAT_SATAN)
+    yield from start_battle(cmd, 1, "SATAN", DEFEAT_SATAN)
 
 
 def king(cmd: PlayEvent) -> Generator[list, None, None]:
     """固定戦闘イベント"""
 
     yield from cmd.play_event_message()
-    yield from start_battle(cmd, 1, "PIT_FIEND", SAVE_THE_PLANET)
+    yield from start_battle(cmd, 1, "KING", SAVE_THE_PLANET)
 
 
 def get_artifact(cmd: PlayEvent, flag: FlagID, item_id: ItemID) -> Generator[list, None, None]:

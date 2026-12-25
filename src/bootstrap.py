@@ -20,18 +20,15 @@ from gameutils.base.sound.sound_manager import (
 )
 from gameutils.base.text.text_manager import FontManager
 from wiring_window_input import wire_window_input_from_input_system
-from config import ApplicationConfig, CONF_VOLUME  # , CONF_DISP_SIZE, CONF_TEXT_SPEED
+from config import ApplicationConfig, CONF_VOLUME
 from assets.asset_map import AssetMap, AssetID
 
-# from flag import FlagManager
 from scene.scene_manager import SceneManager
 from field_map import MapGraph
 
-# from item.item_pool import ItemPool, StackPool
 from item.item_repository import ItemRepository
 from entity.enemy_repository import EnemyRepository
 
-# from entity.party import Party
 from command.command_manager import CommandManager
 from skill.skill_repository import SkillRepository
 from effect.dice_roll import DiceRollEffect
@@ -78,11 +75,6 @@ def ipl():
     se_factor = CONF_VOLUME[di.ref.conf.vol_se]["args"][1]
     di.ref.sndmgr.set_basegain_factor(se_factor, (SE_INSTANT_CH, SE_SUSTAIN_CH))
 
-    # # サービスロケータ登録：フラグマネージャ
-    # logger.info("Initialize - FlagManager")
-    # flgmgr = FlagManager()
-    # di.register(di.ServiceKey.FLAG_MANAGER, flgmgr)
-
     # サービスロケータ登録：シーンマネージャ
     logger.info("Initialize - SceneManager")
     scnmgr = SceneManager()
@@ -113,11 +105,6 @@ def ipl():
     efxdice = DiceRollEffect()
     di.register(di.ServiceKey.DICEROLL_EFFECT, efxdice)
 
-    # # サービスロケータ登録：パーティ
-    # logger.info("Initialize - Party")
-    # pt = Party(map=di.ref.map)
-    # di.register(di.ServiceKey.PARTY, pt)
-
     # サービスロケータ登録：エネミーリポジトリ
     logger.info("Initialize - Enemy MasterData")
     enmrps = EnemyRepository()
@@ -127,12 +114,6 @@ def ipl():
     logger.info("Initialize - Item MasterData")
     itemrps = ItemRepository()
     di.register(di.ServiceKey.ITEM_REPOSITORY, itemrps)
-    # # アイテムデータプール初期化
-    # logger.info("Initialize - Item ObjectData")
-    # pl_item = ItemPool()
-    # di.register(di.ServiceKey.ITEMPOOL, pl_item)
-    # pl_stack = StackPool()
-    # di.register(di.ServiceKey.STACKPOOL, pl_stack)
 
     # サービスロケータ登録：スキルリポジトリ
     logger.info("Initialize - Skill MasterData")

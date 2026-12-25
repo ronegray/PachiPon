@@ -32,10 +32,10 @@ class EntityParam:
 class EnemySize(IntEnum):
     """モンスターサイズによる出現数の最大値"""
 
-    S = 6
-    M = 4
-    L = 2
-    XL = 1
+    S = 6  # 32px
+    M = 4  # 48px
+    L = 2  # 96px
+    XL = 1  # 128px
 
 
 # fmt: off

@@ -25,7 +25,6 @@ class SceneBattleMenu(BaseScene):
         self.situation = "battle"
         parent_scene = di.ref.scnmgr.get_now_scene()
         self.parent_draw = parent_scene.draw
-        # if isinstance(parent_scene, SceneBattle) or isinstance(parent_scene, SceneFixedBattle):
         if isinstance(parent_scene, SceneBattle):
             pass
         else:

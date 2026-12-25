@@ -67,7 +67,7 @@
         "threat": 1,
         "name": "トード",
         "strength": 12,
-        "arcane": 5,
+        "arcane": 50,
         "endurance": 12,
         "speed": 12,
         "luck": 5,
@@ -78,20 +78,20 @@
         "hitdice": 1,
         "defvalue": 3,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "STUB",
         "weaktype": [
             "ALL"
         ],
         "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "defend"
+            "special",
+            "special",
+            "special",
+            "special",
+            "special",
+            "special"
         ],
         "skills": [
-            ""
+            "BOLT_PARALYSIS","LIFE_DRAIN","HOLY_BULLET"
         ],
         "description": " このクリーチャーは、斑のある暗緑色の湿った皮膚を持つ通常のカエルのように見えるが、実に怪物じみたサイズにまで育っている。"
     },
@@ -99,7 +99,7 @@
         "threat": 1,
         "name": "かぼちゃのランタン",
         "strength": 15,
-        "arcane": 8,
+        "arcane": 80,
         "endurance": 12,
         "speed": 7,
         "luck": 7,
@@ -110,20 +110,20 @@
         "hitdice": 1,
         "defvalue": 2,
         "magpenalty": 1,
-        "guardtype": "NONE",
+        "guardtype": "CHOP",
         "weaktype": [
             "NONE"
         ],
         "action_pattern": [
-            "skill",
-            "skill",
-            "skill",
-            "attack",
-            "attack",
-            "defend"
+            "special",
+            "special",
+            "special",
+            "special",
+            "special",
+            "special"
         ],
         "skills": [
-            "FIRE_BOLT"
+            "MAGIC_DRAIN","HELL_SCREAM","HOLY_PIERCE"
         ],
         "description": " 彫られた南瓜が太い縄のような蔓のもつれの上に座っている。不吉な炎がにやにや笑いのぞんざいに彫られた顔の中で踊っている。"
     },
@@ -207,7 +207,7 @@
         "hitdice": 1,
         "defvalue": 3,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "BASH",
         "weaktype": [
             "FIRE",
             "ICE"
@@ -240,7 +240,7 @@
         "hitdice": 1,
         "defvalue": 2,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "STUB",
         "weaktype": [
             "SHOCK"
         ],
@@ -268,11 +268,11 @@
         "level": 4,
         "exp": 16,
         "gold": 4,
-        "bodysize": "S",
+        "bodysize": "M",
         "hitdice": 1,
         "defvalue": 0,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "STUB",
         "weaktype": [
             "SACRED",
             "LIGHT"
@@ -338,7 +338,7 @@
         "hitdice": 1,
         "defvalue": 4,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "CHOP",
         "weaktype": [
             "FIRE",
             "SHOCK"
@@ -371,7 +371,7 @@
         "hitdice": 1,
         "defvalue": 3,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "BASH",
         "weaktype": [
             "CURCE",
             "ICE",
@@ -405,7 +405,7 @@
         "hitdice": 1,
         "defvalue": 0,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "FULL",
         "weaktype": [
             "SACRED",
             "LIGHT"
@@ -441,7 +441,7 @@
         "guardtype": "NONE",
         "weaktype": [
             "CURCE",
-            "BOLT",
+            "FIRE",
             "MIND"
         ],
         "action_pattern": [
@@ -472,7 +472,7 @@
         "hitdice": 1,
         "defvalue": 3,
         "magpenalty": 0,
-        "guardtype": "NONE",
+        "guardtype": "STUB",
         "weaktype": [
             "ICE",
             "LIGHT"
@@ -2455,5 +2455,197 @@
             "BLOW_AWAY"
         ],
         "description": " この発行体は、人間の2倍の高さに立っている。顔のあるべきところには淡い光が輝いている。"
+    },
+    "ANGRA-MAINYU": {
+        "threat": 21,
+        "name": "アンリ・マンユ",
+        "strength": 40,
+        "arcane": 30,
+        "endurance": 31,
+        "speed": 8,
+        "luck": 27,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "STUB",
+        "weaktype": [
+            "CURCE"
+        ],
+        "action_pattern": [
+            "skill",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "STATUE_GAZE"
+        ],
+        "description": ""
+    },
+    "LICH": {
+        "threat": 22,
+        "name": "リッチ",
+        "strength": 0,
+        "arcane": 24,
+        "endurance": 36,
+        "speed": 31,
+        "luck": 29,
+        "level": 21,
+        "exp": 4909,
+        "gold": 21,
+        "bodysize": "L",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "FULL",
+        "weaktype": [
+            "MIND"
+        ],
+        "action_pattern": [
+            "skill",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "BLOW_AWAY"
+        ],
+        "description": ""
+    },
+    "GUARDIAN": {
+        "threat": 23,
+        "name": "ガーディアン",
+        "strength": 40,
+        "arcane": 30,
+        "endurance": 31,
+        "speed": 8,
+        "luck": 27,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 11,
+        "magpenalty": 0,
+        "guardtype": "BASH",
+        "weaktype": [
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "skill",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            "STATUE_GAZE"
+        ],
+        "description": ""
+    },
+    "BERITH": {
+        "threat": 24,
+        "name": "ベリト",
+        "strength": 43,
+        "arcane": 18,
+        "endurance": 31,
+        "speed": 36,
+        "luck": 21,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "CHOP",
+        "weaktype": [
+            "SACRED"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": ""
+    },
+    "SATAN": {
+        "threat": 25,
+        "name": "魔を統べる者",
+        "strength": 43,
+        "arcane": 18,
+        "endurance": 31,
+        "speed": 36,
+        "luck": 21,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "FULL",
+        "weaktype": [
+            "NONE"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": ""
+    },
+    "KING": {
+        "threat": 30,
+        "name": "降臨者の下僕",
+        "strength": 43,
+        "arcane": 18,
+        "endurance": 31,
+        "speed": 36,
+        "luck": 21,
+        "level": 21,
+        "exp": 9000,
+        "gold": 21,
+        "bodysize": "XL",
+        "hitdice": 1,
+        "defvalue": 15,
+        "magpenalty": 0,
+        "guardtype": "FULL",
+        "weaktype": [
+            "SHOCK"
+        ],
+        "action_pattern": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "defend"
+        ],
+        "skills": [
+            ""
+        ],
+        "description": ""
     }
 }

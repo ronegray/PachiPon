@@ -70,6 +70,11 @@ class EntityBase(ABC):
     def luck(self) -> int:
         return int(self.param.luck + self.param_bonus[4])
 
+    @property
+    def attack_count(self) -> int:
+        T = self.param.level + (self.bonus_str + self.bonus_spd) // 2
+        return 1 + max(0, (T - 1) // 5)
+
     # 装備効果を含めたパラメータから算出する能力値ボーナス
     @property
     def bonus_str(self) -> int:
@@ -132,10 +137,11 @@ class EntityBase(ABC):
         self.param.hp += real_val
         return real_val
 
-    def decrease_hp(self, val: int) -> None:
+    def decrease_hp(self, val: int) -> int:
         """HP減算"""
         real_val = min(val, self.param.hp)
         self.param.hp -= real_val
+        return real_val
 
     def instant_kill(self) -> None:
         """即死"""
@@ -147,10 +153,11 @@ class EntityBase(ABC):
         self.param.mp += real_val
         return real_val
 
-    def decrease_mp(self, val: int) -> None:
+    def decrease_mp(self, val: int) -> int:
         """MP減算(外部からの強制)"""
         real_val = min(val, self.param.mp)
         self.param.mp -= real_val
+        return real_val
 
     def use_mp(self, cost: int) -> bool:
         """MP減算(意図した利用)"""
@@ -267,7 +274,9 @@ class EntityBase(ABC):
 
     def damageroll_skill(self, skill_def: SkillDef) -> int:
         """魔法ダメージ計算（呼び出し）"""
-        return self.skills.calc_damage(skill_def) - self.reduce_dice
+        return self.skills.calc_damage(
+            int(skill_def.effect_value) + self.bonus_arc - self.reduce_dice
+        )
 
     def suppress_damage_skill(self) -> int:
         """魔法ダメージの防御による相殺値"""

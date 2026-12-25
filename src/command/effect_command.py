@@ -35,9 +35,10 @@ def efx_diceroll(disp_info: DisplayInfo, dices: int) -> Generator[list[str | int
     effect = di.ref.efxdice
 
     effect.start(dices)
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.DICE_RESULT]
     if not di.ref.conf.is_cutin_dice:
         effect.skip()
+    else:
+        yield [SeqSubCmd.SE_SUSTAIN, SoundID.DICE_RESULT]
     while effect.is_rolling:
         effect.update()
         disp_info.graphic_command = effect.get_draw_commands()
