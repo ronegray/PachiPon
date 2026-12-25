@@ -137,10 +137,11 @@ class EntityBase(ABC):
         self.param.hp += real_val
         return real_val
 
-    def decrease_hp(self, val: int) -> None:
+    def decrease_hp(self, val: int) -> int:
         """HP減算"""
         real_val = min(val, self.param.hp)
         self.param.hp -= real_val
+        return real_val
 
     def instant_kill(self) -> None:
         """即死"""
@@ -152,10 +153,11 @@ class EntityBase(ABC):
         self.param.mp += real_val
         return real_val
 
-    def decrease_mp(self, val: int) -> None:
+    def decrease_mp(self, val: int) -> int:
         """MP減算(外部からの強制)"""
         real_val = min(val, self.param.mp)
         self.param.mp -= real_val
+        return real_val
 
     def use_mp(self, cost: int) -> bool:
         """MP減算(意図した利用)"""

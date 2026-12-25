@@ -174,6 +174,8 @@ class Attack(CommandBaseBattle):
 
         yield from efx_diceroll(self.display_info, dices)  # type: ignore
 
+        yield [f"{upper_int(sum(1 for judge in judges if judge > 0))}回　命中！"]
+
         yield from efx_physical_attack(self.display_info, self.local_target, weapon_type)  # type: ignore
         yield from self.apply_damage(self.local_target, damages)
 
@@ -210,13 +212,13 @@ class EnemyEscape(CommandBaseBattle):
             actor.activate_debuff(DebuffType.INITIATIVE_ZERO, 1)
 
 
-class EnemySpecial(CommandBaseBattle):
-    """エネミー専用行動：特殊攻撃"""
+# class EnemySpecial(CommandBaseBattle):
+#     """エネミー専用行動：特殊攻撃"""
 
-    def _sequence_action(self) -> Generator[list, None, None]:
-        actor = self.ctx.actor
-        # ファーストメッセージ
-        yield [f"{actor.param.name}の 特殊攻撃！", ""]
+#     def _sequence_action(self) -> Generator[list, None, None]:
+#         actor = self.ctx.actor
+#         # ファーストメッセージ
+#         yield [f"{actor.param.name}の 特殊攻撃！", ""]
 
 
 class UseItemBattle(CommandBaseBattle):
@@ -314,3 +316,22 @@ class CastSpellBattle(CommandBaseBattle):
         real_heal = target.increase_hp(healing)
         yield [SeqSubCmd.SE_INSTANT, SoundID.RECOVER]
         yield [f"{target.param.name}は {upper_int(real_heal)} のＨＰが　回復した"]
+
+
+class EnemySpecial(CastSpellBattle):
+    """エネミー専用行動：特殊攻撃"""
+
+    def _sequence_action(self) -> Generator[list, None, None]:
+        """バトル内スキル利用の殻。効果関数へのフックを持つ。"""
+        # 引き回されたスキルデータの取得
+        self.skill_def: SkillDef = self.kwargs["sel_cmd_dict"]["skillinfo"]
+
+        from .skill_commands import skill_info_package, use_special
+
+        yield from use_special(
+            skill_info_package(
+                command=self,
+                skill_def=self.skill_def,
+            )
+        )
+        return

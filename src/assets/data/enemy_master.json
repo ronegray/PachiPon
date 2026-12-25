@@ -67,7 +67,7 @@
         "threat": 1,
         "name": "トード",
         "strength": 12,
-        "arcane": 5,
+        "arcane": 50,
         "endurance": 12,
         "speed": 12,
         "luck": 5,
@@ -83,15 +83,15 @@
             "ALL"
         ],
         "action_pattern": [
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "attack",
-            "defend"
+            "special",
+            "special",
+            "special",
+            "special",
+            "special",
+            "special"
         ],
         "skills": [
-            ""
+            "BOLT_PARALYSIS","LIFE_DRAIN","HOLY_BULLET"
         ],
         "description": " このクリーチャーは、斑のある暗緑色の湿った皮膚を持つ通常のカエルのように見えるが、実に怪物じみたサイズにまで育っている。"
     },
@@ -99,7 +99,7 @@
         "threat": 1,
         "name": "かぼちゃのランタン",
         "strength": 15,
-        "arcane": 8,
+        "arcane": 80,
         "endurance": 12,
         "speed": 7,
         "luck": 7,
@@ -115,15 +115,15 @@
             "NONE"
         ],
         "action_pattern": [
-            "skill",
-            "skill",
-            "skill",
-            "attack",
-            "attack",
-            "defend"
+            "special",
+            "special",
+            "special",
+            "special",
+            "special",
+            "special"
         ],
         "skills": [
-            "FIRE_BOLT"
+            "MAGIC_DRAIN","HELL_SCREAM","HOLY_PIERCE"
         ],
         "description": " 彫られた南瓜が太い縄のような蔓のもつれの上に座っている。不吉な炎がにやにや笑いのぞんざいに彫られた顔の中で踊っている。"
     },

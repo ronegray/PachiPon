@@ -31,6 +31,10 @@ def use_item(pkg: item_info_package) -> Generator[list, None, None]:
     """アイテム使用共通処理"""
     effect_func = getattr(sys.modules[__name__], pkg.item_def.effect_id)
 
+    if pkg.pre_effects:
+        for efx in pkg.pre_effects:
+            yield from efx()
+
     yield from effect_func(pkg.command)
 
     pkg.consume()

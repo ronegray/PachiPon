@@ -260,9 +260,14 @@ class SceneBattle(BaseScene):
         else:
             target, target_list = self.select_enemy_target()
         ctx = self.build_context(enemy, target, self.enemy_list, target_list)
-        return btl_cmd.CastSpellBattle(
-            ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def}
-        )
+
+        if action == ActionPattern.SKILL:
+            cmds = btl_cmd.CastSpellBattle
+        else:
+            cmds = btl_cmd.EnemySpecial
+
+        # return btl_cmd.CastSpellBattle(
+        return cmds(ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def})
 
     def generate_enemy_commands(self):
         """エネミーのコマンドオブジェクト生成"""

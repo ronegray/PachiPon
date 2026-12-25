@@ -81,8 +81,22 @@ class SkillID(IntEnum):
     FOOD_PLUS        = 0x1_2_0_3
 
     ### enemy special 0x1_F_0_0
-    BREATH           = 0x1_F_0_1 # 炎ブレス
-    POWERATTACK      = 0x1_F_0_2 # 強攻撃
+    HOLY_PIERCE       = 0x1_F_1_1 # 聖＋突
+    HOLY_BULLET       = 0x1_F_1_2 # 聖＋壊
+    TOXIC_BREATH      = 0x1_F_2_1 # 全体ブレス（低威力＋毒＋呪い
+    PETRIFY_GAS       = 0x1_F_2_2 # 全体石化(低威力＋石化)
+    FIRE_BREATH       = 0x1_F_3_1 # 全体ブレス
+    FIRE_SMASH        = 0x1_F_3_2 # 単体攻撃
+    ICE_BREATH        = 0x1_F_4_1 # 全体ブレス
+    ICE_COFFIN        = 0x1_F_4_2 # 単体氷＋数ターン(凍りつく)
+    BOLT_BREATH       = 0x1_F_5_1 # 全体ブレス
+    BOLT_PARALYSIS    = 0x1_F_5_2 # 単体電撃＋眠り1ターン（麻痺）
+    MAGIC_DRAIN       = 0x1_F_6_1 # MP吸収
+    HELL_SCREAM       = 0x1_F_6_2 # 全体魔法発動ロールペナ＋呪い
+    HARD_ATTACK       = 0x1_F_7_1 # 単体強攻撃
+    EARTH_QUAKE       = 0x1_F_7_2 # 全体イニシアチブ0
+    LIFE_DRAIN        = 0x1_F_8_1 # MP吸収
+    AUTO_RECOVER      = 0x1_F_8_2 # 自動回復
 
 
 class SkillTargetType(IntEnum):

@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/20 19:51:48.87",
+    "savetime": "2026/12/24 22:07:55.52",
     "events": {
         "p01": {
             "ready_count": 0,
@@ -893,8 +893,8 @@
     "pt": {
         "turns": 74,
         "foods": 26,
-        "golds": 1472,
-        "point": "p22",
+        "golds": 1488,
+        "point": "p17",
         "ptefx": []
     },
     "chars": {
@@ -905,16 +905,16 @@
             {
                 "name": "\u307b\u3052\u307b\u3052\u3075\u30fc\u3070\u30fc0",
                 "strength": 999,
-                "arcane": 27,
+                "arcane": 28,
                 "endurance": 14,
                 "speed": 17,
                 "luck": 4,
-                "max_hp": 10044,
-                "max_mp": 35,
-                "level": 6,
-                "exp": 559,
-                "hp": 10044,
-                "mp": 35
+                "max_hp": 10050,
+                "max_mp": 41,
+                "level": 7,
+                "exp": 567,
+                "hp": 10050,
+                "mp": 41
             }
         ],
         "1": [
@@ -931,7 +931,7 @@
                 "max_hp": 10028,
                 "max_mp": 31,
                 "level": 7,
-                "exp": 563,
+                "exp": 571,
                 "hp": 10028,
                 "mp": 31
             }
@@ -950,7 +950,7 @@
                 "max_hp": 10040,
                 "max_mp": 35,
                 "level": 7,
-                "exp": 563,
+                "exp": 571,
                 "hp": 10040,
                 "mp": 35
             }
