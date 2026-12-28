@@ -42,7 +42,7 @@ def use_skill(pkg: skill_info_package) -> Generator[list, None, None]:
         # if result is False:
         #     return
     else:
-        result = yield from cast_spell(pkg)  # type: ignore
+        result = yield from cast_spell_field(pkg)  # type: ignore
     if result is False:
         return
 
@@ -52,7 +52,9 @@ def use_skill(pkg: skill_info_package) -> Generator[list, None, None]:
         for efx in pkg.after_effects:
             yield from efx()
 
+    # キー待ち
     yield from pkg.command.wait_finish()
+
     return
 
 
@@ -68,7 +70,7 @@ def use_special(pkg: skill_info_package) -> Generator[list, None, None]:
     return
 
 
-def cast_spell(pkg: skill_info_package) -> Generator[list, None, bool]:
+def cast_spell_field(pkg: skill_info_package) -> Generator[list, None, bool]:
     actor = pkg.command.ctx.actor
     skill_def = pkg.skill_def
 
@@ -96,7 +98,10 @@ def recover_spell(
     """スペル回復関連共通処理"""
     healing = actor.damageroll_skill(skill_def)
 
-    yield from efx_skill_attack(cmd.display_info, target, skill_def.def_id)  # type: ignore
+    if cmd.ctx.situation == "battle":
+        yield from efx_skill_attack(cmd.display_info, target, skill_def.def_id)  # type: ignore
+    else:
+        yield from efx_screen_flash(cmd.display_info, px.COLOR_WHITE, 3)  # type: ignore
 
     real_heal = target.increase_hp(healing)
     yield [SeqSubCmd.SE_INSTANT, SoundID.RECOVER]
