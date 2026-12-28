@@ -90,6 +90,7 @@ class EventPoint:
         self.name: str = point_data.get("name", "Unknown")
         self.event_key: str = tmp_evkey
         self.event_type: EventType = EventType[event_dict.get("eventpoint_type", "NORMAL")]
+        self.is_reached: bool
         self.is_ready: bool
         self.ready_count: int
         self.dices: int
@@ -116,6 +117,7 @@ class EventPoint:
 
     def reset_point_state(self) -> None:
         """状態をもつパラメタの初期化"""
+        self.is_reached = True if self.id == "p01" else False
         self.is_ready = True
         self.ready_count = 0
         self.dices = EventPoint.ready_timer[self.event_type.name]
@@ -389,6 +391,8 @@ class MapGraph:
                 offset_x <= point.x <= self.map_img_width
                 and offset_y <= point.y <= self.map_img_height
             ):
+                if point.is_reached is False:
+                    continue
                 # 線（Route）の描画
                 for route in point.routes:
                     target_point = self.get_point(route.to_id)
@@ -419,6 +423,7 @@ class MapGraph:
         """セーブデータに保存するパラメタを辞書形式で返す"""
         return {
             point_id: {
+                "is_reached": eventpoint.is_reached,
                 "ready_count": eventpoint.ready_count,
                 "dice_values": eventpoint.dice_values,
                 "opened": [
@@ -433,6 +438,7 @@ class MapGraph:
     def load_event(self, params: dict) -> None:
         """イベントポイント単位のパラメタをロードデータから反映"""
         for key, param in params.items():
+            self.points[key].is_reached = param.get("is_reached", False)
             self.points[key].ready_count = param["ready_count"]
             if self.points[key].ready_count != 0:
                 self.points[key].is_ready = False

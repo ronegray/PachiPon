@@ -1,6 +1,5 @@
 {
     "BIGBAD": {
-        "eventpoint_type": "GAMBLE",
         "event_stat": {
             "GET_ARMORY": {
                 "threshold": 54
@@ -20,10 +19,217 @@
             "SURPRISE_BATTLE": {
                 "threshold": 9
             }
-        }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "BOSSCE": {
+        "event_stat": {
+            "INCREASE_FOOD": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "BATTLE"
+    },
+    "BOSSCR": {
+        "event_stat": {
+            "MEET_ALLY": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "BATTLE"
+    },
+    "BOSSGR": {
+        "event_stat": {
+            "INCREASE_GOLD": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "BATTLE"
+    },
+    "BOSSMI": {
+        "event_stat": {
+            "GET_HIPOTION": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "BATTLE"
+    },
+    "BOSSSA": {
+        "event_stat": {
+            "GET_ARMORY": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "BATTLE"
+    },
+    "battle": {
+        "event_stat": {
+            "SURPRISE_BATTLE": {
+                "threshold": 6
+            },
+            "INCREASE_HP": {
+                "threshold": 5
+            },
+            "INCREASE_MP": {
+                "threshold": 4
+            },
+            "INCREASE_GOLD": {
+                "threshold": 3
+            },
+            "INCREASE_FOOD": {
+                "threshold": 2
+            },
+            "GET_JUNK": {
+                "threshold": 1
+            }
+        },
+        "eventpoint_type": "SAFETY"
+    },
+    "dec_fd": {
+        "event_stat": {
+            "DECREASE_FOOD": {
+                "threshold": 6
+            },
+            "INCREASE_HP": {
+                "threshold": 5
+            },
+            "INCREASE_MP": {
+                "threshold": 4
+            },
+            "INCREASE_GOLD": {
+                "threshold": 3
+            },
+            "INCREASE_FOOD": {
+                "threshold": 2
+            },
+            "GET_JUNK": {
+                "threshold": 1
+            }
+        },
+        "eventpoint_type": "SAFETY"
+    },
+    "dec_gp": {
+        "event_stat": {
+            "DECREASE_GOLD": {
+                "threshold": 6
+            },
+            "INCREASE_HP": {
+                "threshold": 5
+            },
+            "INCREASE_MP": {
+                "threshold": 4
+            },
+            "INCREASE_GOLD": {
+                "threshold": 3
+            },
+            "INCREASE_FOOD": {
+                "threshold": 2
+            },
+            "GET_JUNK": {
+                "threshold": 1
+            }
+        },
+        "eventpoint_type": "SAFETY"
+    },
+    "dec_hp": {
+        "event_stat": {
+            "DECREASE_HP": {
+                "threshold": 6
+            },
+            "INCREASE_HP": {
+                "threshold": 5
+            },
+            "INCREASE_MP": {
+                "threshold": 4
+            },
+            "INCREASE_GOLD": {
+                "threshold": 3
+            },
+            "INCREASE_FOOD": {
+                "threshold": 2
+            },
+            "GET_JUNK": {
+                "threshold": 1
+            }
+        },
+        "eventpoint_type": "SAFETY"
     },
     "dec_mp": {
-        "eventpoint_type": "SAFETY",
         "event_stat": {
             "DECREASE_MP": {
                 "threshold": 6
@@ -43,10 +249,10 @@
             "GET_JUNK": {
                 "threshold": 1
             }
-        }
+        },
+        "eventpoint_type": "SAFETY"
     },
     "flg1_a": {
-        "eventpoint_type": "SAFETY",
         "event_stat": {
             "SURPRISE_BATTLE": {
                 "threshold": 6
@@ -66,171 +272,10 @@
             "FLGEVENT1_A": {
                 "threshold": 1
             }
-        }
-    },
-    "dec_gp": {
-        "eventpoint_type": "SAFETY",
-        "event_stat": {
-            "DECREASE_GOLD": {
-                "threshold": 6
-            },
-            "INCREASE_HP": {
-                "threshold": 5
-            },
-            "INCREASE_MP": {
-                "threshold": 4
-            },
-            "INCREASE_GOLD": {
-                "threshold": 3
-            },
-            "INCREASE_FOOD": {
-                "threshold": 2
-            },
-            "GET_JUNK": {
-                "threshold": 1
-            }
-        }
-    },
-    "nrm001": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "DECREASE_GOLD": {
-                "threshold": 18
-            },
-            "GET_POTION": {
-                "threshold": 16
-            },
-            "DECREASE_HP": {
-                "threshold": 14
-            },
-            "INCREASE_HP": {
-                "threshold": 11
-            },
-            "DECREASE_FOOD": {
-                "threshold": 8
-            },
-            "MEET_ALLY": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm002": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "DECREASE_MP": {
-                "threshold": 18
-            },
-            "INCREASE_HP": {
-                "threshold": 16
-            },
-            "DECREASE_HP": {
-                "threshold": 14
-            },
-            "INCREASE_FOOD": {
-                "threshold": 11
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 8
-            },
-            "INCREASE_MP": {
-                "threshold": 3
-            }
-        }
-    },
-    "dec_fd": {
-        "eventpoint_type": "SAFETY",
-        "event_stat": {
-            "DECREASE_FOOD": {
-                "threshold": 6
-            },
-            "INCREASE_HP": {
-                "threshold": 5
-            },
-            "INCREASE_MP": {
-                "threshold": 4
-            },
-            "INCREASE_GOLD": {
-                "threshold": 3
-            },
-            "INCREASE_FOOD": {
-                "threshold": 2
-            },
-            "GET_JUNK": {
-                "threshold": 1
-            }
-        }
-    },
-    "nrm003": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "INCREASE_GOLD": {
-                "threshold": 18
-            },
-            "LOST_POTION": {
-                "threshold": 16
-            },
-            "INCREASE_HP": {
-                "threshold": 14
-            },
-            "DECREASE_MP": {
-                "threshold": 11
-            },
-            "INCREASE_FOOD": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm004": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "LOST_POTION": {
-                "threshold": 18
-            },
-            "INCREASE_FOOD": {
-                "threshold": 16
-            },
-            "DECREASE_GOLD": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "DECREASE_FOOD": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "inc_hp": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "INCREASE_HP": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
+        },
+        "eventpoint_type": "SAFETY"
     },
     "flg1_b": {
-        "eventpoint_type": "SAFETY",
         "event_stat": {
             "SURPRISE_BATTLE": {
                 "threshold": 6
@@ -250,56 +295,10 @@
             "FLGEVENT1_B": {
                 "threshold": 1
             }
-        }
-    },
-    "nrm005": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "MEET_ALLY": {
-                "threshold": 18
-            },
-            "LOST_POTION": {
-                "threshold": 16
-            },
-            "INCREASE_HP": {
-                "threshold": 14
-            },
-            "DECREASE_GOLD": {
-                "threshold": 11
-            },
-            "INCREASE_GOLD": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "flg2_e": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "MEET_ALLY": {
-                "threshold": 18
-            },
-            "DECREASE_HP": {
-                "threshold": 16
-            },
-            "INCREASE_MP": {
-                "threshold": 14
-            },
-            "DECREASE_FOOD": {
-                "threshold": 11
-            },
-            "INCREASE_GOLD": {
-                "threshold": 8
-            },
-            "FLGEVENT2_E": {
-                "threshold": 3
-            }
-        }
+        },
+        "eventpoint_type": "SAFETY"
     },
     "flg1_c": {
-        "eventpoint_type": "SAFETY",
         "event_stat": {
             "DECREASE_FOOD": {
                 "threshold": 6
@@ -319,539 +318,10 @@
             "FLGEVENT1_C": {
                 "threshold": 1
             }
-        }
-    },
-    "inc_mp": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "INCREASE_MP": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "LOST_HIPOTION": {
-                "threshold": 9
-            }
-        }
-    },
-    "inc_gp": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "INCREASE_GOLD": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "LOST_HIPOTION": {
-                "threshold": 9
-            }
-        }
-    },
-    "flg2_f": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "GET_ARMORY": {
-                "threshold": 18
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 16
-            },
-            "GET_POTION": {
-                "threshold": 14
-            },
-            "DECREASE_MP": {
-                "threshold": 11
-            },
-            "LOST_POTION": {
-                "threshold": 8
-            },
-            "FLGEVENT2_F": {
-                "threshold": 3
-            }
-        }
-    },
-    "inc_fd": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "INCREASE_FOOD": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "dec_hp": {
-        "eventpoint_type": "SAFETY",
-        "event_stat": {
-            "DECREASE_HP": {
-                "threshold": 6
-            },
-            "INCREASE_HP": {
-                "threshold": 5
-            },
-            "INCREASE_MP": {
-                "threshold": 4
-            },
-            "INCREASE_GOLD": {
-                "threshold": 3
-            },
-            "INCREASE_FOOD": {
-                "threshold": 2
-            },
-            "GET_JUNK": {
-                "threshold": 1
-            }
-        }
-    },
-    "nrm006": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "LOST_POTION": {
-                "threshold": 18
-            },
-            "DECREASE_FOOD": {
-                "threshold": 16
-            },
-            "DECREASE_HP": {
-                "threshold": 14
-            },
-            "INCREASE_GOLD": {
-                "threshold": 11
-            },
-            "DECREASE_MP": {
-                "threshold": 8
-            },
-            "MEET_ALLY": {
-                "threshold": 3
-            }
-        }
-    },
-    "BOSSMI": {
-        "eventpoint_type": "BATTLE",
-        "event_stat": {
-            "GET_HIPOTION": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "nrm007": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "INCREASE_GOLD": {
-                "threshold": 18
-            },
-            "DECREASE_FOOD": {
-                "threshold": 16
-            },
-            "GET_POTION": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "DECREASE_HP": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "getpot": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "GET_HIPOTION": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "flg3_h": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "GET_HIPOTION": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "FLGEVENT3_H": {
-                "threshold": 9
-            }
-        }
-    },
-    "battle": {
-        "eventpoint_type": "SAFETY",
-        "event_stat": {
-            "SURPRISE_BATTLE": {
-                "threshold": 6
-            },
-            "INCREASE_HP": {
-                "threshold": 5
-            },
-            "INCREASE_MP": {
-                "threshold": 4
-            },
-            "INCREASE_GOLD": {
-                "threshold": 3
-            },
-            "INCREASE_FOOD": {
-                "threshold": 2
-            },
-            "GET_JUNK": {
-                "threshold": 1
-            }
-        }
-    },
-    "nrm008": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "INCREASE_MP": {
-                "threshold": 18
-            },
-            "DECREASE_HP": {
-                "threshold": 16
-            },
-            "MEET_ALLY": {
-                "threshold": 14
-            },
-            "DECREASE_GOLD": {
-                "threshold": 11
-            },
-            "INCREASE_FOOD": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "BOSSSA": {
-        "eventpoint_type": "BATTLE",
-        "event_stat": {
-            "GET_ARMORY": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "getarm": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "GET_ARMORY": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "flg3_g": {
-        "eventpoint_type": "GAMBLE",
-        "event_stat": {
-            "GET_ARMORY": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "FLGEVENT3_G": {
-                "threshold": 9
-            }
-        }
-    },
-    "nrm009": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "DECREASE_FOOD": {
-                "threshold": 18
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 16
-            },
-            "DECREASE_GOLD": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "INCREASE_FOOD": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm010": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "DECREASE_MP": {
-                "threshold": 18
-            },
-            "GET_POTION": {
-                "threshold": 16
-            },
-            "DECREASE_HP": {
-                "threshold": 14
-            },
-            "INCREASE_GOLD": {
-                "threshold": 11
-            },
-            "LOST_POTION": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm011": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "DECREASE_GOLD": {
-                "threshold": 18
-            },
-            "INCREASE_MP": {
-                "threshold": 16
-            },
-            "DECREASE_MP": {
-                "threshold": 14
-            },
-            "INCREASE_HP": {
-                "threshold": 11
-            },
-            "DECREASE_FOOD": {
-                "threshold": 8
-            },
-            "INCREASE_FOOD": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm012": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "LOST_POTION": {
-                "threshold": 18
-            },
-            "INCREASE_FOOD": {
-                "threshold": 16
-            },
-            "DECREASE_GOLD": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "DECREASE_MP": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm013": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "SURPRISE_BATTLE": {
-                "threshold": 18
-            },
-            "GET_POTION": {
-                "threshold": 16
-            },
-            "DECREASE_MP": {
-                "threshold": 14
-            },
-            "INCREASE_FOOD": {
-                "threshold": 11
-            },
-            "DECREASE_GOLD": {
-                "threshold": 8
-            },
-            "MEET_ALLY": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm014": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "GET_POTION": {
-                "threshold": 18
-            },
-            "DECREASE_HP": {
-                "threshold": 16
-            },
-            "INCREASE_MP": {
-                "threshold": 14
-            },
-            "DECREASE_GOLD": {
-                "threshold": 11
-            },
-            "INCREASE_FOOD": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "BOSSCR": {
-        "eventpoint_type": "BATTLE",
-        "event_stat": {
-            "MEET_ALLY": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "nrm015": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "MEET_ALLY": {
-                "threshold": 18
-            },
-            "LOST_POTION": {
-                "threshold": 16
-            },
-            "GET_POTION": {
-                "threshold": 14
-            },
-            "DECREASE_HP": {
-                "threshold": 11
-            },
-            "INCREASE_HP": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
+        },
+        "eventpoint_type": "SAFETY"
     },
     "flg2_d": {
-        "eventpoint_type": "NORMAL",
         "event_stat": {
             "SURPRISE_BATTLE": {
                 "threshold": 18
@@ -871,10 +341,654 @@
             "FLGEVENT2_D": {
                 "threshold": 3
             }
-        }
+        },
+        "eventpoint_type": "NORMAL"
     },
-    "nrm016": {
-        "eventpoint_type": "NORMAL",
+    "flg2_e": {
+        "event_stat": {
+            "MEET_ALLY": {
+                "threshold": 18
+            },
+            "DECREASE_HP": {
+                "threshold": 16
+            },
+            "INCREASE_MP": {
+                "threshold": 14
+            },
+            "DECREASE_FOOD": {
+                "threshold": 11
+            },
+            "INCREASE_GOLD": {
+                "threshold": 8
+            },
+            "FLGEVENT2_E": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "flg2_f": {
+        "event_stat": {
+            "GET_ARMORY": {
+                "threshold": 18
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 16
+            },
+            "GET_POTION": {
+                "threshold": 14
+            },
+            "DECREASE_MP": {
+                "threshold": 11
+            },
+            "LOST_POTION": {
+                "threshold": 8
+            },
+            "FLGEVENT2_F": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "flg3_g": {
+        "event_stat": {
+            "GET_ARMORY": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "FLGEVENT3_G": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "flg3_h": {
+        "event_stat": {
+            "GET_HIPOTION": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "FLGEVENT3_H": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "getarm": {
+        "event_stat": {
+            "GET_ARMORY": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "getpot": {
+        "event_stat": {
+            "GET_HIPOTION": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "inc_fd": {
+        "event_stat": {
+            "INCREASE_FOOD": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "inc_gp": {
+        "event_stat": {
+            "INCREASE_GOLD": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "LOST_HIPOTION": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "inc_hp": {
+        "event_stat": {
+            "INCREASE_HP": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "inc_mp": {
+        "event_stat": {
+            "INCREASE_MP": {
+                "threshold": 54
+            },
+            "DECREASE_HP": {
+                "threshold": 51
+            },
+            "DECREASE_MP": {
+                "threshold": 46
+            },
+            "DECREASE_GOLD": {
+                "threshold": 37
+            },
+            "DECREASE_FOOD": {
+                "threshold": 25
+            },
+            "LOST_HIPOTION": {
+                "threshold": 9
+            }
+        },
+        "eventpoint_type": "GAMBLE"
+    },
+    "na_gp": {
+        "event_stat": {
+            "LOST_POTION": {
+                "threshold": 18
+            },
+            "DECREASE_FOOD": {
+                "threshold": 16
+            },
+            "DECREASE_HP": {
+                "threshold": 14
+            },
+            "INCREASE_GOLD": {
+                "threshold": 11
+            },
+            "DECREASE_MP": {
+                "threshold": 8
+            },
+            "MEET_ALLY": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_afp": {
+        "event_stat": {
+            "SURPRISE_BATTLE": {
+                "threshold": 18
+            },
+            "GET_POTION": {
+                "threshold": 16
+            },
+            "DECREASE_MP": {
+                "threshold": 14
+            },
+            "INCREASE_FOOD": {
+                "threshold": 11
+            },
+            "DECREASE_GOLD": {
+                "threshold": 8
+            },
+            "MEET_ALLY": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "na_ph": {
+        "event_stat": {
+            "DECREASE_GOLD": {
+                "threshold": 18
+            },
+            "GET_POTION": {
+                "threshold": 16
+            },
+            "DECREASE_HP": {
+                "threshold": 14
+            },
+            "INCREASE_HP": {
+                "threshold": 11
+            },
+            "DECREASE_FOOD": {
+                "threshold": 8
+            },
+            "MEET_ALLY": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fhm1": {
+        "event_stat": {
+            "DECREASE_MP": {
+                "threshold": 18
+            },
+            "INCREASE_HP": {
+                "threshold": 16
+            },
+            "DECREASE_HP": {
+                "threshold": 14
+            },
+            "INCREASE_FOOD": {
+                "threshold": 11
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 8
+            },
+            "INCREASE_MP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fgh": {
+        "event_stat": {
+            "INCREASE_GOLD": {
+                "threshold": 18
+            },
+            "LOST_POTION": {
+                "threshold": 16
+            },
+            "INCREASE_HP": {
+                "threshold": 14
+            },
+            "DECREASE_MP": {
+                "threshold": 11
+            },
+            "INCREASE_FOOD": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_pgm": {
+        "event_stat": {
+            "INCREASE_GOLD": {
+                "threshold": 18
+            },
+            "DECREASE_FOOD": {
+                "threshold": 16
+            },
+            "GET_POTION": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "DECREASE_HP": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fma": {
+        "event_stat": {
+            "INCREASE_MP": {
+                "threshold": 18
+            },
+            "DECREASE_HP": {
+                "threshold": 16
+            },
+            "MEET_ALLY": {
+                "threshold": 14
+            },
+            "DECREASE_GOLD": {
+                "threshold": 11
+            },
+            "INCREASE_FOOD": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_pfm": {
+        "event_stat": {
+            "GET_POTION": {
+                "threshold": 18
+            },
+            "DECREASE_HP": {
+                "threshold": 16
+            },
+            "INCREASE_MP": {
+                "threshold": 14
+            },
+            "DECREASE_GOLD": {
+                "threshold": 11
+            },
+            "INCREASE_FOOD": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fhm2": {
+        "event_stat": {
+            "INCREASE_HP": {
+                "threshold": 18
+            },
+            "DECREASE_GOLD": {
+                "threshold": 16
+            },
+            "INCREASE_MP": {
+                "threshold": 14
+            },
+            "LOST_POTION": {
+                "threshold": 11
+            },
+            "INCREASE_FOOD": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "np_fhm1": {
+        "event_stat": {
+            "LOST_POTION": {
+                "threshold": 18
+            },
+            "INCREASE_FOOD": {
+                "threshold": 16
+            },
+            "DECREASE_GOLD": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "DECREASE_FOOD": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fhm3": {
+        "event_stat": {
+            "DECREASE_FOOD": {
+                "threshold": 18
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 16
+            },
+            "DECREASE_GOLD": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "INCREASE_FOOD": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "np_fhm2": {
+        "event_stat": {
+            "LOST_POTION": {
+                "threshold": 18
+            },
+            "INCREASE_FOOD": {
+                "threshold": 16
+            },
+            "DECREASE_FOOD": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "DECREASE_HP": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_gha": {
+        "event_stat": {
+            "MEET_ALLY": {
+                "threshold": 18
+            },
+            "LOST_POTION": {
+                "threshold": 16
+            },
+            "INCREASE_HP": {
+                "threshold": 14
+            },
+            "DECREASE_GOLD": {
+                "threshold": 11
+            },
+            "INCREASE_GOLD": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "n_fhm": {
+        "event_stat": {
+            "DECREASE_GOLD": {
+                "threshold": 18
+            },
+            "INCREASE_MP": {
+                "threshold": 16
+            },
+            "DECREASE_MP": {
+                "threshold": 14
+            },
+            "INCREASE_HP": {
+                "threshold": 11
+            },
+            "DECREASE_FOOD": {
+                "threshold": 8
+            },
+            "INCREASE_FOOD": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "np_fhm": {
+        "event_stat": {
+            "LOST_POTION": {
+                "threshold": 18
+            },
+            "INCREASE_FOOD": {
+                "threshold": 16
+            },
+            "DECREASE_GOLD": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "DECREASE_MP": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_fhm4": {
+        "event_stat": {
+            "LOST_POTION": {
+                "threshold": 18
+            },
+            "INCREASE_FOOD": {
+                "threshold": 16
+            },
+            "DECREASE_GOLD": {
+                "threshold": 14
+            },
+            "INCREASE_MP": {
+                "threshold": 11
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "np_pgh": {
+        "event_stat": {
+            "DECREASE_MP": {
+                "threshold": 18
+            },
+            "GET_POTION": {
+                "threshold": 16
+            },
+            "DECREASE_HP": {
+                "threshold": 14
+            },
+            "INCREASE_GOLD": {
+                "threshold": 11
+            },
+            "LOST_POTION": {
+                "threshold": 8
+            },
+            "INCREASE_HP": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "nb_pha": {
+        "event_stat": {
+            "MEET_ALLY": {
+                "threshold": 18
+            },
+            "LOST_POTION": {
+                "threshold": 16
+            },
+            "GET_POTION": {
+                "threshold": 14
+            },
+            "DECREASE_HP": {
+                "threshold": 11
+            },
+            "INCREASE_HP": {
+                "threshold": 8
+            },
+            "SURPRISE_BATTLE": {
+                "threshold": 3
+            }
+        },
+        "eventpoint_type": "NORMAL"
+    },
+    "n_phm": {
         "event_stat": {
             "DECREASE_FOOD": {
                 "threshold": 18
@@ -894,121 +1008,7 @@
             "INCREASE_HP": {
                 "threshold": 3
             }
-        }
-    },
-    "nrm017": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "INCREASE_HP": {
-                "threshold": 18
-            },
-            "DECREASE_GOLD": {
-                "threshold": 16
-            },
-            "INCREASE_MP": {
-                "threshold": 14
-            },
-            "LOST_POTION": {
-                "threshold": 11
-            },
-            "INCREASE_FOOD": {
-                "threshold": 8
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm018": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "LOST_POTION": {
-                "threshold": 18
-            },
-            "INCREASE_FOOD": {
-                "threshold": 16
-            },
-            "DECREASE_FOOD": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "DECREASE_HP": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "nrm019": {
-        "eventpoint_type": "NORMAL",
-        "event_stat": {
-            "LOST_POTION": {
-                "threshold": 18
-            },
-            "INCREASE_FOOD": {
-                "threshold": 16
-            },
-            "DECREASE_GOLD": {
-                "threshold": 14
-            },
-            "INCREASE_MP": {
-                "threshold": 11
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 8
-            },
-            "INCREASE_HP": {
-                "threshold": 3
-            }
-        }
-    },
-    "BOSSGR": {
-        "eventpoint_type": "BATTLE",
-        "event_stat": {
-            "INCREASE_GOLD": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
-    },
-    "BOSSCE": {
-        "eventpoint_type": "BATTLE",
-        "event_stat": {
-            "INCREASE_FOOD": {
-                "threshold": 54
-            },
-            "DECREASE_HP": {
-                "threshold": 51
-            },
-            "DECREASE_MP": {
-                "threshold": 46
-            },
-            "DECREASE_GOLD": {
-                "threshold": 37
-            },
-            "DECREASE_FOOD": {
-                "threshold": 25
-            },
-            "SURPRISE_BATTLE": {
-                "threshold": 9
-            }
-        }
+        },
+        "eventpoint_type": "NORMAL"
     }
 }

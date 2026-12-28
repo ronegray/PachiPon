@@ -227,7 +227,7 @@ class EntityBase(ABC):
     def activate_debuff(self, debuff_id: DebuffType, target: int) -> None:
         """デバフ効果の設定"""
         self.debuff_list[debuff_id] = target
-        self.reduce_dice = 1 if debuff_id == DebuffType.REDUCE_DICEVALUE else self.reduce_dice
+        self.reduce_dice = 3 if debuff_id == DebuffType.REDUCE_DICEVALUE else self.reduce_dice
 
     def deactivate_debuff(self, debuff_id: DebuffType) -> None:
         """デバフ効果の解除"""

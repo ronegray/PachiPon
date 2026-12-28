@@ -156,7 +156,7 @@ def recover_spell_area(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
 
 def attack_disrupt_undead(cmd: CastSpellBattle) -> Generator[list, None, None]:
-    """ターンアンデッド＋ダメージ"""
+    """ダメージ＋アンデッドは抵抗失敗で即死"""
 
     # # スキル共通処理
     # result = yield from cmd.cast_spell(cmd.skill_def)
@@ -179,7 +179,7 @@ def attack_disrupt_undead(cmd: CastSpellBattle) -> Generator[list, None, None]:
 
 
 def debuff_dice_value(cmd: CastSpellBattle) -> Generator[list, None, None]:
-    """デバフ：ダイス値現象"""
+    """デバフ：ダイス出目にマイナス-3"""
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 

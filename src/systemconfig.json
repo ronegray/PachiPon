@@ -3,7 +3,7 @@
     "vol_se": 3,
     "display_size": 4,
     "is_fullscreen": false,
-    "text_speed": 2,
+    "text_speed": 0,
     "is_memory_cursor": false,
-    "is_cutin_dice": true
+    "is_cutin_dice": false
 }

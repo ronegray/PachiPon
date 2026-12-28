@@ -333,6 +333,7 @@ class Party:
                 self._pt_is_moving = False
                 self.set_current_route()
                 self._field_sprite._is_moving = False
+                target_point.is_reached = True
                 return
             else:
                 # 移動方向を正規化
