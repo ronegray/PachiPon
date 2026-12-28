@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/28 11:03:03.08",
+    "savetime": "2026/12/28 11:47:30.60",
     "events": {
         "p01": {
             "is_reached": true,
@@ -24,30 +24,37 @@
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                2
+                6
             ],
             "opened": [
-                "INCREASE_HP"
+                "INCREASE_HP",
+                "INCREASE_GOLD",
+                "INCREASE_FOOD",
+                "GET_JUNK"
             ]
         },
         "p03": {
-            "is_reached": false,
+            "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                6
+                4
             ],
-            "opened": []
+            "opened": [
+                "DECREASE_MP"
+            ]
         },
         "p04": {
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                6
+                4
             ],
             "opened": [
+                "DECREASE_GOLD",
                 "INCREASE_HP",
                 "INCREASE_MP",
                 "INCREASE_GOLD",
+                "INCREASE_FOOD",
                 "GET_JUNK"
             ]
         },
@@ -73,9 +80,10 @@
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                6
+                2
             ],
             "opened": [
+                "DECREASE_HP",
                 "INCREASE_MP",
                 "INCREASE_GOLD",
                 "GET_JUNK"
@@ -111,9 +119,10 @@
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                5
+                2
             ],
             "opened": [
+                "INCREASE_HP",
                 "INCREASE_MP",
                 "INCREASE_FOOD"
             ]
@@ -2157,10 +2166,10 @@
     },
     "flags": [],
     "pt": {
-        "turns": 36,
-        "foods": 93,
-        "golds": 190,
-        "point": "p11",
+        "turns": 55,
+        "foods": 100,
+        "golds": 198,
+        "point": "p02",
         "ptefx": []
     },
     "chars": {
@@ -2178,9 +2187,9 @@
                 "max_hp": 47,
                 "max_mp": 20,
                 "level": 6,
-                "exp": 493,
-                "hp": 26,
-                "mp": 15
+                "exp": 559,
+                "hp": 47,
+                "mp": 20
             }
         ]
     },
@@ -2223,11 +2232,19 @@
         "3": {
             "def_id": 2821,
             "stat": 0
+        },
+        "6": {
+            "def_id": 65,
+            "stat": 9
         }
     },
     "pl_stack": [
         [
             4099,
+            1
+        ],
+        [
+            4105,
             1
         ]
     ]
