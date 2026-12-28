@@ -1,6 +1,6 @@
 {
     "ver": 1,
-    "savetime": "2026/12/27 20:46:26.09",
+    "savetime": "2026/12/28 11:03:20.56",
     "events": {
         "p01": {
             "is_reached": true,
@@ -42,19 +42,20 @@
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                1
+                6
             ],
             "opened": [
                 "INCREASE_HP",
                 "INCREASE_MP",
-                "INCREASE_GOLD"
+                "INCREASE_GOLD",
+                "GET_JUNK"
             ]
         },
         "p05": {
             "is_reached": true,
-            "ready_count": 1,
+            "ready_count": 0,
             "dice_values": [
-                1
+                6
             ],
             "opened": [
                 "GET_JUNK"
@@ -72,10 +73,11 @@
             "is_reached": true,
             "ready_count": 0,
             "dice_values": [
-                4
+                6
             ],
             "opened": [
                 "INCREASE_MP",
+                "INCREASE_GOLD",
                 "GET_JUNK"
             ]
         },
@@ -107,11 +109,12 @@
         },
         "p11": {
             "is_reached": true,
-            "ready_count": 0,
+            "ready_count": 1,
             "dice_values": [
                 5
             ],
             "opened": [
+                "INCREASE_HP",
                 "INCREASE_MP",
                 "INCREASE_FOOD"
             ]
@@ -2155,10 +2158,10 @@
     },
     "flags": [],
     "pt": {
-        "turns": 29,
-        "foods": 100,
-        "golds": 110,
-        "point": "p05",
+        "turns": 36,
+        "foods": 93,
+        "golds": 140,
+        "point": "p11",
         "ptefx": []
     },
     "chars": {
@@ -2176,9 +2179,9 @@
                 "max_hp": 47,
                 "max_mp": 20,
                 "level": 6,
-                "exp": 383,
-                "hp": 42,
-                "mp": 20
+                "exp": 493,
+                "hp": 38,
+                "mp": 15
             }
         ]
     },
@@ -2187,7 +2190,7 @@
             "0": 4,
             "1": 2,
             "2": 1,
-            "3": null,
+            "3": 3,
             "4": 5,
             "5": null
         }
@@ -2217,11 +2220,19 @@
         "1": {
             "def_id": 2822,
             "stat": 0
+        },
+        "3": {
+            "def_id": 2821,
+            "stat": 0
         }
     },
     "pl_stack": [
         [
             4099,
+            1
+        ],
+        [
+            4105,
             1
         ]
     ]
