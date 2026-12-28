@@ -226,8 +226,6 @@ def initialize_input(fps: int = 30) -> None:
     global _GAME_FPS
     _GAME_FPS = fps
     # 一括バインド
-    # _bind_all_actions("pad")
-    # _bind_all_actions("kbd")
     for target in ("pad", "kbd"):
         _bind_all_actions(target, _resolve_bind_map(target, None))
 

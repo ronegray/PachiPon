@@ -39,8 +39,6 @@ def use_skill(pkg: skill_info_package) -> Generator[list, None, None]:
     if pkg.command.ctx.situation == "battle":
         # スキル共通処理
         result = yield from pkg.command.cast_spell(pkg.skill_def)  # type: ignore
-        # if result is False:
-        #     return
     else:
         result = yield from cast_spell_field(pkg)  # type: ignore
     if result is False:
@@ -83,12 +81,6 @@ def cast_spell_field(pkg: skill_info_package) -> Generator[list, None, bool]:
         yield ["しかし　ＭＰが不足している・・・"]
         return False
 
-    # # 詠唱ロール
-    # if cmd.ctx.situation == "battle" and not actor.castroll(skill_def.dc):
-    #     yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
-    #     yield ["呪文は　失敗に終わった・・・"]
-    #     return False
-
     return True
 
 
@@ -114,22 +106,12 @@ def attack_spell_single(cmd: CastSpellBattle) -> Generator[list, None, None]:
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
-
     # ダメージロール
     yield from cmd.damage_spell(cmd.ctx.actor, cmd.skill_def, target)
 
 
 def attack_spell_area(cmd: CastSpellBattle) -> Generator[list, None, None]:
     """全体攻撃魔法"""
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     for target in cmd._check_living_targets():
         # ダメージロール
@@ -144,22 +126,12 @@ def recover_spell_single(cmd: CommandBaseAction) -> Generator[list, None, None]:
         pass
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cast_spell(cmd, cmd.skill_def)  # type: ignore
-    # if result is False:
-    #     return
-
     # 回復ロール
     yield from recover_spell(cmd, cmd.ctx.actor, cmd.skill_def, target)  # type: ignore
 
 
 def recover_spell_area(cmd: CommandBaseAction) -> Generator[list, None, None]:
     """全体回復呪文"""
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)  # type: ignore
-    # if result is False:
-    #     return
 
     # 回復ロール
     for target in cmd.local_allies:
@@ -169,11 +141,6 @@ def recover_spell_area(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
 def attack_disrupt_undead(cmd: CastSpellBattle) -> Generator[list, None, None]:
     """ダメージ＋アンデッドは抵抗失敗で即死"""
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     for target in cmd._check_living_targets():
         # ダメージロール
@@ -195,11 +162,6 @@ def debuff_dice_value(cmd: CastSpellBattle) -> Generator[list, None, None]:
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
-
     yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
     # 抵抗ロール（弱点属性の場合は必中）
     if (
@@ -220,11 +182,6 @@ def debuff_dice_value(cmd: CastSpellBattle) -> Generator[list, None, None]:
 
 def debuff_continual_damage(cmd: CastSpellBattle) -> Generator[list, None, None]:
     """デバフ：継続ダメージ（毒）"""
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     for target in cmd._check_living_targets():
         yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
@@ -251,11 +208,6 @@ def debuff_stone_statue(cmd: CastSpellBattle) -> Generator[list, None, None]:
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
-
     yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
     # 抵抗ロール（弱点属性の場合は必中）
     if (
@@ -272,11 +224,6 @@ def debuff_stone_statue(cmd: CastSpellBattle) -> Generator[list, None, None]:
 
 def debuff_sleep(cmd: CastSpellBattle) -> Generator[list, None, None]:
     """デバフ：睡眠"""
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     for target in cmd._check_living_targets():
         yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
@@ -301,11 +248,6 @@ def debuff_cast_penalty(cmd: CastSpellBattle) -> Generator[list, None, None]:
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
-
     yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
     # 抵抗ロール（弱点属性の場合は必中）
     if (
@@ -326,11 +268,6 @@ def debuff_charm(cmd: CastSpellBattle) -> Generator[list, None, None]:
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
 
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
-
     yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
     # 抵抗ロール（弱点属性の場合は必中）
     if (
@@ -350,11 +287,6 @@ def attack_initiative_zero(cmd: CastSpellBattle) -> Generator[list, None, None]:
 
     cmd.resolve_singletarget(cmd.local_targets)
     target = cmd.local_target
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     # ダメージロール
     result2 = yield from cmd.damage_spell(cmd.ctx.actor, cmd.skill_def, target)
@@ -378,11 +310,6 @@ def dispell_debuff(cmd: CastSpellBattle) -> Generator[list, None, None]:
 
     cmd.resolve_singletarget(cmd.local_allies)
     target = cmd.local_target
-
-    # # スキル共通処理
-    # result = yield from cmd.cast_spell(cmd.skill_def)
-    # if result is False:
-    #     return
 
     target.clear_all_debuff()
     yield from efx_skill_attack(cmd.display_info, target, cmd.skill_def.def_id)
@@ -497,8 +424,7 @@ def fire_breath(cmd: CastSpellBattle) -> Generator[list, None, None]:
     yield from efx_screen_flash(cmd.display_info, px.COLOR_RED, 2)
     # 効果関数／効果処理
     yield from attack_spell_area(cmd)
-    # # 追加効果
-    # yield [""]
+    # 追加効果
     return
 
 
@@ -534,8 +460,8 @@ def ice_breath(cmd: CastSpellBattle) -> Generator[list, None, None]:
     yield from efx_screen_flash(cmd.display_info, px.COLOR_WHITE, 2)
     # 効果関数／効果処理
     yield from attack_spell_area(cmd)
-    # # 追加効果
-    # yield [""]
+    # 追加効果
+
     return
 
 
@@ -576,8 +502,8 @@ def bolt_breath(cmd: CastSpellBattle) -> Generator[list, None, None]:
     yield from efx_screen_flash(cmd.display_info, px.COLOR_YELLOW, 2)
     # 効果関数／効果処理
     yield from attack_spell_area(cmd)
-    # # 追加効果
-    # yield [""]
+    # 追加効果
+
     return
 
 
@@ -684,8 +610,8 @@ def hard_attack(cmd: CastSpellBattle) -> Generator[list, None, None]:
     _, damage = calc_pyhisics_damage(cmd.ctx.actor, target, WeaponType.CHOP)
     yield from efx_physical_attack(cmd.display_info, target, WeaponType.CHOP)  # type: ignore
     yield from cmd.apply_damage(cmd.local_target, int(damage * cmd.skill_def.effect_value))
-    # # 追加効果
-    # yield [""]
+    # 追加効果
+
     return
 
 
@@ -760,6 +686,6 @@ def auto_recover(cmd: CastSpellBattle) -> Generator[list, None, None]:
     yield from efx_screen_flash(cmd.display_info, px.COLOR_LIME, 2)
     # 効果関数／効果処理
     yield from recover_spell(cmd, cmd.ctx.actor, cmd.skill_def, cmd.ctx.actor)  # type: ignore
-    # # 追加効果
-    # yield [""]
+    # 追加効果
+
     return

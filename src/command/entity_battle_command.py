@@ -142,10 +142,6 @@ class Attack(CommandBaseBattle):
             judge = hit - dodge
             judges.append(judge)
             logger.debug(f"actor={actor.param.name},hit={hit}, dodge={dodge}")
-            # if judge <= 0:
-            #     yield [SeqSubCmd.SE_INSTANT, SoundID.ATTACK_MISS]
-            #     yield ["だけど、攻撃は かすりもしなかった・・・"]
-            #     return  # ここで終了
             if judge <= 0:
                 continue
 
@@ -153,7 +149,6 @@ class Attack(CommandBaseBattle):
             crit_rate = actor.get_critical_rate(judge)
             dice, raw_damage = actor.damageroll_melee()
             dices += dice
-            # yield from efx_diceroll(self.display_info, dice)  # type: ignore
             source_damage = max(
                 0, (raw_damage * crit_rate) - self.local_target.suppress_damage_melee()
             )
@@ -166,7 +161,6 @@ class Attack(CommandBaseBattle):
             yield ["だけど、攻撃は かすりもしなかった・・・"]
             return  # ここで終了
 
-        # if damage <= 0:
         if damages <= 0:
             yield [SeqSubCmd.SE_INSTANT, SoundID.ATTACK_MISS]
             yield [f"{self.local_target.param.name}の かたい防御に はばまれた"]

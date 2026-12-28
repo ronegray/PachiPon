@@ -264,7 +264,6 @@ class SceneBattle(BaseScene):
         else:
             cmds = btl_cmd.EnemySpecial
 
-        # return btl_cmd.CastSpellBattle(
         return cmds(ctx, self.message_window, sel_cmd_dict={"skillinfo": skill_def})
 
     def generate_enemy_commands(self):
