@@ -5,11 +5,13 @@
 import sys
 from typing import Generator, Callable
 from dataclasses import dataclass, field
+import pyxel as px
 from const import SoundID
 from helper import upper_int, diceroll
 import service_locater as di
 from command.command_base import SeqSubCmd, CommandBaseAction
 from item.item_protocol import ItemDef
+from .effect_command import efx_screen_flash
 
 
 @dataclass
@@ -42,7 +44,19 @@ def use_item(pkg: item_info_package) -> Generator[list, None, None]:
     if pkg.after_effects:
         for efx in pkg.after_effects:
             yield from efx()
+
+    # キー待ち
+    yield from pkg.command.wait_finish()
+
     return
+
+
+def _efx_item(cmd: CommandBaseAction, *option_sound: SoundID) -> Generator[list, None, None]:
+    """use_item配下の関数から効果をコールする時"""
+    yield [SeqSubCmd.SE_INSTANT, SoundID.USEITEM]
+    yield from efx_screen_flash(cmd.display_info, px.COLOR_WHITE)
+    if option_sound:
+        yield [SeqSubCmd.SE_SUSTAIN, option_sound]
 
 
 def potion_hp(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -62,7 +76,8 @@ def potion_hp(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # 回復量計算
     real_heal = cmd.local_target.increase_hp(healing)
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.RECOVER]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.RECOVER]
+    yield from _efx_item(cmd, SoundID.RECOVER)
     yield [f"{cmd.local_target.param.name}は {upper_int(real_heal)} のＨＰが　回復した"]
 
 
@@ -86,7 +101,8 @@ def potion_mp(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # run_effectに相当：メッセージ表示後にダメージ適用
     real_heal = cmd.local_target.increase_mp(healing)
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.RECOVER]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.RECOVER]
+    yield from _efx_item(cmd, SoundID.RECOVER)
     yield [f"{cmd.local_target.param.name}は {upper_int(real_heal)} のＭＰが　回復した"]
 
 
@@ -98,15 +114,16 @@ def torchlight(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     yield [
         "パーティはダンジョン探索が可能になった",
         "ダンジョンのイベントポイントでイベント実行できます",
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()
 
 
 def unlock_key(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -117,15 +134,16 @@ def unlock_key(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     yield [
         "パーティは鍵開錠の準備を済ませた",
         "ダンジョンのイベントポイントでイベント実行できます",
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()
 
 
 def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -133,7 +151,8 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id)  # type: ignore
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     if cmd.ctx.situation == "battle":
         yield ["ドロン！戦闘から離脱した！"]
         return
@@ -144,8 +163,8 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
             f"一度エンカウントすると{cmd.item_def.name}の効果は消失します",  # type: ignore
         ]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()
 
 
 def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -156,15 +175,16 @@ def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value))  # type: ignore
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     yield [
         "次に発生するランダムイベントの候補から",
         f"{upper_int(int(cmd.item_def.effect_value))}個のマイナス選択肢を除外します",  # type: ignore
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()
 
 
 def dice_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -175,15 +195,16 @@ def dice_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
 
     # PT単位効果付与
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value))  # type: ignore
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     yield [
         "次に行うダイスロール時に、一度だけ",
         f"ダイスを{upper_int(int(cmd.item_def.effect_value))}個追加します",  # type: ignore
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()
 
 
 def food_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
@@ -195,8 +216,9 @@ def food_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
     # PT単位効果付与
     val = int(cmd.item_def.effect_value)  # type: ignore
     di.ref.pt.earn_foods(val)
-    yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    # yield [SeqSubCmd.SE_SUSTAIN, SoundID.USEITEM]
+    yield from _efx_item(cmd)
     yield [f"食糧が{val}増えた！"]
 
-    # キー待ち
-    yield from cmd.wait_finish()
+    # # キー待ち
+    # yield from cmd.wait_finish()

@@ -9,7 +9,7 @@ import logging
 from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
 from scene.scene_base import BaseScene
-from scene.scene_battle import SceneBattle  # , SceneFixedBattle
+from scene.scene_battle import SceneBattle
 from command.command_base import CommandPackage
 from menu.menu_battle import MenuBattle
 

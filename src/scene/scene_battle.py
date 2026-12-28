@@ -14,8 +14,6 @@ from gameutils.lib.window.window_base import Window
 from const import ENEMY_ID_BASE
 import service_locater as di
 from helper import diceroll
-
-# from field_map import Route
 from entity.base_sprite import BaseSprite
 from entity.character import Character
 from entity.enemy import Enemy

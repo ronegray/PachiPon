@@ -2,7 +2,7 @@
 入力ライブラリ用インタフェース定義
 """
 
-from typing import Literal, get_args, Protocol  # , Callable
+from typing import Literal, get_args, Protocol
 
 
 # 型指定

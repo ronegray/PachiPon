@@ -1,0 +1,5826 @@
+{
+    "points": [
+        {
+            "id": "p01",
+            "point_type": "CAPITAL_CITY",
+            "name": "Southern City",
+            "event_key": "BIGBAD",
+            "x": 516,
+            "y": 638
+        },
+        {
+            "id": "p02",
+            "point_type": "THOROUGHFARE",
+            "name": "west gate",
+            "event_key": "battle",
+            "x": 494,
+            "y": 617
+        },
+        {
+            "id": "p03",
+            "point_type": "THOROUGHFARE",
+            "name": "lost way",
+            "event_key": "dec_mp",
+            "x": 468,
+            "y": 601
+        },
+        {
+            "id": "p04",
+            "point_type": "THOROUGHFARE",
+            "name": "quest",
+            "event_key": "dec_gp",
+            "x": 498,
+            "y": 578
+        },
+        {
+            "id": "p05",
+            "point_type": "THOROUGHFARE",
+            "name": "4",
+            "event_key": "dec_fd",
+            "x": 457,
+            "y": 576
+        },
+        {
+            "id": "p06",
+            "point_type": "TEMPLE",
+            "name": "6",
+            "event_key": "flg1_a",
+            "x": 498,
+            "y": 516
+        },
+        {
+            "id": "p07",
+            "point_type": "THOROUGHFARE",
+            "name": "7",
+            "event_key": "dec_hp",
+            "x": 542,
+            "y": 587
+        },
+        {
+            "id": "p09",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "flg1_b",
+            "x": 417,
+            "y": 583
+        },
+        {
+            "id": "p08",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "battle",
+            "x": 451,
+            "y": 528
+        },
+        {
+            "id": "p10",
+            "point_type": "LAKE",
+            "name": "10",
+            "event_key": "n_fhm",
+            "x": 548,
+            "y": 548
+        },
+        {
+            "id": "p11",
+            "point_type": "VILLAGE",
+            "name": "11",
+            "event_key": "dec_mp",
+            "x": 596,
+            "y": 593
+        },
+        {
+            "id": "p12",
+            "point_type": "THOROUGHFARE",
+            "name": "12",
+            "event_key": "dec_hp",
+            "x": 560,
+            "y": 640
+        },
+        {
+            "id": "p16",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "nb_fhm3",
+            "x": 433,
+            "y": 621
+        },
+        {
+            "id": "p14",
+            "point_type": "THOROUGHFARE",
+            "name": "14",
+            "event_key": "dec_mp",
+            "x": 346,
+            "y": 582
+        },
+        {
+            "id": "p15",
+            "point_type": "REST_AREA",
+            "name": "15",
+            "event_key": "nb_fma",
+            "x": 404,
+            "y": 538
+        },
+        {
+            "id": "p13",
+            "point_type": "LAKE",
+            "name": "16",
+            "event_key": "getpot",
+            "x": 457,
+            "y": 471
+        },
+        {
+            "id": "p17",
+            "point_type": "REST_AREA",
+            "name": "17",
+            "event_key": "dec_fd",
+            "x": 629,
+            "y": 586
+        },
+        {
+            "id": "p23",
+            "point_type": "DUNGEON",
+            "name": "18",
+            "event_key": "flg1_c",
+            "x": 629,
+            "y": 553
+        },
+        {
+            "id": "p18",
+            "point_type": "FRONTIER",
+            "name": "19",
+            "event_key": "np_pgh",
+            "x": 607,
+            "y": 637
+        },
+        {
+            "id": "p25",
+            "point_type": "TOWN",
+            "name": "20",
+            "event_key": "nb_fhm4",
+            "x": 589,
+            "y": 674
+        },
+        {
+            "id": "p22",
+            "point_type": "MOUNTAIN",
+            "name": "21",
+            "event_key": "n_phm",
+            "x": 377,
+            "y": 640
+        },
+        {
+            "id": "p20",
+            "point_type": "THOROUGHFARE",
+            "name": "22",
+            "event_key": "dec_hp",
+            "x": 330,
+            "y": 614
+        },
+        {
+            "id": "p19",
+            "point_type": "FRONTIER",
+            "name": "23",
+            "event_key": "nb_afp",
+            "x": 300,
+            "y": 544
+        },
+        {
+            "id": "p21",
+            "point_type": "MOUNTAIN",
+            "name": "24",
+            "event_key": "nb_fma",
+            "x": 400,
+            "y": 488
+        },
+        {
+            "id": "p31",
+            "point_type": "LAKE",
+            "name": "25",
+            "event_key": "nb_fhm2",
+            "x": 593,
+            "y": 542
+        },
+        {
+            "id": "p32",
+            "point_type": "MOUNTAIN",
+            "name": "26",
+            "event_key": "nb_pgm",
+            "x": 659,
+            "y": 544
+        },
+        {
+            "id": "p24",
+            "point_type": "FOREST",
+            "name": "27",
+            "event_key": "nb_gha",
+            "x": 644,
+            "y": 615
+        },
+        {
+            "id": "p33",
+            "point_type": "FRONTIER",
+            "name": "28",
+            "event_key": "nb_gha",
+            "x": 638,
+            "y": 686
+        },
+        {
+            "id": "p29",
+            "point_type": "RUINS",
+            "name": "29",
+            "event_key": "getarm",
+            "x": 320,
+            "y": 686
+        },
+        {
+            "id": "p28",
+            "point_type": "THOROUGHFARE",
+            "name": "30",
+            "event_key": "dec_fd",
+            "x": 245,
+            "y": 590
+        },
+        {
+            "id": "p27",
+            "point_type": "FRONTIER",
+            "name": "31",
+            "event_key": "nb_fhm1",
+            "x": 257,
+            "y": 546
+        },
+        {
+            "id": "p26",
+            "point_type": "FRONTIER",
+            "name": "32",
+            "event_key": "nb_fgh",
+            "x": 295,
+            "y": 499
+        },
+        {
+            "id": "p30",
+            "point_type": "MOUNTAIN",
+            "name": "33",
+            "event_key": "nb_pgm",
+            "x": 396,
+            "y": 448
+        },
+        {
+            "id": "p41",
+            "point_type": "FOREST",
+            "name": "34",
+            "event_key": "nb_pfm",
+            "x": 675,
+            "y": 692
+        },
+        {
+            "id": "p42",
+            "point_type": "THOROUGHFARE",
+            "name": "35",
+            "event_key": "dec_hp",
+            "x": 649,
+            "y": 731
+        },
+        {
+            "id": "p38",
+            "point_type": "VILLAGE",
+            "name": "36",
+            "event_key": "nb_pfm",
+            "x": 332,
+            "y": 720
+        },
+        {
+            "id": "p37",
+            "point_type": "LAKE",
+            "name": "37",
+            "event_key": "nb_fhm2",
+            "x": 234,
+            "y": 625
+        },
+        {
+            "id": "p36",
+            "point_type": "TOWN",
+            "name": "38",
+            "event_key": "nb_fhm1",
+            "x": 177,
+            "y": 552
+        },
+        {
+            "id": "p35",
+            "point_type": "FRONTIER",
+            "name": "39",
+            "event_key": "nb_fgh",
+            "x": 229,
+            "y": 509
+        },
+        {
+            "id": "p34",
+            "point_type": "RUINS",
+            "name": "40",
+            "event_key": "getarm",
+            "x": 285,
+            "y": 429
+        },
+        {
+            "id": "p39",
+            "point_type": "FRONTIER",
+            "name": "41",
+            "event_key": "np_fhm2",
+            "x": 409,
+            "y": 405
+        },
+        {
+            "id": "p40",
+            "point_type": "DUNGEON",
+            "name": "42",
+            "event_key": "nb_pgm",
+            "x": 665,
+            "y": 492
+        },
+        {
+            "id": "p50",
+            "point_type": "VILLAGE",
+            "name": "43",
+            "event_key": "dec_mp",
+            "x": 703,
+            "y": 645
+        },
+        {
+            "id": "p51",
+            "point_type": "FOREST",
+            "name": "44",
+            "event_key": "np_fhm",
+            "x": 732,
+            "y": 703
+        },
+        {
+            "id": "p52",
+            "point_type": "TOWN",
+            "name": "45",
+            "event_key": "nb_pha",
+            "x": 728,
+            "y": 753
+        },
+        {
+            "id": "p53",
+            "point_type": "FRONTIER",
+            "name": "46",
+            "event_key": "inc_gp",
+            "x": 599,
+            "y": 758
+        },
+        {
+            "id": "p47",
+            "point_type": "TEMPLE",
+            "name": "47",
+            "event_key": "getpot",
+            "x": 304,
+            "y": 763
+        },
+        {
+            "id": "p46",
+            "point_type": "FRONTIER",
+            "name": "48",
+            "event_key": "nb_fma",
+            "x": 252,
+            "y": 671
+        },
+        {
+            "id": "p57",
+            "point_type": "LAKE",
+            "name": "49",
+            "event_key": "getpot",
+            "x": 171,
+            "y": 627
+        },
+        {
+            "id": "p44",
+            "point_type": "THOROUGHFARE",
+            "name": "50",
+            "event_key": "dec_hp",
+            "x": 159,
+            "y": 500
+        },
+        {
+            "id": "p43",
+            "point_type": "FRONTIER",
+            "name": "51",
+            "event_key": "na_ph",
+            "x": 223,
+            "y": 464
+        },
+        {
+            "id": "p48",
+            "point_type": "VILLAGE",
+            "name": "52",
+            "event_key": "dec_mp",
+            "x": 428,
+            "y": 339
+        },
+        {
+            "id": "p49",
+            "point_type": "FRONTIER",
+            "name": "53",
+            "event_key": "na_gp",
+            "x": 481,
+            "y": 416
+        },
+        {
+            "id": "p66",
+            "point_type": "REST_AREA",
+            "name": "54",
+            "event_key": "dec_gp",
+            "x": 709,
+            "y": 593
+        },
+        {
+            "id": "p67",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "n_fhm",
+            "x": 754,
+            "y": 642
+        },
+        {
+            "id": "p68",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 774,
+            "y": 685
+        },
+        {
+            "id": "p69",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 807,
+            "y": 769
+        },
+        {
+            "id": "p70",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 619,
+            "y": 811
+        },
+        {
+            "id": "p59",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "flg1_b",
+            "x": 371,
+            "y": 791
+        },
+        {
+            "id": "p60",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "np_fhm",
+            "x": 271,
+            "y": 826
+        },
+        {
+            "id": "p58",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_pha",
+            "x": 238,
+            "y": 723
+        },
+        {
+            "id": "p45",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 146,
+            "y": 591
+        },
+        {
+            "id": "p56",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "flg2_e",
+            "x": 112,
+            "y": 509
+        },
+        {
+            "id": "p55",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_afp",
+            "x": 172,
+            "y": 444
+        },
+        {
+            "id": "p54",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 259,
+            "y": 403
+        },
+        {
+            "id": "p61",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "np_fhm",
+            "x": 368,
+            "y": 333
+        },
+        {
+            "id": "p62",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_pgm",
+            "x": 437,
+            "y": 285
+        },
+        {
+            "id": "p63",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "nb_gha",
+            "x": 485,
+            "y": 337
+        },
+        {
+            "id": "p65",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 525,
+            "y": 400
+        },
+        {
+            "id": "p78",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 672,
+            "y": 590
+        },
+        {
+            "id": "p79",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "n_phm",
+            "x": 714,
+            "y": 536
+        },
+        {
+            "id": "p80",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "dec_mp",
+            "x": 758,
+            "y": 600
+        },
+        {
+            "id": "p81",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 797,
+            "y": 640
+        },
+        {
+            "id": "p82",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "n_fhm",
+            "x": 810,
+            "y": 712
+        },
+        {
+            "id": "p83",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_fd",
+            "x": 855,
+            "y": 748
+        },
+        {
+            "id": "p84",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 614,
+            "y": 878
+        },
+        {
+            "id": "p72",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "n_fhm",
+            "x": 423,
+            "y": 758
+        },
+        {
+            "id": "p73",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 392,
+            "y": 812
+        },
+        {
+            "id": "p74",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "getpot",
+            "x": 203,
+            "y": 845
+        },
+        {
+            "id": "p71",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 257,
+            "y": 355
+        },
+        {
+            "id": "p75",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "getarm",
+            "x": 329,
+            "y": 343
+        },
+        {
+            "id": "p76",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 483,
+            "y": 277
+        },
+        {
+            "id": "p77",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 531,
+            "y": 326
+        },
+        {
+            "id": "p90",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_pgm",
+            "x": 704,
+            "y": 457
+        },
+        {
+            "id": "p91",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_hp",
+            "x": 757,
+            "y": 506
+        },
+        {
+            "id": "p92",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "getarm",
+            "x": 805,
+            "y": 600
+        },
+        {
+            "id": "p95",
+            "point_type": "TOWN",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 883,
+            "y": 712
+        },
+        {
+            "id": "p98",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "getpot",
+            "x": 653,
+            "y": 865
+        },
+        {
+            "id": "p99",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "getarm",
+            "x": 598,
+            "y": 917
+        },
+        {
+            "id": "p97",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "BOSSMI",
+            "x": 570,
+            "y": 857
+        },
+        {
+            "id": "p88",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "getarm",
+            "x": 452,
+            "y": 772
+        },
+        {
+            "id": "p87",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "getpot",
+            "x": 488,
+            "y": 722
+        },
+        {
+            "id": "p89",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 180,
+            "y": 893
+        },
+        {
+            "id": "p85",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "n_phm",
+            "x": 197,
+            "y": 345
+        },
+        {
+            "id": "p86",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 279,
+            "y": 304
+        },
+        {
+            "id": "p103",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 677,
+            "y": 414
+        },
+        {
+            "id": "p104",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "battle",
+            "x": 749,
+            "y": 469
+        },
+        {
+            "id": "p106",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_hp",
+            "x": 864,
+            "y": 564
+        },
+        {
+            "id": "p109",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 937,
+            "y": 713
+        },
+        {
+            "id": "p102",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 121,
+            "y": 886
+        },
+        {
+            "id": "p101",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "getpot",
+            "x": 324,
+            "y": 289
+        },
+        {
+            "id": "p114",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "np_fhm2",
+            "x": 630,
+            "y": 413
+        },
+        {
+            "id": "p115",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 665,
+            "y": 366
+        },
+        {
+            "id": "p116",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_hp",
+            "x": 736,
+            "y": 412
+        },
+        {
+            "id": "p117",
+            "point_type": "REST_AREA",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 814,
+            "y": 484
+        },
+        {
+            "id": "p119",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_mp",
+            "x": 925,
+            "y": 547
+        },
+        {
+            "id": "p108",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 913,
+            "y": 666
+        },
+        {
+            "id": "p120",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "battle",
+            "x": 932,
+            "y": 632
+        },
+        {
+            "id": "p121",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "inc_gp",
+            "x": 928,
+            "y": 757
+        },
+        {
+            "id": "p96",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "battle",
+            "x": 876,
+            "y": 766
+        },
+        {
+            "id": "p134",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "flg2_d",
+            "x": 865,
+            "y": 797
+        },
+        {
+            "id": "p112",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "BOSSCE",
+            "x": 191,
+            "y": 803
+        },
+        {
+            "id": "p113",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 61,
+            "y": 895
+        },
+        {
+            "id": "p100",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "flg1_a",
+            "x": 205,
+            "y": 388
+        },
+        {
+            "id": "p111",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 308,
+            "y": 369
+        },
+        {
+            "id": "p122",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "BOSSCR",
+            "x": 335,
+            "y": 411
+        },
+        {
+            "id": "p110",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "getarm",
+            "x": 372,
+            "y": 277
+        },
+        {
+            "id": "p123",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "inc_gp",
+            "x": 592,
+            "y": 429
+        },
+        {
+            "id": "p136",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "flg3_g",
+            "x": 565,
+            "y": 462
+        },
+        {
+            "id": "p93",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 838,
+            "y": 643
+        },
+        {
+            "id": "p107",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 875,
+            "y": 627
+        },
+        {
+            "id": "p94",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "flg2_f",
+            "x": 845,
+            "y": 681
+        },
+        {
+            "id": "p105",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_pgm",
+            "x": 808,
+            "y": 535
+        },
+        {
+            "id": "p132",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "getpot",
+            "x": 924,
+            "y": 583
+        },
+        {
+            "id": "p124",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 628,
+            "y": 363
+        },
+        {
+            "id": "p125",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_mp",
+            "x": 628,
+            "y": 286
+        },
+        {
+            "id": "p127",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_fd",
+            "x": 757,
+            "y": 366
+        },
+        {
+            "id": "p128",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "getarm",
+            "x": 820,
+            "y": 443
+        },
+        {
+            "id": "p118",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_fma",
+            "x": 871,
+            "y": 509
+        },
+        {
+            "id": "p137",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 568,
+            "y": 333
+        },
+        {
+            "id": "p138",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "flg1_b",
+            "x": 664,
+            "y": 269
+        },
+        {
+            "id": "p139",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "np_fhm2",
+            "x": 768,
+            "y": 330
+        },
+        {
+            "id": "p129",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_pgm",
+            "x": 882,
+            "y": 418
+        },
+        {
+            "id": "p131",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 960,
+            "y": 533
+        },
+        {
+            "id": "p145",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_fd",
+            "x": 540,
+            "y": 291
+        },
+        {
+            "id": "p146",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 750,
+            "y": 191
+        },
+        {
+            "id": "p147",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 711,
+            "y": 300
+        },
+        {
+            "id": "p148",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 815,
+            "y": 352
+        },
+        {
+            "id": "p141",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "flg3_h",
+            "x": 897,
+            "y": 345
+        },
+        {
+            "id": "p143",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 964,
+            "y": 476
+        },
+        {
+            "id": "p133",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_gp",
+            "x": 987,
+            "y": 597
+        },
+        {
+            "id": "p64",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 464,
+            "y": 370
+        },
+        {
+            "id": "p153",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "np_pgh",
+            "x": 543,
+            "y": 256
+        },
+        {
+            "id": "p154",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_gp",
+            "x": 709,
+            "y": 266
+        },
+        {
+            "id": "p149",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "np_fhm2",
+            "x": 849,
+            "y": 331
+        },
+        {
+            "id": "p150",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 934,
+            "y": 374
+        },
+        {
+            "id": "p130",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_gha",
+            "x": 914,
+            "y": 502
+        },
+        {
+            "id": "p142",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_pfm",
+            "x": 928,
+            "y": 429
+        },
+        {
+            "id": "p157",
+            "point_type": "CAPITAL_CITY",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 488,
+            "y": 232
+        },
+        {
+            "id": "p158",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "flg1_c",
+            "x": 583,
+            "y": 260
+        },
+        {
+            "id": "p163",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "getpot",
+            "x": 701,
+            "y": 187
+        },
+        {
+            "id": "p159",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 751,
+            "y": 236
+        },
+        {
+            "id": "p155",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 986,
+            "y": 404
+        },
+        {
+            "id": "p152",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "na_ph",
+            "x": 999,
+            "y": 457
+        },
+        {
+            "id": "p151",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "flg2_e",
+            "x": 965,
+            "y": 447
+        },
+        {
+            "id": "p156",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 1051,
+            "y": 472
+        },
+        {
+            "id": "p160",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 1050,
+            "y": 514
+        },
+        {
+            "id": "p166",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "flg1_c",
+            "x": 1072,
+            "y": 566
+        },
+        {
+            "id": "p165",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 1007,
+            "y": 511
+        },
+        {
+            "id": "p171",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "getpot",
+            "x": 1021,
+            "y": 482
+        },
+        {
+            "id": "p172",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "BOSSGR",
+            "x": 990,
+            "y": 544
+        },
+        {
+            "id": "p144",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "flg1_a",
+            "x": 1029,
+            "y": 560
+        },
+        {
+            "id": "p126",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_fgh",
+            "x": 704,
+            "y": 339
+        },
+        {
+            "id": "p140",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "nb_pha",
+            "x": 818,
+            "y": 396
+        },
+        {
+            "id": "p162",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "dec_hp",
+            "x": 420,
+            "y": 255
+        },
+        {
+            "id": "p168",
+            "point_type": "REST_AREA",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 327,
+            "y": 236
+        },
+        {
+            "id": "p161",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_pfm",
+            "x": 448,
+            "y": 179
+        },
+        {
+            "id": "p167",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_fhm1",
+            "x": 427,
+            "y": 126
+        },
+        {
+            "id": "p173",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "inc_gp",
+            "x": 386,
+            "y": 126
+        },
+        {
+            "id": "p174",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "dec_mp",
+            "x": 400,
+            "y": 61
+        },
+        {
+            "id": "p175",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "dec_gp",
+            "x": 228,
+            "y": 233
+        },
+        {
+            "id": "p182",
+            "point_type": "TEMPLE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 202,
+            "y": 274
+        },
+        {
+            "id": "p181",
+            "point_type": "TOWN",
+            "name": "",
+            "event_key": "na_gp",
+            "x": 253,
+            "y": 163
+        },
+        {
+            "id": "p184",
+            "point_type": "DUNGEON",
+            "name": "",
+            "event_key": "getarm",
+            "x": 207,
+            "y": 166
+        },
+        {
+            "id": "p185",
+            "point_type": "MOUNTAIN",
+            "name": "",
+            "event_key": "flg2_d",
+            "x": 177,
+            "y": 211
+        },
+        {
+            "id": "p178",
+            "point_type": "THOROUGHFARE",
+            "name": "",
+            "event_key": "nb_gha",
+            "x": 299,
+            "y": 124
+        },
+        {
+            "id": "p176",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_fhm3",
+            "x": 350,
+            "y": 191
+        },
+        {
+            "id": "p183",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_pgm",
+            "x": 294,
+            "y": 191
+        },
+        {
+            "id": "p169",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "nb_fhm3",
+            "x": 410,
+            "y": 207
+        },
+        {
+            "id": "p180",
+            "point_type": "VILLAGE",
+            "name": "",
+            "event_key": "BIGBAD",
+            "x": 335,
+            "y": 61
+        },
+        {
+            "id": "p179",
+            "point_type": "FRONTIER",
+            "name": "",
+            "event_key": "flg2_f",
+            "x": 376,
+            "y": 95
+        },
+        {
+            "id": "p164",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_fd",
+            "x": 807,
+            "y": 266
+        },
+        {
+            "id": "p170",
+            "point_type": "FOREST",
+            "name": "",
+            "event_key": "inc_mp",
+            "x": 807,
+            "y": 307
+        },
+        {
+            "id": "p177",
+            "point_type": "RUINS",
+            "name": "",
+            "event_key": "BOSSSA",
+            "x": 759,
+            "y": 291
+        },
+        {
+            "id": "p135",
+            "point_type": "LAKE",
+            "name": "",
+            "event_key": "inc_hp",
+            "x": 582,
+            "y": 377
+        }
+    ],
+    "routes": [
+        {
+            "id": "r002",
+            "from": "p02",
+            "to": "p01",
+            "cost": 1,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r001",
+            "from": "p01",
+            "to": "p02",
+            "cost": 1,
+            "threat": 0,
+            "direction": "left",
+            "label": "1,2",
+            "locked": false
+        },
+        {
+            "id": "r003",
+            "from": "p02",
+            "to": "p03",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r004",
+            "from": "p03",
+            "to": "p02",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r005",
+            "from": "p02",
+            "to": "p04",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r006",
+            "from": "p04",
+            "to": "p02",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r007",
+            "from": "p04",
+            "to": "p05",
+            "cost": 2,
+            "threat": 1,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r008",
+            "from": "p05",
+            "to": "p04",
+            "cost": 2,
+            "threat": 1,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r009",
+            "from": "p04",
+            "to": "p06",
+            "cost": 3,
+            "threat": 1,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r010",
+            "from": "p06",
+            "to": "p04",
+            "cost": 3,
+            "threat": 1,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r011",
+            "from": "p04",
+            "to": "p07",
+            "cost": 2,
+            "threat": 1,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r012",
+            "from": "p07",
+            "to": "p04",
+            "cost": 2,
+            "threat": 1,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r013",
+            "from": "p05",
+            "to": "p09",
+            "cost": 2,
+            "threat": 1,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r014",
+            "from": "p09",
+            "to": "p05",
+            "cost": 2,
+            "threat": 1,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r015",
+            "from": "p05",
+            "to": "p08",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r016",
+            "from": "p08",
+            "to": "p05",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r017",
+            "from": "p07",
+            "to": "p10",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r018",
+            "from": "p10",
+            "to": "p07",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r019",
+            "from": "p07",
+            "to": "p11",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r020",
+            "from": "p11",
+            "to": "p07",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r021",
+            "from": "p07",
+            "to": "p12",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r022",
+            "from": "p12",
+            "to": "p07",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r023",
+            "from": "p09",
+            "to": "p16",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r024",
+            "from": "p16",
+            "to": "p09",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r025",
+            "from": "p09",
+            "to": "p14",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r026",
+            "from": "p14",
+            "to": "p09",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r027",
+            "from": "p09",
+            "to": "p15",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r028",
+            "from": "p15",
+            "to": "p09",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r029",
+            "from": "p13",
+            "to": "p08",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r030",
+            "from": "p08",
+            "to": "p13",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r031",
+            "from": "p11",
+            "to": "p17",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r032",
+            "from": "p17",
+            "to": "p11",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r033",
+            "from": "p17",
+            "to": "p23",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r034",
+            "from": "p23",
+            "to": "p17",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r035",
+            "from": "p11",
+            "to": "p18",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r036",
+            "from": "p18",
+            "to": "p11",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r037",
+            "from": "p12",
+            "to": "p18",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r038",
+            "from": "p18",
+            "to": "p12",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r039",
+            "from": "p18",
+            "to": "p25",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r040",
+            "from": "p25",
+            "to": "p18",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r041",
+            "from": "p16",
+            "to": "p22",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r042",
+            "from": "p22",
+            "to": "p16",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r043",
+            "from": "p14",
+            "to": "p20",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r044",
+            "from": "p20",
+            "to": "p14",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r045",
+            "from": "p14",
+            "to": "p19",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r046",
+            "from": "p19",
+            "to": "p14",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r047",
+            "from": "p15",
+            "to": "p21",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r048",
+            "from": "p21",
+            "to": "p15",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r049",
+            "from": "p31",
+            "to": "p23",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r050",
+            "from": "p23",
+            "to": "p31",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r051",
+            "from": "p23",
+            "to": "p32",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r052",
+            "from": "p32",
+            "to": "p23",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r053",
+            "from": "p18",
+            "to": "p24",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r054",
+            "from": "p24",
+            "to": "p18",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r055",
+            "from": "p25",
+            "to": "p33",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r056",
+            "from": "p33",
+            "to": "p25",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r057",
+            "from": "p20",
+            "to": "p29",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r058",
+            "from": "p29",
+            "to": "p20",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r059",
+            "from": "p28",
+            "to": "p20",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r060",
+            "from": "p20",
+            "to": "p28",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r061",
+            "from": "p19",
+            "to": "p27",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r062",
+            "from": "p27",
+            "to": "p19",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r063",
+            "from": "p19",
+            "to": "p26",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r064",
+            "from": "p26",
+            "to": "p19",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r065",
+            "from": "p30",
+            "to": "p21",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r066",
+            "from": "p21",
+            "to": "p30",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r067",
+            "from": "p32",
+            "to": "p24",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r068",
+            "from": "p24",
+            "to": "p32",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r069",
+            "from": "p24",
+            "to": "p33",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r070",
+            "from": "p33",
+            "to": "p24",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r071",
+            "from": "p33",
+            "to": "p41",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r072",
+            "from": "p41",
+            "to": "p33",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r073",
+            "from": "p33",
+            "to": "p42",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r074",
+            "from": "p42",
+            "to": "p33",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r075",
+            "from": "p29",
+            "to": "p38",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r076",
+            "from": "p38",
+            "to": "p29",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r077",
+            "from": "p28",
+            "to": "p37",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r078",
+            "from": "p37",
+            "to": "p28",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r079",
+            "from": "p36",
+            "to": "p28",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r080",
+            "from": "p28",
+            "to": "p36",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r081",
+            "from": "p28",
+            "to": "p27",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r082",
+            "from": "p27",
+            "to": "p28",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r083",
+            "from": "p27",
+            "to": "p35",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r084",
+            "from": "p35",
+            "to": "p27",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r085",
+            "from": "p26",
+            "to": "p34",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r086",
+            "from": "p34",
+            "to": "p26",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r087",
+            "from": "p30",
+            "to": "p39",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r088",
+            "from": "p39",
+            "to": "p30",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r089",
+            "from": "p32",
+            "to": "p40",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r090",
+            "from": "p40",
+            "to": "p32",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r091",
+            "from": "p41",
+            "to": "p50",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r092",
+            "from": "p50",
+            "to": "p41",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r093",
+            "from": "p41",
+            "to": "p51",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r094",
+            "from": "p51",
+            "to": "p41",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r095",
+            "from": "p42",
+            "to": "p52",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r096",
+            "from": "p52",
+            "to": "p42",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r097",
+            "from": "p42",
+            "to": "p53",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r098",
+            "from": "p53",
+            "to": "p42",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r099",
+            "from": "p38",
+            "to": "p47",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r100",
+            "from": "p47",
+            "to": "p38",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r101",
+            "from": "p37",
+            "to": "p46",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r102",
+            "from": "p46",
+            "to": "p37",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r105",
+            "from": "p44",
+            "to": "p36",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r106",
+            "from": "p36",
+            "to": "p44",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r107",
+            "from": "p43",
+            "to": "p35",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r108",
+            "from": "p35",
+            "to": "p43",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r109",
+            "from": "p35",
+            "to": "p44",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r110",
+            "from": "p44",
+            "to": "p35",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r111",
+            "from": "p35",
+            "to": "p26",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r112",
+            "from": "p26",
+            "to": "p35",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r113",
+            "from": "p48",
+            "to": "p39",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r114",
+            "from": "p39",
+            "to": "p48",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r115",
+            "from": "p39",
+            "to": "p49",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r116",
+            "from": "p49",
+            "to": "p39",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r117",
+            "from": "p50",
+            "to": "p66",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r118",
+            "from": "p66",
+            "to": "p50",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r119",
+            "from": "p50",
+            "to": "p67",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r120",
+            "from": "p67",
+            "to": "p50",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r121",
+            "from": "p51",
+            "to": "p67",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r122",
+            "from": "p67",
+            "to": "p51",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r123",
+            "from": "p51",
+            "to": "p52",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r124",
+            "from": "p52",
+            "to": "p51",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r125",
+            "from": "p51",
+            "to": "p68",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r126",
+            "from": "p68",
+            "to": "p51",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r127",
+            "from": "p52",
+            "to": "p69",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r128",
+            "from": "p69",
+            "to": "p52",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r129",
+            "from": "p53",
+            "to": "p70",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r130",
+            "from": "p70",
+            "to": "p53",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r131",
+            "from": "p47",
+            "to": "p59",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r132",
+            "from": "p59",
+            "to": "p47",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r133",
+            "from": "p47",
+            "to": "p60",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r134",
+            "from": "p60",
+            "to": "p47",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r135",
+            "from": "p47",
+            "to": "p58",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r136",
+            "from": "p58",
+            "to": "p47",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r137",
+            "from": "p57",
+            "to": "p45",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r138",
+            "from": "p45",
+            "to": "p57",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r139",
+            "from": "p36",
+            "to": "p45",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r140",
+            "from": "p45",
+            "to": "p36",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r141",
+            "from": "p44",
+            "to": "p56",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r142",
+            "from": "p56",
+            "to": "p44",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r143",
+            "from": "p44",
+            "to": "p55",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r144",
+            "from": "p55",
+            "to": "p44",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r145",
+            "from": "p55",
+            "to": "p43",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r146",
+            "from": "p43",
+            "to": "p55",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r147",
+            "from": "p43",
+            "to": "p54",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r148",
+            "from": "p54",
+            "to": "p43",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r149",
+            "from": "p48",
+            "to": "p61",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r150",
+            "from": "p61",
+            "to": "p48",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r151",
+            "from": "p48",
+            "to": "p62",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r152",
+            "from": "p62",
+            "to": "p48",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r153",
+            "from": "p48",
+            "to": "p63",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r154",
+            "from": "p63",
+            "to": "p48",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r155",
+            "from": "p49",
+            "to": "p65",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r156",
+            "from": "p65",
+            "to": "p49",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r157",
+            "from": "p66",
+            "to": "p78",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r158",
+            "from": "p78",
+            "to": "p66",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r159",
+            "from": "p66",
+            "to": "p79",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r160",
+            "from": "p79",
+            "to": "p66",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r161",
+            "from": "p66",
+            "to": "p80",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r162",
+            "from": "p80",
+            "to": "p66",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r163",
+            "from": "p67",
+            "to": "p81",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r164",
+            "from": "p81",
+            "to": "p67",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r165",
+            "from": "p68",
+            "to": "p81",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r166",
+            "from": "p81",
+            "to": "p68",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r167",
+            "from": "p68",
+            "to": "p82",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r168",
+            "from": "p82",
+            "to": "p68",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r169",
+            "from": "p69",
+            "to": "p82",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r170",
+            "from": "p82",
+            "to": "p69",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r171",
+            "from": "p69",
+            "to": "p83",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r172",
+            "from": "p83",
+            "to": "p69",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r173",
+            "from": "p70",
+            "to": "p84",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r174",
+            "from": "p84",
+            "to": "p70",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r175",
+            "from": "p59",
+            "to": "p72",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r176",
+            "from": "p72",
+            "to": "p59",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r177",
+            "from": "p59",
+            "to": "p73",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r178",
+            "from": "p73",
+            "to": "p59",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r179",
+            "from": "p60",
+            "to": "p74",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r180",
+            "from": "p74",
+            "to": "p60",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r181",
+            "from": "p71",
+            "to": "p54",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r182",
+            "from": "p54",
+            "to": "p71",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r183",
+            "from": "p61",
+            "to": "p75",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r184",
+            "from": "p75",
+            "to": "p61",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r185",
+            "from": "p62",
+            "to": "p76",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r186",
+            "from": "p76",
+            "to": "p62",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r187",
+            "from": "p63",
+            "to": "p76",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r188",
+            "from": "p76",
+            "to": "p63",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r189",
+            "from": "p63",
+            "to": "p77",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r190",
+            "from": "p77",
+            "to": "p63",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r191",
+            "from": "p79",
+            "to": "p90",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r192",
+            "from": "p90",
+            "to": "p79",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r193",
+            "from": "p80",
+            "to": "p91",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r194",
+            "from": "p91",
+            "to": "p80",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r195",
+            "from": "p79",
+            "to": "p91",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r196",
+            "from": "p91",
+            "to": "p79",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r197",
+            "from": "p80",
+            "to": "p92",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r198",
+            "from": "p92",
+            "to": "p80",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r199",
+            "from": "p81",
+            "to": "p92",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r200",
+            "from": "p92",
+            "to": "p81",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r201",
+            "from": "p83",
+            "to": "p95",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r202",
+            "from": "p95",
+            "to": "p83",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r205",
+            "from": "p84",
+            "to": "p98",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r206",
+            "from": "p98",
+            "to": "p84",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r207",
+            "from": "p84",
+            "to": "p99",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r208",
+            "from": "p99",
+            "to": "p84",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r209",
+            "from": "p84",
+            "to": "p97",
+            "cost": 3,
+            "threat": 20,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r210",
+            "from": "p97",
+            "to": "p84",
+            "cost": 3,
+            "threat": 20,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r211",
+            "from": "p73",
+            "to": "p88",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r212",
+            "from": "p88",
+            "to": "p73",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r213",
+            "from": "p72",
+            "to": "p87",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r214",
+            "from": "p87",
+            "to": "p72",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r215",
+            "from": "p74",
+            "to": "p89",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r216",
+            "from": "p89",
+            "to": "p74",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r217",
+            "from": "p71",
+            "to": "p85",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r218",
+            "from": "p85",
+            "to": "p71",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r219",
+            "from": "p71",
+            "to": "p86",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r220",
+            "from": "p86",
+            "to": "p71",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r221",
+            "from": "p90",
+            "to": "p103",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r222",
+            "from": "p103",
+            "to": "p90",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r223",
+            "from": "p91",
+            "to": "p104",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r224",
+            "from": "p104",
+            "to": "p91",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r225",
+            "from": "p92",
+            "to": "p106",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r226",
+            "from": "p106",
+            "to": "p92",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r104",
+            "from": "p95",
+            "to": "p109",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r103",
+            "from": "p109",
+            "to": "p95",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r227",
+            "from": "p89",
+            "to": "p102",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r228",
+            "from": "p102",
+            "to": "p89",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r229",
+            "from": "p86",
+            "to": "p101",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r230",
+            "from": "p101",
+            "to": "p86",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r231",
+            "from": "p103",
+            "to": "p114",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r232",
+            "from": "p114",
+            "to": "p103",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r233",
+            "from": "p103",
+            "to": "p115",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r234",
+            "from": "p115",
+            "to": "p103",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r235",
+            "from": "p103",
+            "to": "p116",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r236",
+            "from": "p116",
+            "to": "p103",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r237",
+            "from": "p104",
+            "to": "p117",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r238",
+            "from": "p117",
+            "to": "p104",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r239",
+            "from": "p104",
+            "to": "p116",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r240",
+            "from": "p116",
+            "to": "p104",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r241",
+            "from": "p104",
+            "to": "p90",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r242",
+            "from": "p90",
+            "to": "p104",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r243",
+            "from": "p106",
+            "to": "p119",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r244",
+            "from": "p119",
+            "to": "p106",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r245",
+            "from": "p95",
+            "to": "p108",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r246",
+            "from": "p108",
+            "to": "p95",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r247",
+            "from": "p108",
+            "to": "p120",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r248",
+            "from": "p120",
+            "to": "p108",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r249",
+            "from": "p109",
+            "to": "p121",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r250",
+            "from": "p121",
+            "to": "p109",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r251",
+            "from": "p83",
+            "to": "p96",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r252",
+            "from": "p96",
+            "to": "p83",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r253",
+            "from": "p121",
+            "to": "p134",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r254",
+            "from": "p134",
+            "to": "p121",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r255",
+            "from": "p102",
+            "to": "p112",
+            "cost": 5,
+            "threat": 20,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r256",
+            "from": "p112",
+            "to": "p102",
+            "cost": 5,
+            "threat": 20,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r257",
+            "from": "p102",
+            "to": "p113",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r258",
+            "from": "p113",
+            "to": "p102",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r259",
+            "from": "p85",
+            "to": "p100",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r260",
+            "from": "p100",
+            "to": "p85",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r261",
+            "from": "p101",
+            "to": "p111",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r262",
+            "from": "p111",
+            "to": "p101",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r263",
+            "from": "p111",
+            "to": "p122",
+            "cost": 3,
+            "threat": 20,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r264",
+            "from": "p122",
+            "to": "p111",
+            "cost": 3,
+            "threat": 20,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r265",
+            "from": "p101",
+            "to": "p110",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r266",
+            "from": "p110",
+            "to": "p101",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r267",
+            "from": "p114",
+            "to": "p123",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r268",
+            "from": "p123",
+            "to": "p114",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r269",
+            "from": "p123",
+            "to": "p136",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r270",
+            "from": "p136",
+            "to": "p123",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r271",
+            "from": "p81",
+            "to": "p93",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r272",
+            "from": "p93",
+            "to": "p81",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r273",
+            "from": "p93",
+            "to": "p107",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r274",
+            "from": "p107",
+            "to": "p93",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r204",
+            "from": "p120",
+            "to": "p107",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r203",
+            "from": "p107",
+            "to": "p120",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r275",
+            "from": "p93",
+            "to": "p94",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r276",
+            "from": "p94",
+            "to": "p93",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r277",
+            "from": "p82",
+            "to": "p94",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r278",
+            "from": "p94",
+            "to": "p82",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r279",
+            "from": "p95",
+            "to": "p94",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r280",
+            "from": "p94",
+            "to": "p95",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r281",
+            "from": "p92",
+            "to": "p105",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r282",
+            "from": "p105",
+            "to": "p92",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r283",
+            "from": "p119",
+            "to": "p132",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r284",
+            "from": "p132",
+            "to": "p119",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r285",
+            "from": "p115",
+            "to": "p124",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r286",
+            "from": "p124",
+            "to": "p115",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r287",
+            "from": "p115",
+            "to": "p125",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r288",
+            "from": "p125",
+            "to": "p115",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r289",
+            "from": "p116",
+            "to": "p127",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r290",
+            "from": "p127",
+            "to": "p116",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r291",
+            "from": "p117",
+            "to": "p128",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r292",
+            "from": "p128",
+            "to": "p117",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r293",
+            "from": "p106",
+            "to": "p118",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r294",
+            "from": "p118",
+            "to": "p106",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r295",
+            "from": "p137",
+            "to": "p124",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r296",
+            "from": "p124",
+            "to": "p137",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r297",
+            "from": "p125",
+            "to": "p138",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r298",
+            "from": "p138",
+            "to": "p125",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r299",
+            "from": "p127",
+            "to": "p139",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r300",
+            "from": "p139",
+            "to": "p127",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r301",
+            "from": "p118",
+            "to": "p129",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r302",
+            "from": "p129",
+            "to": "p118",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r303",
+            "from": "p119",
+            "to": "p131",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r304",
+            "from": "p131",
+            "to": "p119",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r305",
+            "from": "p137",
+            "to": "p145",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r306",
+            "from": "p145",
+            "to": "p137",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r307",
+            "from": "p138",
+            "to": "p146",
+            "cost": 5,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r308",
+            "from": "p146",
+            "to": "p138",
+            "cost": 5,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r309",
+            "from": "p139",
+            "to": "p147",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r310",
+            "from": "p147",
+            "to": "p139",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r311",
+            "from": "p139",
+            "to": "p148",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r312",
+            "from": "p148",
+            "to": "p139",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r313",
+            "from": "p129",
+            "to": "p141",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r314",
+            "from": "p141",
+            "to": "p129",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r315",
+            "from": "p131",
+            "to": "p143",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r316",
+            "from": "p143",
+            "to": "p131",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r317",
+            "from": "p120",
+            "to": "p133",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r318",
+            "from": "p133",
+            "to": "p120",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r319",
+            "from": "p64",
+            "to": "p49",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r320",
+            "from": "p49",
+            "to": "p64",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r321",
+            "from": "p145",
+            "to": "p153",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r322",
+            "from": "p153",
+            "to": "p145",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r323",
+            "from": "p147",
+            "to": "p154",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r324",
+            "from": "p154",
+            "to": "p147",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r325",
+            "from": "p148",
+            "to": "p149",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r326",
+            "from": "p149",
+            "to": "p148",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r327",
+            "from": "p141",
+            "to": "p150",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r328",
+            "from": "p150",
+            "to": "p141",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r329",
+            "from": "p149",
+            "to": "p141",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r330",
+            "from": "p141",
+            "to": "p149",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r331",
+            "from": "p119",
+            "to": "p130",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r332",
+            "from": "p130",
+            "to": "p119",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r333",
+            "from": "p118",
+            "to": "p130",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r334",
+            "from": "p130",
+            "to": "p118",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r335",
+            "from": "p129",
+            "to": "p142",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r336",
+            "from": "p142",
+            "to": "p129",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r337",
+            "from": "p130",
+            "to": "p142",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r338",
+            "from": "p142",
+            "to": "p130",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r339",
+            "from": "p153",
+            "to": "p157",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r340",
+            "from": "p157",
+            "to": "p153",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r341",
+            "from": "p153",
+            "to": "p158",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r342",
+            "from": "p158",
+            "to": "p153",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r343",
+            "from": "p158",
+            "to": "p163",
+            "cost": 6,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r344",
+            "from": "p163",
+            "to": "p158",
+            "cost": 6,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r345",
+            "from": "p154",
+            "to": "p159",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r346",
+            "from": "p159",
+            "to": "p154",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r347",
+            "from": "p150",
+            "to": "p155",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r348",
+            "from": "p155",
+            "to": "p150",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r349",
+            "from": "p143",
+            "to": "p152",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r350",
+            "from": "p152",
+            "to": "p143",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r351",
+            "from": "p155",
+            "to": "p152",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r352",
+            "from": "p152",
+            "to": "p155",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r353",
+            "from": "p143",
+            "to": "p151",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r354",
+            "from": "p151",
+            "to": "p143",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r355",
+            "from": "p152",
+            "to": "p156",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r356",
+            "from": "p156",
+            "to": "p152",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r357",
+            "from": "p156",
+            "to": "p160",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r358",
+            "from": "p160",
+            "to": "p156",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r359",
+            "from": "p160",
+            "to": "p166",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r360",
+            "from": "p166",
+            "to": "p160",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r361",
+            "from": "p160",
+            "to": "p165",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r362",
+            "from": "p165",
+            "to": "p160",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r363",
+            "from": "p165",
+            "to": "p171",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r364",
+            "from": "p171",
+            "to": "p165",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r365",
+            "from": "p165",
+            "to": "p172",
+            "cost": 2,
+            "threat": 20,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r366",
+            "from": "p172",
+            "to": "p165",
+            "cost": 2,
+            "threat": 20,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r367",
+            "from": "p133",
+            "to": "p144",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r368",
+            "from": "p144",
+            "to": "p133",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r369",
+            "from": "p115",
+            "to": "p126",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r370",
+            "from": "p126",
+            "to": "p115",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r371",
+            "from": "p127",
+            "to": "p126",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r372",
+            "from": "p126",
+            "to": "p127",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r373",
+            "from": "p127",
+            "to": "p140",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r374",
+            "from": "p140",
+            "to": "p127",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r375",
+            "from": "p140",
+            "to": "p129",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r376",
+            "from": "p129",
+            "to": "p140",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r377",
+            "from": "p116",
+            "to": "p128",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r378",
+            "from": "p128",
+            "to": "p116",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r379",
+            "from": "p105",
+            "to": "p117",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r380",
+            "from": "p117",
+            "to": "p105",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r381",
+            "from": "p157",
+            "to": "p162",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r382",
+            "from": "p162",
+            "to": "p157",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r383",
+            "from": "p162",
+            "to": "p168",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r384",
+            "from": "p168",
+            "to": "p162",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r385",
+            "from": "p157",
+            "to": "p161",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r386",
+            "from": "p161",
+            "to": "p157",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r387",
+            "from": "p161",
+            "to": "p167",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r388",
+            "from": "p167",
+            "to": "p161",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r389",
+            "from": "p167",
+            "to": "p173",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r390",
+            "from": "p173",
+            "to": "p167",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r391",
+            "from": "p167",
+            "to": "p174",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r392",
+            "from": "p174",
+            "to": "p167",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r393",
+            "from": "p168",
+            "to": "p175",
+            "cost": 5,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r394",
+            "from": "p175",
+            "to": "p168",
+            "cost": 5,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r395",
+            "from": "p175",
+            "to": "p182",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r396",
+            "from": "p182",
+            "to": "p175",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r397",
+            "from": "p181",
+            "to": "p175",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r398",
+            "from": "p175",
+            "to": "p181",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r399",
+            "from": "p181",
+            "to": "p184",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r400",
+            "from": "p184",
+            "to": "p181",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r401",
+            "from": "p184",
+            "to": "p185",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r402",
+            "from": "p185",
+            "to": "p184",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r403",
+            "from": "p181",
+            "to": "p178",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r404",
+            "from": "p178",
+            "to": "p181",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r405",
+            "from": "p168",
+            "to": "p176",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r406",
+            "from": "p176",
+            "to": "p168",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r407",
+            "from": "p176",
+            "to": "p183",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r408",
+            "from": "p183",
+            "to": "p176",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r409",
+            "from": "p178",
+            "to": "p183",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r410",
+            "from": "p183",
+            "to": "p178",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r411",
+            "from": "p176",
+            "to": "p169",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r412",
+            "from": "p169",
+            "to": "p176",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r413",
+            "from": "p169",
+            "to": "p162",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r414",
+            "from": "p162",
+            "to": "p169",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r415",
+            "from": "p169",
+            "to": "p161",
+            "cost": 2,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r416",
+            "from": "p161",
+            "to": "p169",
+            "cost": 2,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r417",
+            "from": "p178",
+            "to": "p173",
+            "cost": 4,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r418",
+            "from": "p173",
+            "to": "p178",
+            "cost": 4,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r419",
+            "from": "p173",
+            "to": "p176",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r420",
+            "from": "p176",
+            "to": "p173",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r421",
+            "from": "p178",
+            "to": "p180",
+            "cost": 4,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r422",
+            "from": "p180",
+            "to": "p178",
+            "cost": 4,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r423",
+            "from": "p174",
+            "to": "p180",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r424",
+            "from": "p180",
+            "to": "p174",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r425",
+            "from": "p173",
+            "to": "p179",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r426",
+            "from": "p179",
+            "to": "p173",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r427",
+            "from": "p159",
+            "to": "p164",
+            "cost": 3,
+            "threat": 0,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r428",
+            "from": "p164",
+            "to": "p159",
+            "cost": 3,
+            "threat": 0,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r429",
+            "from": "p164",
+            "to": "p170",
+            "cost": 2,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r430",
+            "from": "p170",
+            "to": "p164",
+            "cost": 2,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r431",
+            "from": "p170",
+            "to": "p177",
+            "cost": 3,
+            "threat": 20,
+            "direction": "left",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r432",
+            "from": "p177",
+            "to": "p170",
+            "cost": 3,
+            "threat": 20,
+            "direction": "right",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r433",
+            "from": "p135",
+            "to": "p123",
+            "cost": 3,
+            "threat": 0,
+            "direction": "down",
+            "label": "",
+            "locked": false
+        },
+        {
+            "id": "r434",
+            "from": "p123",
+            "to": "p135",
+            "cost": 3,
+            "threat": 0,
+            "direction": "up",
+            "label": "",
+            "locked": false
+        }
+    ]
+}

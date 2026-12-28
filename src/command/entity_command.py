@@ -67,6 +67,8 @@ class CharacterInitialHPMP(CommandBaseEntity):
             "耐久ボーナス値でサイコロが増えます",
         ]
         dices = 1 + self.ctx.actor.bonus_end
+        save_windowmode = self.display_info.target.window_mode
+        self.display_info.target.window_mode = "hold"
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
@@ -75,12 +77,15 @@ class CharacterInitialHPMP(CommandBaseEntity):
             self.display_info.graphic_command = effect.get_draw_commands()
             yield [SeqSubCmd.WAIT, 0]
         max_hp = effect.total + self.ctx.actor.endurance
+        self.display_info.target.window_mode = save_windowmode
         yield [f"最大ＨＰは {max_hp} になりました"]
         self.ctx.actor.param.max_hp = max_hp
         self.ctx.actor.param.hp = max_hp
 
         yield ["", "ＭＰはサイコロと魔力で決まります", "魔力ボーナス値でサイコロが増えます"]
         dices = 1 + self.ctx.actor.bonus_arc
+        save_windowmode = self.display_info.target.window_mode
+        self.display_info.target.window_mode = "hold"
         effect.start(dices, roll_frames)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
@@ -89,6 +94,7 @@ class CharacterInitialHPMP(CommandBaseEntity):
             self.display_info.graphic_command = effect.get_draw_commands()
             yield [SeqSubCmd.WAIT, 0]
         max_mp = effect.total + self.ctx.actor.arcane
+        self.display_info.target.window_mode = save_windowmode
         yield [f"最大ＭＰは {max_mp} になりました"]
         self.ctx.actor.param.max_mp = max_mp
         self.ctx.actor.param.mp = max_mp

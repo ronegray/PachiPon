@@ -11,7 +11,7 @@ import service_locater as di
 from gameutils.lib.window.window_base import Menu, Window, MenuYesNo
 from gameutils.lib.window.window_protocol import WindowAction, MENU_WINDOW_TYPE
 from const import SoundID
-from helper import diceroll  # , upper_int_spaced, format_leftright
+from helper import diceroll
 from flag import FlagID
 from item.item_protocol import ItemID
 from event.event_protocol import Event, EventID, EventType

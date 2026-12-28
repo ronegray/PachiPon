@@ -9,7 +9,7 @@ APP_HEIGHT = 256
 APP_FPS = 30
 
 APP_TITLE = "PachiPon"
-APP_VERSION = "0.1.5"
+APP_VERSION = "0.1.6"
 
 
 FOOD_UNITS = 10  # １ゴールドあたりの獲得食糧

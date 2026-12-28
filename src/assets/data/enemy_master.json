@@ -54,7 +54,7 @@
             "attack",
             "attack",
             "attack",
-            "attack",
+            "defend",
             "escape",
             "escape"
         ],
@@ -83,15 +83,15 @@
             "ALL"
         ],
         "action_pattern": [
-            "special",
-            "special",
-            "special",
-            "special",
-            "special",
-            "special"
+            "attack",
+            "attack",
+            "attack",
+            "defend",
+            "escape",
+            "escape"
         ],
         "skills": [
-            "BOLT_PARALYSIS","LIFE_DRAIN","HOLY_BULLET"
+            ""
         ],
         "description": " このクリーチャーは、斑のある暗緑色の湿った皮膚を持つ通常のカエルのように見えるが、実に怪物じみたサイズにまで育っている。"
     },
@@ -115,15 +115,15 @@
             "NONE"
         ],
         "action_pattern": [
-            "special",
-            "special",
-            "special",
-            "special",
-            "special",
-            "special"
+            "attack",
+            "skill",
+            "skill",
+            "defend",
+            "defend",
+            "defend"
         ],
         "skills": [
-            "MAGIC_DRAIN","HELL_SCREAM","HOLY_PIERCE"
+            "FIRE_BOLT"
         ],
         "description": " 彫られた南瓜が太い縄のような蔓のもつれの上に座っている。不吉な炎がにやにや笑いのぞんざいに彫られた顔の中で踊っている。"
     },

@@ -14,6 +14,7 @@ import service_locater as di
 from scene.scene_splash import SceneSplash
 from scene.scene_reset import SceneReset
 from scene.scene_nameentry import SceneNameEntry
+from scene.scene_opening import SceneOpening
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -74,6 +75,7 @@ class GameApp:
             SceneSplash,
             SceneReset,
             SceneNameEntry,
+            SceneOpening,
         ):
             di.ref.scnmgr.next_scene("reset")
         di.ref.scnmgr.update()

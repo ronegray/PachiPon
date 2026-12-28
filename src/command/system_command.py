@@ -174,6 +174,7 @@ class PartyDefeated(CommandBaseSequence):
         di.ref.pt._pt_is_moving = False
         di.ref.pt.set_current_route()
         di.ref.pt._field_sprite._is_moving = False
+        di.ref.pt.pt_fullrecovery()
 
         di.ref.scnmgr.change_scene("map")
 

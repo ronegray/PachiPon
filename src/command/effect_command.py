@@ -34,6 +34,8 @@ def efx_diceroll(disp_info: DisplayInfo, dices: int) -> Generator[list[str | int
     """コマンドジェネレータからダイスロールを実行する為のヘルパー関数"""
     effect = di.ref.efxdice
 
+    save_windowmode = disp_info.target.window_mode
+    disp_info.target.window_mode = "hold"
     effect.start(dices)
     if not di.ref.conf.is_cutin_dice:
         effect.skip()
@@ -43,6 +45,7 @@ def efx_diceroll(disp_info: DisplayInfo, dices: int) -> Generator[list[str | int
         effect.update()
         disp_info.graphic_command = effect.get_draw_commands()
         yield [SeqSubCmd.WAIT, 0]
+    disp_info.target.window_mode = save_windowmode
 
     return effect.total
 

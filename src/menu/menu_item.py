@@ -309,14 +309,14 @@ class UseItemField(CommandBaseAction):
         pl_stack: StackPool = self.kwargs["sel_cmd_dict"]["source"]
 
         from command.item_commands import item_info_package, use_item
-        from command.effect_command import efx_screen_flash
+        # from command.effect_command import efx_screen_flash
 
         yield from use_item(
             item_info_package(
                 command=self,
                 item_def=self.item_def,
                 consume=lambda: pl_stack.remove(self.item_def.def_id),
-                after_effects=[lambda dsp=self.display_info: efx_screen_flash(dsp, px.COLOR_WHITE)],
+                # after_effects=[lambda dsp=self.display_info: efx_screen_flash(dsp, px.COLOR_WHITE)],
             )
         )
         return

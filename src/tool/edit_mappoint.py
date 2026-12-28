@@ -2,10 +2,11 @@
 # ruff: noqa
 import sys, os, re, math, shutil  # noqa E401 E402
 from datetime import datetime  # noqa E401 E402
+from collections import Counter
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)) + "/..")  # noqa E401 E402
 import pyxel as px  # noqa E401 E402
-from gameutils.base.file.file_system import check_file, read_json, write_json
+from gameutils.base.file.file_system import check_file, read_json, write_json  # noqa E401 E402
 
 MAP_DATA_PATH = "../assets/data/map_data.json"
 EVENTPOINTS_PATH = "../assets/data/eventpoints.json"
@@ -16,10 +17,14 @@ NEAR_THRESHOLD = 30  # これより近い場合は「近すぎる」として新
 # routeのパラメタ関連
 # ロック状態のキー名はfield_map.Routeが読むキー("locked")に合わせている(ダイアログ上の表示はis_lock)
 ROUTE_LOCK_KEY = "locked"
-ROUTE_DEFAULT_COST = 1  # 距離ベースの既定値を求められない場合のcost(field_map.Routeの既定値と同じ)
+ROUTE_DEFAULT_COST = (
+    1  # costの最小値(field_map.Routeの既定値と同じ)。ダイアログ単体生成時の既定値にも使う
+)
 ROUTE_DEFAULT_THREAT = 0  # threat欄が空のまま確定された場合の値(同上)
-# costの既定値(表示用)は、この2点間の距離を1として算出する
-COST_BASE_POINT_IDS = ("p01", "p02")
+# routeの既定cost(ダイアログの初期値・参考表示)は「2点間の距離 ÷ この距離」を切り上げた値(最小1)
+ROUTE_COST_UNIT_DISTANCE = 24  # cost=1とみなす距離(px)
+
+EVENT_LIST_ROW_HEIGHT = 9  # event_keyプルダウン一覧の1行の高さ(px)
 
 # ---------------------------------------------------------------------------
 # ダイアログでのテキスト入力用: pyxelのキー定数と入力文字の対応表を作成
@@ -51,6 +56,7 @@ BACKSPACE_KEY = getattr(px, "KEY_BACKSPACE", None)
 SHIFT_KEY = getattr(px, "KEY_SHIFT", None)  # 左右どちらのShiftでも反応する統合キー
 CTRL_KEY = getattr(px, "KEY_CTRL", None)  # 左右どちらのCtrlでも反応する統合キー
 SAVE_KEY = getattr(px, "KEY_S", None)
+ALT_KEY = getattr(px, "KEY_ALT", None)  # 左右どちらのAltでも反応する統合キー
 ENTER_KEY = getattr(px, "KEY_RETURN", None)  # メインキーボードのEnter
 KP_ENTER_KEY = getattr(px, "KEY_KP_ENTER", None)  # テンキーのEnter
 
@@ -96,10 +102,13 @@ EVENT_ID_NAMES = [
 EVENT_TYPES = ["NORMAL", "SAFETY", "GAMBLE", "BATTLE"]
 
 try:
-    from event.event_protocol import EventID, EventType
+    from event.event_protocol import (
+        EventID,
+        EventType,
+    )  # ゲーム本体が実際にimportしているモジュール名
 except Exception:
     try:
-        from event_protocol import (
+        from event.event_protocol import (
             EventID,
             EventType,
         )  # 予備: 別名で配置されている場合 # type ignore
@@ -256,13 +265,12 @@ class ConfirmDialog:
 class RouteParamEditor:
     """routeの1方向分(cost / threat / label / is_lock)を編集する入力部品一式"""
 
-    def __init__(self, x, y, w, header, route=None, default_cost=None):
+    def __init__(self, x, y, w, header, route=None, default_cost=ROUTE_DEFAULT_COST):
         self.x, self.y, self.w = x, y, w
         self.header = header
-        # 距離に応じたcostの既定値(算出できない場合はNone)。
-        # 新規作成時の初期値と、cost欄が空で確定された場合の値に使う。
+        # 距離に応じたcostの既定値。新規作成時の初期値と、cost欄が空で確定された場合の値に使う。
         # 既存routeの編集時は保存済みの値を表示し、既定値は見出し横の参考表示のみ(データは変えない)
-        self.default_cost = default_cost if default_cost is not None else ROUTE_DEFAULT_COST
+        self.default_cost = default_cost
 
         init_cost = route.get("cost", self.default_cost) if route else self.default_cost
         init_threat = route.get("threat", ROUTE_DEFAULT_THREAT) if route else ROUTE_DEFAULT_THREAT
@@ -271,9 +279,8 @@ class RouteParamEditor:
 
         row_a_y = y + 18
         row_b_y = y + 44
-        cost_label = "cost" if default_cost is None else f"cost (def {default_cost})"
         self.field_cost = InputField(
-            x, row_a_y, 56, 12, cost_label, str(init_cost), numeric_only=True
+            x, row_a_y, 56, 12, f"cost (def {default_cost})", str(init_cost), numeric_only=True
         )
         self.field_threat = InputField(
             x + 70, row_a_y, 56, 12, "threat", str(init_threat), numeric_only=True
@@ -328,7 +335,7 @@ class RouteDialog:
         backward_header,
         forward_route=None,
         backward_route=None,
-        default_cost=None,
+        default_cost=ROUTE_DEFAULT_COST,
     ):
         self.mode = mode  # "add" または "edit"
         self.from_point = from_point  # ドラッグ開始側のポイント(往路の起点)
@@ -410,6 +417,7 @@ class PointDialog:
         self.eventpoints = eventpoints or {}
 
         w, h = 240, 180
+        self.screen_w, self.screen_h = screen_w, screen_h
         self.x = (screen_w - w) // 2
         self.y = (screen_h - h) // 2
         self.w, self.h = w, h
@@ -434,12 +442,13 @@ class PointDialog:
         # --- name: 自由入力 ---
         self.field_name = InputField(self.x + 10, self.y + 50, w - 20, 12, "name", init_name)
 
-        # --- event_key: 自由入力 + 既存テンプレートを<>で巡回できるセレクタ ---
+        # --- event_key: 既存テンプレートを一覧から選ぶプルダウン(vボタン) + 直接入力欄 ---
+        # 直接入力は、eventpoints.jsonに無い新しいキーを指定する場合のために残している
         event_y = self.y + 78
-        self.event_key_prev_btn = Button(self.x + 10, event_y, 14, 12, "<", px.COLOR_GRAY)
-        self.event_key_next_btn = Button(self.x + w - 24, event_y, 14, 12, ">", px.COLOR_GRAY)
-        self.field_event = InputField(self.x + 28, event_y, w - 66, 12, "", init_event_key)
+        self.field_event = InputField(self.x + 10, event_y, w - 38, 12, "", init_event_key)
+        self.event_key_dropdown_btn = Button(self.x + w - 24, event_y, 14, 12, "v", px.COLOR_GRAY)
         self._event_label_y = event_y
+        self.event_list_open = False  # プルダウン一覧を開いているか
 
         self.field_name.active = True
 
@@ -466,47 +475,84 @@ class PointDialog:
         )
         self.point_type_value = POINT_TYPE_NAMES[(idx + step) % len(POINT_TYPE_NAMES)]
 
-    def _cycle_event_key(self, step):
-        """既存のeventpoints.jsonのキーを順に巡回してevent_keyへセットする
-        (新規キーを入力したい場合はテキストとして直接編集すればよい)
+    def _event_list_items(self):
+        """プルダウン一覧の配置を返す: (一覧全体の矩形, [(キー, 項目の矩形), ...])  矩形は(x, y, w, h)
+
+        eventpoints.jsonのキーをソート順に縦に並べる。画面の高さに収まらない数のキーがある場合は
+        列を増やして並べるので、スクロール操作は不要。
         """
         keys = sorted(self.eventpoints.keys())
-        if not keys:
-            return
-        current = self.field_event.value
-        if current in keys:
-            idx = (keys.index(current) + step) % len(keys)
-        else:
-            idx = 0 if step > 0 else len(keys) - 1
-        self.field_event.value = keys[idx]
+        row_h = EVENT_LIST_ROW_HEIGHT
+        top = self.field_event.y + self.field_event.h + 1
+
+        count = max(1, len(keys))  # キーが無い場合も「(none)」表示用に1行確保する
+        max_rows = max(5, (self.screen_h - top - 4) // row_h)
+        rows = min(count, max_rows)
+        cols = -(-count // rows)
+
+        longest = max((len(k) for k in keys), default=6)
+        # 1列のときは、入力欄+vボタンの幅に合わせる
+        min_w = self.event_key_dropdown_btn.x + self.event_key_dropdown_btn.w - self.field_event.x
+        col_w = max(longest * 4 + 8, -(-min_w // cols))
+        total_w = col_w * cols
+        left = min(self.field_event.x, max(0, self.screen_w - total_w))
+
+        popup = (left, top, total_w, rows * row_h + 2)
+        items = [
+            (key, (left + (i // rows) * col_w, top + 1 + (i % rows) * row_h, col_w, row_h))
+            for i, key in enumerate(keys)
+        ]
+        return popup, items
+
+    def _event_key_at(self, mx, my):
+        """一覧上の(mx, my)にある項目のキーを返す。項目上でなければNone"""
+        _, items = self._event_list_items()
+        for key, (ix, iy, iw, ih) in items:
+            if ix <= mx < ix + iw and iy <= my < iy + ih:
+                return key
+        return None
 
     def update(self):
+        """入力処理。左クリックをこのダイアログ内の部品で処理した場合はTrueを返す。
+        (Appは、Trueの場合にOK/Cancel/Editボタンの判定を行わない。
+        一覧がボタンの上に重なって表示されるため、選択クリックでOKが押されてしまうのを防ぐ)
+        """
+        # プルダウン一覧を開いている間は、一覧だけが操作対象(キー入力も無効)
+        if self.event_list_open:
+            clicked = px.btnp(px.MOUSE_BUTTON_LEFT)
+            if clicked:
+                picked = self._event_key_at(px.mouse_x, px.mouse_y)
+                if picked is not None:
+                    self.field_event.value = picked
+                # 一覧の外をクリックした場合は、選択せずに閉じるだけ
+                self.event_list_open = False
+            return clicked
+
         for f in self.fields():
             f.handle_key()
 
-        if px.btnp(px.MOUSE_BUTTON_LEFT):
-            mx, my = px.mouse_x, px.mouse_y
+        if not px.btnp(px.MOUSE_BUTTON_LEFT):
+            return False
+        mx, my = px.mouse_x, px.mouse_y
 
-            if self.point_type_prev_btn.contains(mx, my):
-                self._cycle_point_type(-1)
-                return
-            if self.point_type_next_btn.contains(mx, my):
-                self._cycle_point_type(1)
-                return
-            if self.event_key_prev_btn.contains(mx, my):
-                self._cycle_event_key(-1)
-                return
-            if self.event_key_next_btn.contains(mx, my):
-                self._cycle_event_key(1)
-                return
+        if self.point_type_prev_btn.contains(mx, my):
+            self._cycle_point_type(-1)
+            return True
+        if self.point_type_next_btn.contains(mx, my):
+            self._cycle_point_type(1)
+            return True
+        if self.event_key_dropdown_btn.contains(mx, my):
+            self.event_list_open = True
+            return True
 
-            # 入力欄がクリックされたらそちらへフォーカスを切り替える
-            for f in self.fields():
-                if f.contains(mx, my):
-                    for other in self.fields():
-                        other.active = False
-                    f.active = True
-                    break
+        # 入力欄がクリックされたらそちらへフォーカスを切り替える
+        for f in self.fields():
+            if f.contains(mx, my):
+                for other in self.fields():
+                    other.active = False
+                f.active = True
+                return True
+        return False
 
     def _event_stat_lines(self):
         """現在のevent_key入力内容に対応するevent_statのキー一覧を整形して返す"""
@@ -534,16 +580,15 @@ class PointDialog:
         # name
         self.field_name.draw()
 
-        # event_key セレクタ + 自由入力欄
+        # event_key 入力欄 + プルダウン(vボタン)
         px.text(
             self.x + 10,
             self._event_label_y - 8,
-            "event_key (< > で既存テンプレートを巡回)",
+            "event_key (v: 一覧から選択 / 直接入力も可)",
             px.COLOR_WHITE,
         )
-        self.event_key_prev_btn.draw()
-        self.event_key_next_btn.draw()
         self.field_event.draw()
+        self.event_key_dropdown_btn.draw()
 
         px.text(self.x + 10, self.stats_label_y, "Event Stats:", px.COLOR_WHITE)
         self.btn_edit_stats.draw()
@@ -554,6 +599,26 @@ class PointDialog:
 
         self.btn_ok.draw()
         self.btn_cancel.draw()
+
+        # プルダウン一覧は他の部品(OK/Cancel等)に重なるため、最後に描いて最前面にする
+        if self.event_list_open:
+            self._draw_event_list()
+
+    def _draw_event_list(self):
+        (px_left, px_top, px_w, px_h), items = self._event_list_items()
+        px.rect(px_left, px_top, px_w, px_h, px.COLOR_BLACK)
+        px.rectb(px_left, px_top, px_w, px_h, px.COLOR_WHITE)
+
+        if not items:
+            px.text(px_left + 4, px_top + 2, "(none)", px.COLOR_GRAY)
+            return
+
+        mx, my = px.mouse_x, px.mouse_y
+        for key, (ix, iy, iw, ih) in items:
+            if ix <= mx < ix + iw and iy <= my < iy + ih:
+                px.rect(ix, iy, iw, ih, px.COLOR_NAVY)  # マウスが乗っている項目
+            color = px.COLOR_YELLOW if key == self.field_event.value else px.COLOR_WHITE
+            px.text(ix + 4, iy + 1, key, color)  # 現在の値は黄色
 
 
 class EventStatDialog:
@@ -686,6 +751,7 @@ class App:
             "NORMAL": (px.COLOR_GREEN, px.COLOR_WHITE),
             "GAMBLE": (px.COLOR_YELLOW, px.COLOR_GREEN),
             "BATTLE": (px.COLOR_RED, px.COLOR_YELLOW),
+            "NONE": (px.COLOR_PURPLE, px.COLOR_YELLOW),
         }
         self.datapath = check_file(MAP_DATA_PATH)
         mapdata = read_json(self.datapath)
@@ -709,6 +775,11 @@ class App:
         self.dialog = None  # PointDialog インスタンス
         self.event_dialog = None  # EventStatDialog インスタンス
         self.route_dialog = None  # RouteDialog インスタンス(routeのパラメタ指定・編集)
+
+        # Alt+左ドラッグによるポイント移動用の状態
+        self.moving_point = None  # 移動中のポイント(dict)
+        self.move_grab_offset = (0, 0)  # 掴んだ時の「ポイント座標 - マウス座標」
+        self.move_origin = (0, 0)  # 移動開始前の座標(Altを離した時の取り消し用)
 
         # Shift+左クリックによるポイント削除確認用の状態
         self.confirm_dialog = None  # ConfirmDialog インスタンス
@@ -940,24 +1011,14 @@ class App:
         return any(r["from"] == point_id and r["direction"] == direction for r in self.routes)
 
     def _calc_default_cost(self, from_point, to_point):
-        """2点間の距離に応じたcostの既定値を返す(ダイアログでの表示用)。
+        """2点間の距離に応じたcostの既定値を返す(ダイアログでの初期値・参考表示用)。
 
-        COST_BASE_POINT_IDS(p01,p02)間の距離を1とし、2点間の距離がそれ以下なら1、
-        超える場合は「距離 / 基準距離」を切り上げた値とする。
-        基準となるポイントが存在しない、または基準距離が0の場合はNone(=算出不可)を返す。
+        ROUTE_COST_UNIT_DISTANCEをcost=1の距離とし、2点間の距離がそれ以下なら1、
+        超える場合は「距離 / ROUTE_COST_UNIT_DISTANCE」を切り上げた値とする。
         """
-        points = {p["id"]: p for p in self.points}
-        base_a = points.get(COST_BASE_POINT_IDS[0])
-        base_b = points.get(COST_BASE_POINT_IDS[1])
-        if base_a is None or base_b is None:
-            return None
-        base_dist = math.hypot(base_a["x"] - base_b["x"], base_a["y"] - base_b["y"])
-        if base_dist == 0:
-            return None
-
         dist = math.hypot(from_point["x"] - to_point["x"], from_point["y"] - to_point["y"])
         # 浮動小数点の誤差で、ちょうど整数倍の距離が1つ上に切り上がらないよう微小値を引く
-        return max(1, math.ceil(dist / base_dist - 1e-9))
+        return max(ROUTE_DEFAULT_COST, math.ceil(dist / ROUTE_COST_UNIT_DISTANCE - 1e-9))
 
     def _start_route_dialog(self, from_point, to_point):
         """Ctrl+左ドラッグ完了時の処理。パラメタ指定ダイアログを開く。
@@ -1250,6 +1311,47 @@ class App:
                 color = px.COLOR_WHITE if cnt else px.COLOR_GRAY
                 px.text(cx + max(0, (col_w - len(text) * 4)) // 2, ry + 1, text, color)
 
+    def _draw_route_threats_matrix(self):
+        """描画領域左上に、threat(横軸)の定義数マトリクスを表示する
+        threatの範囲はランダムエンカウントで定義するthreat0～20まで
+        route定義のthreatを読み取って表示する
+        """
+        wnd_x, wnd_y = 300, 4
+        px.rect(wnd_x, wnd_y, 500, 32, px.COLOR_WHITE)
+        header = [
+            "thr",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+        ]
+        thrs = dict(Counter(rt["threat"] for rt in self.routes))
+
+        for i, txt in enumerate(header):
+            px.text(wnd_x + 1 + 18 * i, wnd_y + 1, txt, px.COLOR_BLACK)
+            if i == 0:
+                px.text(wnd_x + 1 + 18 * i, wnd_y + 8, "cnt", px.COLOR_BLACK)
+            else:
+                key = int(header[i])
+                px.text(wnd_x + 1 + 18 * i, wnd_y + 8, str(thrs[key]), px.COLOR_BLACK)
+
     # ------------------------------------------------------------------
     def update(self):
         if self.mode == "route_dialog":
@@ -1291,9 +1393,9 @@ class App:
             return
 
         if self.mode == "dialog":
-            self.dialog.update()
+            click_consumed = self.dialog.update()
 
-            if px.btnp(px.MOUSE_BUTTON_LEFT):
+            if px.btnp(px.MOUSE_BUTTON_LEFT) and not click_consumed:
                 mx, my = px.mouse_x, px.mouse_y
                 if self.dialog.btn_ok.contains(mx, my):
                     self._confirm_dialog()
@@ -1301,6 +1403,10 @@ class App:
                     self._cancel_dialog()
                 elif self.dialog.btn_edit_stats.contains(mx, my):
                     self._open_event_stat_dialog()
+            return
+
+        # Alt+左ドラッグでのポイント移動(移動中・移動開始時はここで処理を終える)
+        if self._update_point_move():
             return
 
         ctrl_held = CTRL_KEY is not None and px.btn(CTRL_KEY)
@@ -1363,6 +1469,55 @@ class App:
             self._handle_map_click(px.mouse_x, px.mouse_y)
             return
 
+    def _update_point_move(self):
+        """Alt+左ドラッグによるポイント移動(微調整用)。処理した場合はTrueを返す。
+
+        NEAR閾値やrouteのdirectionは考慮しない(座標x,yのみを更新する)。
+        - Altを押しながらポイント上で左ボタンを押す → 掴む(押した位置とのずれを保って追従)
+        - 左ボタンを離す → その位置で確定
+        - 離す前にAltを離す → 元の位置に戻して取り消し
+        Alt+左クリックがポイント以外の場所だった場合も、ポイントを誤追加しないよう何もしない。
+        """
+        alt_held = ALT_KEY is not None and px.btn(ALT_KEY)
+
+        if self.moving_point is None:
+            ctrl_held = CTRL_KEY is not None and px.btn(CTRL_KEY)
+            if not alt_held or ctrl_held or not px.btnp(px.MOUSE_BUTTON_LEFT):
+                return False
+            nearest, dist = self._find_nearest_point(px.mouse_x, px.mouse_y)
+            if nearest is not None and dist <= CIRCLE_RADIUS:
+                self.moving_point = nearest
+                self.move_grab_offset = (nearest["x"] - px.mouse_x, nearest["y"] - px.mouse_y)
+                self.move_origin = (nearest["x"], nearest["y"])
+            return True
+
+        point = self.moving_point
+        if not alt_held:
+            point["x"], point["y"] = self.move_origin
+            print(f"ポイントの移動を取り消しました: {point['id']}")
+            self._reset_move()
+            return True
+
+        if px.btn(px.MOUSE_BUTTON_LEFT):
+            max_x = max(0, px.width - 1)
+            max_y = max(0, px.height - 1)
+            point["x"] = min(max(px.mouse_x + self.move_grab_offset[0], 0), max_x)
+            point["y"] = min(max(px.mouse_y + self.move_grab_offset[1], 0), max_y)
+
+        if px.btnr(px.MOUSE_BUTTON_LEFT):
+            if (point["x"], point["y"]) != self.move_origin:
+                print(
+                    f"ポイントを移動しました(未保存): {point['id']} "
+                    f"{self.move_origin} -> ({point['x']}, {point['y']})"
+                )
+            self._reset_move()
+        return True
+
+    def _reset_move(self):
+        self.moving_point = None
+        self.move_grab_offset = (0, 0)
+        self.move_origin = (0, 0)
+
     def _reset_drag(self):
         self.dragging = False
         self.drag_mode = None
@@ -1380,11 +1535,30 @@ class App:
             ]
             # ロック状態に関わらず全てのrouteを表示する。
             # 色分けはfield_map.pyのMapGraph.draw()と同じ配色(ロック中はグレー)に合わせている
-            line_color = px.COLOR_GRAY if route.get(ROUTE_LOCK_KEY, False) else px.COLOR_WHITE
+            line_color = (
+                px.COLOR_GRAY
+                if route.get(ROUTE_LOCK_KEY, False)
+                else px.COLOR_WHITE
+                if route["threat"] != 0
+                else px.COLOR_RED
+            )
             px.line(*from_addr[0], *to_addr[0], line_color)
 
+        # Alt+ドラッグ中は、移動中ポイントを中心にした45°線(上下左右の方向判定の境界)を赤線で表示する。
+        # 移動してもrouteのdirectionは更新されないため、接続先が境界をまたがないかの目安にする。
+        # (ポイントの円・idが読めるよう、ポイント描画より先に描く)
+        if self.moving_point is not None:
+            cx, cy = self.moving_point["x"], self.moving_point["y"]
+            reach = max(px.width, px.height)
+            px.line(cx - reach, cy - reach, cx + reach, cy + reach, px.COLOR_RED)
+            px.line(cx - reach, cy + reach, cx + reach, cy - reach, px.COLOR_RED)
+
         for point in self.points:
-            cols = self.pointcolors[self.eventpoints[point["event_key"]]["eventpoint_type"]]
+            try:
+                cols = self.pointcolors[self.eventpoints[point["event_key"]]["eventpoint_type"]]
+            except (TypeError, KeyError):
+                cols = self.pointcolors["NONE"]
+
             px.circ(point["x"], point["y"], CIRCLE_RADIUS, cols[0])
             px.text(point["x"] - 4, point["y"] - 2, point["id"], cols[1])
             self._draw_flag_markers(point)
@@ -1416,6 +1590,8 @@ class App:
         # 右上の定義数マトリクスは、素の地図を覗いている間も見えたままにしたいので
         # 上のpeek処理より後で描画する
         self._draw_event_definition_matrix()
+
+        self._draw_route_threats_matrix()
 
         # PointDialog表示中(Event Stats編集ダイアログを開いている間も含む)は
         # 背面にPointDialogを残したまま、その上にEventStatDialogを重ねて描画する

@@ -65,6 +65,6 @@ class SkillRepository:
             return result
         # マスタ情報から対象ランクのリポジトリデータを返す
         for skill_id, skill_def in SkillRepository._master_def.items():
-            if (skill_id & 0xF000) == 0x1000 and (skill_id & 0xF) == rank:
+            if (skill_id & 0xFF00) == 0x1100 and (skill_id & 0xF) == rank:
                 result[skill_id] = skill_def
         return result

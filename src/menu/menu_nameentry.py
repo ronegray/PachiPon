@@ -13,8 +13,6 @@ from gameutils.lib.window.window_protocol import WindowAction
 from const import APP_FPS, SoundID
 from assets.asset_map import AssetID, AssetMap
 import service_locater as di
-# from entity.entity_param import EntityParam
-
 
 # ロギング設定
 logger = logging.getLogger(__name__)

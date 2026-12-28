@@ -623,7 +623,6 @@ class Menu:
                 except IndexError:
                     logger.debug(self.menu_items, row_idx)
                     quit()
-                # px.text(text_x, text_y, item.item_label, px.COLOR_WHITE, self.font)
                 draw_text(
                     text_x,
                     text_y,

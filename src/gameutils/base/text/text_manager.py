@@ -6,13 +6,7 @@
 """
 
 import re
-
-# from dataclasses import dataclass
 from functools import lru_cache
-# from typing import Dict, Tuple, Union
-
-# import pyxel
-
 from dataclasses import dataclass
 import pyxel as px
 from ...libconfig import ResourcePath
