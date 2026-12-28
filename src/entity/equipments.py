@@ -61,7 +61,7 @@ class Equips:
         logger.debug(f"処理前個数：{di.ref.pl_stack.count(plent.ins.param.def_id)}")
 
         if plent.stat == ItemState.BAG:
-            di.ref.pl_stack.add(plent.ins.param.def_id, ItemState.BAG)
+            di.ref.pl_stack.add(plent.ins.param.def_id)
             di.ref.pl_item.destroy(idx)
 
             # デバッグログ
