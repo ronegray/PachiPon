@@ -39,14 +39,20 @@ def use_skill(pkg: skill_info_package) -> Generator[list, None, None]:
     if pkg.command.ctx.situation == "battle":
         # スキル共通処理
         result = yield from pkg.command.cast_spell(pkg.skill_def)  # type: ignore
-        if result is False:
-            return
+        # if result is False:
+        #     return
+    else:
+        result = yield from cast_spell(pkg)  # type: ignore
+    if result is False:
+        return
 
     yield from effect_func(pkg.command)
 
     if pkg.after_effects:
         for efx in pkg.after_effects:
             yield from efx()
+
+    yield from pkg.command.wait_finish()
     return
 
 
@@ -62,8 +68,9 @@ def use_special(pkg: skill_info_package) -> Generator[list, None, None]:
     return
 
 
-def cast_spell(cmd, skill_def: SkillDef) -> Generator[list, None, bool]:
-    actor = cmd.ctx.actor
+def cast_spell(pkg: skill_info_package) -> Generator[list, None, bool]:
+    actor = pkg.command.ctx.actor
+    skill_def = pkg.skill_def
 
     # ファーストメッセージ
     yield [f"{actor.param.name}は {skill_def.name} を 詠唱する", "　　・・・・・"]
@@ -74,11 +81,11 @@ def cast_spell(cmd, skill_def: SkillDef) -> Generator[list, None, bool]:
         yield ["しかし　ＭＰが不足している・・・"]
         return False
 
-    # 詠唱ロール
-    if cmd.ctx.situation == "battle" and not actor.castroll(skill_def.dc):
-        yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
-        yield ["呪文は　失敗に終わった・・・"]
-        return False
+    # # 詠唱ロール
+    # if cmd.ctx.situation == "battle" and not actor.castroll(skill_def.dc):
+    #     yield [SeqSubCmd.SE_INSTANT, SoundID.MAGIC_FAIL]
+    #     yield ["呪文は　失敗に終わった・・・"]
+    #     return False
 
     return True
 
