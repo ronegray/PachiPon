@@ -44,14 +44,14 @@ class MenuSelectShopCategory(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if selected_item.menu_action is None:
             errmsg = f"メニューアクション関数が定義されていません：{selected_item.item_label}"
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         result = selected_item.menu_action(*selected_item.action_args)
         return result
@@ -258,7 +258,7 @@ class MenuBuyConsume(MenuItemBase):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         cmd = s_cmd.ShopPurchase(
             self.message_window,
@@ -286,7 +286,7 @@ class MenuBuyFoods(MenuItemBase):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         cmd = s_cmd.PurchaseFoods(
             self.message_window, party=self.pt, price=selected_item.action_args[0]
@@ -351,7 +351,7 @@ class MenuBuyEquips(MenuItemBase):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         cmd = s_cmd.ShopPurchase(
             self.message_window,
@@ -459,7 +459,7 @@ class MenuSellItems(MenuItemBase):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if selected_item.action_args[0] is None:
             return RsltContinue()

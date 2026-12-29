@@ -4,36 +4,35 @@
 
 from enum import IntEnum
 
+# ===== アプリケーション情報 =====
 APP_WIDTH = 256
 APP_HEIGHT = 256
 APP_FPS = 30
-
 APP_TITLE = "PachiPon"
+APP_VENDOR = "moq"
 APP_VERSION = "0.1.7"
 
-
+# ===== ゲームパラメータ =====
 FOOD_UNITS = 10  # １ゴールドあたりの獲得食糧
 CELL_PRICE_MULTIPLIER = 0.25  # 売却時の価格倍率
+ENCOUNT_THRESHOLD = 12  # エンカウント率の閾値（3d6の期待値）
+ENEMY_ID_BASE = 10  # エネミーのIDは10～の連番
+WEAK_SKILL_RATE = 4.0  # 弱点属性スキルの効果倍率
 
-# キャラメイク時のパラメタ関連
+# ===== キャラメイク時のパラメタ関連 =====
 BASE_PARAM = 3
 INITIAL_MAX_PARAM = 18
 BONUS_POINT = 28
 INITIAL_GOLD = 50
 INITIAL_FOODS = 100
 
-# フィールド上のメッセージウインドウ高さ
-FIELD_MESSAGE_HEIGHT = 56
-
-ENCOUNT_THRESHOLD = 12  # エンカウント率の閾値（3d6の期待値）
-ENEMY_ID_BASE = 10  # エネミーのIDは10～の連番
-WEAK_SKILL_RATE = 4.0  # 弱点属性スキルの効果倍率
-
+# ===== アプリケーション処理設定 =====
 COMMAND_STEPWAIT_FRAME = APP_FPS  # コマンドマネージャの処理待ち間隔（メッセージ表示等）
 DICEROLL_FRAME = int(APP_FPS * 0.6)  # ダイスロールの表示フレーム数
+FIELD_MESSAGE_HEIGHT = 56  # フィールド上のメッセージウインドウ高さ
 
 
-# サウンドID
+# ===== サウンドID =====
 class SoundID(IntEnum):
     CURSOR_VERTICAL = 0
     CURSOR_HORIZONTAL = 1

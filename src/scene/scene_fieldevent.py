@@ -12,6 +12,7 @@ from gameutils.lib.window.window_base import Window
 import service_locater as di
 from event.event_protocol import EventType, EventID
 from field_map import EventPoint
+from assets.asset_map import AssetMap, AssetID
 from command.event_command import PlayEvent, MeetAlly
 from entity.entity_context import EntityContext
 from scene.scene_base import BaseScene
@@ -47,7 +48,9 @@ class SceneFieldEvent(BaseScene):
         di.ref.cmdmgr.push_command(cmd)
 
         # イベント画像の取得
-        self.eventimage: px.Image = px.Image.from_image("assets/image/event01.bmp")
+        # self.eventimage: px.Image = px.Image.from_image("assets/image/event01.bmp")
+        image_path = f"{AssetMap.get_assetpath(AssetID.IMAGE_EVENT_PATH)}/event01.bmp"
+        self.eventimage: px.Image = px.Image.from_image(image_path)
         eventimage_pos = (APP_WIDTH // 2 - self.eventimage.width // 2, 0)
         eventimage_size = (self.eventimage.width, self.eventimage.height)
         self.eventimage_window = Window("large", *eventimage_pos, *eventimage_size, "once")

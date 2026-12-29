@@ -11,10 +11,10 @@ from pathlib import Path
 
 class AssetID(IntEnum):
     PYXRES = auto()
-    SYSCONFIG = auto()
-    KEYCONFIG = auto()
-    SAVEDATA_DIR = auto()
-    SAVEDATA_FILE = auto()
+    # SYSCONFIG = auto()
+    # KEYCONFIG = auto()
+    # SAVEDATA_DIR = auto()
+    # SAVEDATA_FILE = auto()
     IMAGE_CHARA = auto()
     IMAGE_SPLASH = auto()
     IMAGE_TITLE = auto()
@@ -39,6 +39,11 @@ class AssetID(IntEnum):
     IMAGE_EFX_WEAPON = auto()
     IMAGE_EFX_SKILL = auto()
     DATA_ALLYNAME = auto()
+    IMAGE_SHOP_VILLAGE = auto()
+    IMAGE_SHOP_TOWN = auto()
+    IMAGE_SHOP_CITY = auto()
+    IMAGE_ENEMY_PATH = auto()
+    IMAGE_EVENT_PATH = auto()
 
 
 class AssetMap:
@@ -56,7 +61,7 @@ class AssetMap:
             if (parent_path / "main.py").exists():
                 app_root_path = parent_path
                 break
-        cls._asset_path = str(app_root_path) + "\\" + asset_dir
+        cls._asset_path = str(app_root_path / asset_dir)
 
     @classmethod
     def initialize_assetmap(cls) -> None:
@@ -65,8 +70,8 @@ class AssetMap:
         cls._set_assetpath()
         # アセットファイルの定義
         cls._asset_map[AssetID.PYXRES] = f"{cls._asset_path}/assets.pyxres"
-        cls._asset_map[AssetID.SYSCONFIG] = "systemconfig.json"
-        cls._asset_map[AssetID.KEYCONFIG] = "keyconfig.json"
+        # cls._asset_map[AssetID.SYSCONFIG] = "systemconfig.json"
+        # cls._asset_map[AssetID.KEYCONFIG] = "keyconfig.json"
         cls._asset_map[AssetID.IMAGE_CHARA] = f"{cls._asset_path}/image/character16.bmp"
         cls._asset_map[AssetID.IMAGE_SPLASH] = f"{cls._asset_path}/image/pyxel_logo_76x32.png"
         cls._asset_map[AssetID.IMAGE_TITLE] = f"{cls._asset_path}/image/title.bmp"
@@ -86,10 +91,17 @@ class AssetMap:
         cls._asset_map[AssetID.IMAGE_DICE] = f"{cls._asset_path}/image/dice.bmp"
         cls._asset_map[AssetID.DATA_PARAM] = f"{cls._asset_path}/data/desc_param.json"
         cls._asset_map[AssetID.DATA_ALLYNAME] = f"{cls._asset_path}/data/ally_names.json"
-        cls._asset_map[AssetID.IMAGE_EFX_WEAPON] = f"{cls._asset_path}/image/efx_weapon.bmp"
-        cls._asset_map[AssetID.IMAGE_EFX_SKILL] = f"{cls._asset_path}/image/efx_skill.bmp"
-        cls._asset_map[AssetID.SAVEDATA_DIR] = "save/"
-        cls._asset_map[AssetID.SAVEDATA_FILE] = "savedata."
+        cls._asset_map[AssetID.IMAGE_EFX_WEAPON] = f"{cls._asset_path}/image/effect/efx_weapon.bmp"
+        cls._asset_map[AssetID.IMAGE_EFX_SKILL] = f"{cls._asset_path}/image/effect/efx_skill.bmp"
+        # cls._asset_map[AssetID.SAVEDATA_DIR] = "save/"
+        # cls._asset_map[AssetID.SAVEDATA_FILE] = "savedata."
+        cls._asset_map[AssetID.IMAGE_SHOP_VILLAGE] = (
+            f"{cls._asset_path}/image/shop/shop_village.bmp"
+        )
+        cls._asset_map[AssetID.IMAGE_SHOP_TOWN] = f"{cls._asset_path}/image/shop/shop_town.bmp"
+        cls._asset_map[AssetID.IMAGE_SHOP_CITY] = f"{cls._asset_path}/image/shop/shop_city.bmp"
+        cls._asset_map[AssetID.IMAGE_ENEMY_PATH] = f"{cls._asset_path}/image/enemy/"
+        cls._asset_map[AssetID.IMAGE_EVENT_PATH] = f"{cls._asset_path}/image/event/"
 
     @classmethod
     def get_assetpath(cls, asset_id: AssetID) -> str:

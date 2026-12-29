@@ -9,7 +9,8 @@
 import logging
 
 import service_locater as di
-from flag import FlagManager
+
+# from flag import FlagManager
 from item.item_pool import ItemPool, StackPool
 from entity.party import Party
 
@@ -18,12 +19,14 @@ logger = logging.getLogger(__name__)
 
 
 def ios(is_reset: bool):
-    """Initialise Object State"""
+    """Initialize Object State"""
 
-    # サービスロケータ登録：フラグマネージャ
-    logger.info("Initialize - FlagManager")
-    flgmgr = FlagManager()
-    di.register(di.ServiceKey.FLAG_MANAGER, flgmgr)
+    # # サービスロケータ登録：フラグマネージャ
+    # logger.debug("Initialize - FlagManager")
+    # flgmgr = FlagManager()
+    # di.register(di.ServiceKey.FLAG_MANAGER, flgmgr)
+    # フラグ状態の初期化
+    di.ref.flgmgr.init_flag()
 
     # ipl経由の場合は実行不要
     if is_reset:
@@ -33,12 +36,15 @@ def ios(is_reset: bool):
         di.ref.cmdmgr.clear_commands()
 
     # サービスロケータ登録：パーティ
-    logger.info("Initialize - Party")
+    logger.debug("Initialize - Party")
     pt = Party(map=di.ref.map)
     di.register(di.ServiceKey.PARTY, pt)
 
+    # パーティー用情報ウィンドウ定義
+    di.ref.pt.generate_pt_window()
+
     # アイテムデータプール初期化
-    logger.info("Initialize - Item ObjectData")
+    logger.debug("Initialize - Item ObjectData")
     pl_item = ItemPool()
     di.register(di.ServiceKey.ITEMPOOL, pl_item)
     pl_stack = StackPool()

@@ -39,7 +39,8 @@ class MenuSelectConfigTarget(Menu):
     def __init__(self, y: int, build_config_info: Callable) -> None:
         self.build_config_info = build_config_info
         menu_pos = (0, y)
-        menu_shape = [1, 8]
+        # menu_shape = [1, 8]
+        menu_shape = [1, 7]
         super().__init__("basic", *menu_pos, menu_shape, self.__class__.__name__)
         self.cursor_row_offset += 2  # k8x12Sの縦長分対応
 
@@ -51,14 +52,14 @@ class MenuSelectConfigTarget(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if selected_item.menu_action is None:
             errmsg = f"メニューアクション関数が定義されていません：{selected_item.item_label}"
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         result = selected_item.menu_action(*selected_item.action_args)
         return result
@@ -151,9 +152,9 @@ class MenuConfigVolume(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         vol_conf, vol_factor = selected_item.action_args
         match self.target:
@@ -199,9 +200,9 @@ class MenuConfigDisplaySize(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         disp_conf, _ = selected_item.action_args
         di.ref.conf.display_size = disp_conf
@@ -241,9 +242,9 @@ class MenuConfigTextSpeed(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         text_conf, _ = selected_item.action_args
         di.ref.conf.text_speed = text_conf

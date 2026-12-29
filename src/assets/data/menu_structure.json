@@ -19,7 +19,6 @@
     "MenuSelectConfigTarget": [
         [{"id": "ＢＧＭ音量", "action": "set_vol_bgm"}],
         [{"id": "効果音音量", "action": "set_vol_se"}],
-        [{"id": "画面サイズ", "action": "set_dispsize"}],
         [{"id": "全画面表示", "action": "set_fullscreen"}],
         [{"id": "文字待ち時間", "action": "set_textspeed"}],
         [{"id": "カーソル位置", "action": "set_cursorpos"}],

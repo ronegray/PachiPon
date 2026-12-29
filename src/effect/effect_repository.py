@@ -5,7 +5,9 @@
 """
 
 import logging
-import pyxel as px
+
+# import pyxel as px
+from pyxel import Image as pxImage
 from gameutils.base.file.file_system import check_file
 from assets.asset_map import AssetID, AssetMap
 from item.item_protocol import WeaponType
@@ -16,11 +18,10 @@ logger = logging.getLogger(__name__)
 
 
 class EffectRepository:
-    # _efx_weapon_def [type,(image_index, [duration,...])]
     _efx_weapon_def: dict[WeaponType, tuple[int, list[int]]]
-    _image_weapon: px.Image  # = px.Image(0,0)
+    _image_weapon: pxImage
     _efx_skill_def: dict[SkillID, tuple[int, list[int]]]
-    _image_skill: px.Image  # = px.Image(0,0)
+    _image_skill: pxImage
     _efx_size: int = 32
 
     @property
@@ -33,7 +34,7 @@ class EffectRepository:
         path_check = AssetMap.get_assetpath(AssetID.IMAGE_EFX_WEAPON)
         img_path = check_file(path_check)
         if img_path:
-            EffectRepository._image_weapon = px.Image.from_image(path_check)
+            EffectRepository._image_weapon = pxImage.from_image(path_check)
         else:
             errmsg = "武器エフェクト画像ファイルが見つかりません"
             logger.critical(errmsg, exc_info=True)
@@ -42,7 +43,7 @@ class EffectRepository:
         path_check = AssetMap.get_assetpath(AssetID.IMAGE_EFX_SKILL)
         img_path = check_file(path_check)
         if img_path:
-            EffectRepository._image_skill = px.Image.from_image(path_check)
+            EffectRepository._image_skill = pxImage.from_image(path_check)
         else:
             errmsg = "スキルエフェクト画像ファイルが見つかりません"
             logger.critical(errmsg, exc_info=True)
@@ -106,16 +107,16 @@ class EffectRepository:
             SkillID.AUTO_RECOVER: (7, [2, 4, 6, 3]),
         }
 
-    def get_efx(self, effect_id: WeaponType | SkillID) -> tuple[px.Image, list[int]]:
+    def get_efx(self, effect_id: WeaponType | SkillID) -> tuple[pxImage, list[int]]:
         """指定されたIDのエフェクト定義を取得する"""
         match effect_id:
             case WeaponType():
-                efx_images: px.Image = EffectRepository._image_weapon
+                efx_images: pxImage = EffectRepository._image_weapon
                 efx_def = EffectRepository._efx_weapon_def[effect_id]
             case SkillID():
-                efx_images: px.Image = EffectRepository._image_skill
+                efx_images: pxImage = EffectRepository._image_skill
                 efx_def = EffectRepository._efx_skill_def[effect_id]
-        efx_image: px.Image = px.Image(EffectRepository._efx_size * 4, EffectRepository._efx_size)
+        efx_image: pxImage = pxImage(EffectRepository._efx_size * 4, EffectRepository._efx_size)
         efx_image.blt(
             0,
             0,

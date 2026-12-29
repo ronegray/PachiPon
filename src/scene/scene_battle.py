@@ -11,6 +11,7 @@ from random import choice
 import pyxel as px
 from gameutils.base.file.file_system import check_file
 from gameutils.lib.window.window_base import Window
+from assets.asset_map import AssetMap, AssetID
 from const import ENEMY_ID_BASE
 import service_locater as di
 from helper import diceroll
@@ -111,9 +112,12 @@ class SceneBattle(BaseScene):
         self.enemy_id_label = target_enemy_id
 
         # エネミー
-        path = check_file(f"assets/image/{target_enemy_id}.bmp")
+        # path = check_file(f"assets/image/{target_enemy_id}.bmp")
+        image_path = AssetMap.get_assetpath(AssetID.IMAGE_ENEMY_PATH)
+        path = check_file(f"{image_path}/{target_enemy_id}.bmp")
         if path is None:
-            path = check_file("assets/image/unknown.bmp")
+            # path = check_file("assets/image/unknown.bmp")
+            path = check_file(f"{image_path}/unknown.bmp")
         enemy_image = px.Image.from_image(str(path))
 
         if not enemy_id and enemy_count == -1:

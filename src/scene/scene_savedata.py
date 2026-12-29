@@ -4,7 +4,9 @@ import pyxel as px
 from gameutils.base.file.file_system import get_filelist, read_json, check_file, write_json
 from gameutils.base.input.input_system import is_pressed
 from gameutils.lib.window.window_base import Window
-from assets.asset_map import AssetID, AssetMap
+
+# from assets.asset_map import AssetID, AssetMap
+from data_map import DataMap, DataID
 import service_locater as di
 from const import SoundID
 from helper import upper_str, upper_int_spaced, upper_int_zeroed, format_leftright
@@ -103,7 +105,8 @@ class SceneBaseSavedata(BaseScene):
         """初期化"""
         self.situation = "system"
         # データファイルの中身を読み込んで辞書化
-        savedata_pathlist = get_filelist(AssetMap.get_assetpath(AssetID.SAVEDATA_DIR))
+        # savedata_pathlist = get_filelist(AssetMap.get_assetpath(AssetID.SAVEDATA_DIR))
+        savedata_pathlist = get_filelist(DataMap.get_datapath(DataID.SAVEDATA_DIR))
         if savedata_pathlist is None:
             return
 
@@ -316,9 +319,9 @@ class SceneDataSave(SceneBaseSavedata):
 
         # 情報作成時＝データ内容変更時と捉えて、データ内容をファイルに出力
         savefilename = (
-            AssetMap.get_assetpath(AssetID.SAVEDATA_DIR)
-            + AssetMap.get_assetpath(AssetID.SAVEDATA_FILE)
-            + str(slot_no)
+            # AssetMap.get_assetpath(AssetID.SAVEDATA_DIR)
+            # + AssetMap.get_assetpath(AssetID.SAVEDATA_FILE)
+            DataMap.get_datapath(DataID.SAVEDATA_DIR) + f"savedata.{slot_no}"
         )
         path = check_file(savefilename, "w")
         if path is None:

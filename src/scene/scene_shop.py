@@ -7,6 +7,7 @@ import pyxel as px
 from gameutils.lib.window.window_base import Window
 from gameutils.lib.window.window_protocol import WindowAction
 import service_locater as di
+from assets.asset_map import AssetMap, AssetID
 from field_map import PointPlaceType
 from menu.menu_shop import MenuSelectShopCategory
 from scene.scene_base import BaseScene
@@ -39,13 +40,16 @@ class SceneShop(BaseScene):
         match eventpoint.point_type:
             case PointPlaceType.CAPITAL_CITY:
                 enter_message = "ご来店ありがとうございます。\n本日はどういった御用件でしょう？"
-                filename = "assets/image/shop_city.bmp"
+                # filename = "assets/image/shop_city.bmp"
+                filename = AssetMap.get_assetpath(AssetID.IMAGE_SHOP_CITY)
             case PointPlaceType.TOWN:
                 enter_message = "ようこそウチの店へ！\nどんな物を探してるんだ？"
-                filename = "assets/image/shop_town.bmp"
+                # filename = "assets/image/shop_town.bmp"
+                filename = AssetMap.get_assetpath(AssetID.IMAGE_SHOP_TOWN)
             case PointPlaceType.VILLAGE:
                 enter_message = "いらっしゃ～～い\nなんか買っていくかね？"
-                filename = "assets/image/shop_village.bmp"
+                # filename = "assets/image/shop_village.bmp"
+                filename = AssetMap.get_assetpath(AssetID.IMAGE_SHOP_VILLAGE)
             case _:
                 self.message_window.set_message(["ここには　お店は　みあたらない"])
                 self.is_shop = False

@@ -107,8 +107,8 @@ class MusicScoreLibrary:
 
     def load_score(self, score_name: str) -> bool:
         """譜面一覧から指定名の譜面ファイルパスを取得し譜面データをロード"""
-        score_path = self._score_list.get(score_name, "dummy")
-        path = check_file(score_path)
+        score_file = self._score_list.get(score_name, "dummy")
+        path = check_file(f"{ResourcePath.SCORE_PATH}/{score_file}")
         if path is None:
             print("譜面ファイルが見つからない為、このシーンのBGMは再生されません")
             self._score_book[score_name] = []
