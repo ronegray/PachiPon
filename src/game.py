@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 class GameApp:
     def __init__(self):
-        """アプリ環境初期化"""
+        """ゲームループクラス初期化"""
 
         # Pyxel初期化処理
         # logger.debug("Initialize - Pyxel")
