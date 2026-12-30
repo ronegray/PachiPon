@@ -6,12 +6,13 @@ CommandProtocol
 
 import logging
 from typing import Generator
+from random import choice
 import pyxel as px
 import service_locater as di
 from gameutils.base.input.input_system import is_pressed
 from const import SoundID, FOOD_UNITS, APP_FPS
 from helper import diceroll
-from event.event_protocol import EventID
+from event.event_protocol import EventID, EventStat
 from field_map import PointPlaceType, EventPoint
 from command.command_base import CommandBaseSequence, SeqSubCmd
 import command.effect_command as efx_cmd
@@ -45,17 +46,93 @@ class KickEvent(CommandBaseSequence):
 
         # 算出済ダイス値の取得
         dices, final_value = current_point.get_event_dice_values()
+        final_value_copy = final_value.copy()
         # アイテムボーナス（ダイス数追加）
         dice_plus = di.ref.pt.pt_dice_plus()
         dices += dice_plus
-        final_value += [diceroll(1) for _ in range(dice_plus)]
+        final_value_copy += [diceroll(1) for _ in range(dice_plus)]
 
+        # 候補選定とマイナスイベント抑止
+        _local_list_all: list[tuple[EventID, EventStat]] = []
+        _local_list_opened: list[tuple[EventID, EventStat]] = []
+        _local_list_unused: list[tuple[EventID, EventStat]] = []
+        _local_candidate: list[tuple[EventID, EventStat]] = []
+        for event_id, event_stat in current_point.event_list.event_stat.items():
+            _local_list_all.append((event_id, event_stat))
+            if event_stat.is_opened:
+                _local_list_opened.append((event_id, event_stat))
+            else:
+                _local_list_unused.append((event_id, event_stat))
+        if len(_local_list_unused):
+            _local_candidate = _local_list_unused.copy()
+        else:
+            _local_candidate = _local_list_all.copy()
+
+        _reduce_count = 0
+
+        def reduce_minus(
+            list_candidate: list[tuple[EventID, EventStat]], _reduce_count: int
+        ) -> int:
+            # マイナスイベント抑止
+            negative_list: list[tuple[EventID, EventStat]] = [
+                (event_id, event_stat)
+                for event_id, event_stat in list_candidate
+                if event_id
+                in (
+                    EventID.DECREASE_HP,  # HP減
+                    EventID.DECREASE_MP,  # MP減
+                    EventID.DECREASE_GOLD,  # おかね減
+                    EventID.DECREASE_FOOD,  # 食糧減
+                    EventID.LOST_POTION,  # 低級消耗品減
+                    EventID.SURPRISE_BATTLE,  # 強制戦闘
+                    EventID.LOST_HIPOTION,  # 高級消耗品減
+                )
+            ]
+
+            if len(negative_list) and _reduce_count == 0:
+                _reduce_count = di.ref.pt.pt_reduce_negative_count()
+
+            while _reduce_count > 0 and len(negative_list) > 0:
+                _reduce_count -= 1
+                delete_target = choice(negative_list)
+                list_candidate.remove(delete_target)
+                negative_list.remove(delete_target)
+
+            return _reduce_count
+
+        # 未オープン候補リストベースの判定
+        _reduce_count = reduce_minus(_local_candidate, _reduce_count)
+        # 候補リストが0になった場合はオープン済候補で再チェック
+        if len(_local_candidate) <= 0:
+            _local_candidate = _local_list_opened.copy()
+        # 抑止数の余りがあれば再度マイナス抑止
+        if _reduce_count > 0:
+            reduce_minus(_local_candidate, _reduce_count)
+
+        # ダイス目の合わせこみ
+
+        lower_threshold = min([event_stat.threshold for _, event_stat in _local_candidate])
+        # for event_id, event_stat in _local_candidate:
+        diff_val = lower_threshold - sum(final_value_copy)
+        if diff_val > 0:
+            i = 0
+            while True:
+                if final_value_copy[i] < 6:
+                    final_value_copy[i] += 1
+                    diff_val -= 1
+                if diff_val == 0:
+                    break
+                i += 1
+                if i == len(final_value_copy):
+                    i = 0
+
+        # ダイスイベント起動
         effect = di.ref.efxdice
         roll_frames = 60
         yield ["何が起こるか", "　おたのしみ！"]
         save_windowmode = self.display_info.target.window_mode
         self.display_info.target.window_mode = "hold"
-        effect.start(dices, roll_frames, final_value)
+        effect.start(dices, roll_frames, final_value_copy)
         if not di.ref.conf.is_cutin_dice:
             effect.skip()
             self.display_info.graphic_command = effect.get_draw_commands()
@@ -68,36 +145,37 @@ class KickEvent(CommandBaseSequence):
 
         yield from self.wait_finish()
 
-        # イベントが全てオープンになるまで、同じイベントは再実行されない
-        eventlist = {
-            event_id: event_stat
-            for event_id, event_stat in current_point.event_list.event_stat.items()
-            if event_stat.is_opened is False
-        }
-        # マイナスイベント抑止時
-        if di.ref.pt.get_pt_efx("reduce_negative1") or di.ref.pt.get_pt_efx("reduce_negative2"):
-            negative_list = [
-                event_id
-                for event_id in eventlist
-                if event_id
-                in (
-                    EventID.DECREASE_HP,  # HP減
-                    EventID.DECREASE_MP,  # MP減
-                    EventID.DECREASE_GOLD,  # おかね減
-                    EventID.DECREASE_FOOD,  # 食糧減
-                    EventID.LOST_POTION,  # 低級消耗品減
-                    EventID.SURPRISE_BATTLE,  # 強制戦闘
-                    EventID.LOST_HIPOTION,  # 高級消耗品減
-                )
-            ]
-            reduce_negative = di.ref.pt.pt_reduce_negative(negative_list)
-            for event_id in reduce_negative:
-                eventlist.pop(event_id)
-        # 対象が一つもなくなったら全ランダム
-        if len(eventlist) < 1:
-            eventlist = current_point.event_list.event_stat
+        # # イベントが全てオープンになるまで、同じイベントは再実行されない
+        # eventlist = {
+        #     event_id: event_stat
+        #     for event_id, event_stat in current_point.event_list.event_stat.items()
+        #     if event_stat.is_opened is False
+        # }
+        # # マイナスイベント抑止時
+        # if di.ref.pt.get_pt_efx("reduce_negative1") or di.ref.pt.get_pt_efx("reduce_negative2"):
+        #     negative_list = [
+        #         event_id
+        #         for event_id in eventlist
+        #         if event_id
+        #         in (
+        #             EventID.DECREASE_HP,  # HP減
+        #             EventID.DECREASE_MP,  # MP減
+        #             EventID.DECREASE_GOLD,  # おかね減
+        #             EventID.DECREASE_FOOD,  # 食糧減
+        #             EventID.LOST_POTION,  # 低級消耗品減
+        #             EventID.SURPRISE_BATTLE,  # 強制戦闘
+        #             EventID.LOST_HIPOTION,  # 高級消耗品減
+        #         )
+        #     ]
+        #     reduce_negative = di.ref.pt.pt_reduce_negative(negative_list)
+        #     for event_id in reduce_negative:
+        #         eventlist.pop(event_id)
+        # # 対象が一つもなくなったら全ランダム
+        # if len(eventlist) < 1:
+        #     eventlist = current_point.event_list.event_stat
         # 候補内の閾値超えイベントが実際の発生対象
-        for event_id, event_stat in eventlist.items():
+        # for event_id, event_stat in eventlist.items():
+        for event_id, event_stat in _local_candidate:
             if effect.total >= event_stat.threshold:
                 event_stat.is_opened = True
                 current_point.rise_event(event_id)

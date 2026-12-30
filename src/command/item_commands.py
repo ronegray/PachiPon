@@ -37,7 +37,10 @@ def use_item(pkg: item_info_package) -> Generator[list, None, None]:
         for efx in pkg.pre_effects:
             yield from efx()
 
-    yield from effect_func(pkg.command)
+    result = yield from effect_func(pkg.command)
+    # 使用が無意味だった時は消費しない
+    if result is False:
+        return
 
     pkg.consume()
 
@@ -152,13 +155,41 @@ def escape_battle(cmd: CommandBaseAction) -> Generator[list, None, None]:
         ]
 
 
-def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, None]:
-    """マイナス選択肢でダイス振り直し"""
+def override_upperval(item_def: ItemDef) -> Generator[list, None, bool]:
+    """効果の上位／下位の影響"""
+
+    # PT単位効果付与
+    if item_def.effect_value == 1 and di.ref.pt.get_pt_efx(item_def.effect_id + "2"):
+        # 2が既にあったら効果発動しない
+        yield ["既に上位効果が発動済だ・・・"]
+        return False
+    if item_def.effect_value == 2 and di.ref.pt.get_pt_efx(item_def.effect_id + "1"):
+        # 1が既にあったら効果上書き
+        di.ref.pt.remove_pt_efx(item_def.effect_id + "1")  # type: ignore
+        yield ["上位の効果が新たに発動した！"]
+    return True
+
+
+def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, bool]:
+    """イベントのマイナス選択肢の抑止"""
 
     # ファーストメッセージ
     yield [f"{cmd.item_def.name} を 使用した", " "]  # type: ignore
 
+    # # PT単位効果付与
+    # if cmd.item_def.effect_value == 1 and di.ref.pt.get_pt_efx(cmd.item_def.effect_id + "2"):
+    #     # 2が既にあったら効果発動しない
+    #     yield ["既に上位効果が発動済だ・・・"]
+    #     return
+    # if cmd.item_def.effect_value == 2 and di.ref.pt.get_pt_efx(cmd.item_def.effect_id + "1"):
+    #     # 1が既にあったら効果上書き
+    #     di.ref.pt.remove_pt_efx(cmd.item_def.effect_id + "1") # type: ignore
+    #     yield ["上位の効果が新たに発動した！"]
     # PT単位効果付与
+    result = yield from override_upperval(cmd.item_def)  # type: ignore
+    if result is False:
+        return False
+
     di.ref.pt.set_pt_efx(cmd.item_def.effect_id + str(cmd.item_def.effect_value))  # type: ignore
     yield from _efx_item(cmd)
     yield [
@@ -166,6 +197,7 @@ def reduce_negative(cmd: CommandBaseAction) -> Generator[list, None, None]:
         f"{upper_int(int(cmd.item_def.effect_value))}個のマイナス選択肢を除外します",  # type: ignore
         f"一度実行すると{cmd.item_def.name}の効果は消失します",  # type: ignore
     ]
+    return True
 
 
 def dice_plus(cmd: CommandBaseAction) -> Generator[list, None, None]:
