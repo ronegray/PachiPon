@@ -377,7 +377,12 @@ class SceneBattle(BaseScene):
                 # バトルコマンドの定義
                 for member_id in initiative_list:
                     di.ref.cmdmgr.push_command(self.battle_commands[member_id])
+                # 最終コマンドがアイテムの場合は攻撃に変更
                 self.battle_commands.clear()
+                for member in di.ref.pt.get_active_member():
+                    if member.last_command["action"] == "select_item":
+                        member.last_command["action"] = "select_target"
+
         else:
             return None
 

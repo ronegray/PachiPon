@@ -153,5 +153,6 @@ class CommandPackage:
     """Command選択結果のメニュー⇔シーン間受け渡し用パッケージ"""
 
     selected_action: type[CommandBaseAction] | None = None
+    last_action: str = ""
     target_type: SkillTargetType | ItemTargetType | None = None
     selected_args: dict = field(default_factory=dict)

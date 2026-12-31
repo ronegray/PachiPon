@@ -22,6 +22,7 @@ from skill.skill_protocol import SkillTargetType
 from item.item_protocol import ItemTargetType
 import command.entity_battle_command as btl_cmd
 from command.command_base import CommandPackage
+import service_locater as di
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -54,6 +55,13 @@ class MenuBattle(Menu):
         # コマンド入力前に一旦防御体勢解除
         self.ctx.actor.defend(False)
 
+        # 戦闘コマンド記憶のセット
+        if di.ref.conf.is_memory_cursor:
+            logger.debug(f"items={self.menu_items}, last={self.ctx.actor.last_command}")  # type: ignore
+            for i, menu_row in enumerate(self.menu_items):
+                if menu_row[0].menu_action.__name__ == self.ctx.actor.last_command["action"]:  # type: ignore
+                    self.cursor_position[1] = i
+
     def draw(self):
         """名前ウインドウの下部を隠す為順序制御"""
         self.namewindow.draw()
@@ -76,6 +84,9 @@ class MenuBattle(Menu):
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
+        self.command_package.last_action = (
+            selected_item.menu_action.__name__
+        )  # 最終コマンド一時格納
         result = selected_item.menu_action(*selected_item.action_args)
 
         return result
