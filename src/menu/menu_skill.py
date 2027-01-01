@@ -75,8 +75,8 @@ class MenuSelectSkillBattle(Menu):
                     for c, menu_col in enumerate(menu_row):
                         if (
                             menu_col.action_args[0].def_id
-                            == self.ctx.actor.last_command["skill_id"]
-                        ):  # type: ignore
+                            == self.ctx.actor.last_command["skill_id"]  # type: ignore
+                        ):
                             self.cursor_position[0] = c
                             self.cursor_position[1] = r
 
