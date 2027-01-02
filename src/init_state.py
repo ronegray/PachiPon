@@ -50,47 +50,47 @@ def ios(is_reset: bool):
     pl_stack = StackPool()
     di.register(di.ServiceKey.STACKPOOL, pl_stack)
 
-    """リリース時は削除する"""
-    # プロトタイプ用初期アイテム (items.jsonの全アイテムを2つずつ作成)
-    di.ref.pt.regist_dummy_hero()
-    di.ref.pt.regist_dummy_hero()
-    di.ref.pt.regist_dummy_hero()
-    from item.item_protocol import ItemState, ItemID
+    # """リリース時は削除する"""
+    # # プロトタイプ用初期アイテム (items.jsonの全アイテムを2つずつ作成)
+    # di.ref.pt.regist_dummy_hero()
+    # di.ref.pt.regist_dummy_hero()
+    # di.ref.pt.regist_dummy_hero()
+    # from item.item_protocol import ItemState, ItemID
 
-    for item_def_id, item_def in di.ref.itemrps.get_all_definitions().items():
-        for _ in range(5):
-            if item_def.stackable:
-                di.ref.pl_stack.add(
-                    # item_def_id, ItemState.BAG, 1
-                    item_def_id,
-                    1,
-                )  # スタック可能な場合は1つずつ追加
-            else:
-                di.ref.pl_item.create(
-                    item_def_id, ItemState.BAG
-                )  # スタック不可の場合はインスタンスを作成
+    # for item_def_id, item_def in di.ref.itemrps.get_all_definitions().items():
+    #     for _ in range(5):
+    #         if item_def.stackable:
+    #             di.ref.pl_stack.add(
+    #                 # item_def_id, ItemState.BAG, 1
+    #                 item_def_id,
+    #                 1,
+    #             )  # スタック可能な場合は1つずつ追加
+    #         else:
+    #             di.ref.pl_item.create(
+    #                 item_def_id, ItemState.BAG
+    #             )  # スタック不可の場合はインスタンスを作成
 
-    from entity.equipments import EquipSlot
+    # from entity.equipments import EquipSlot
 
-    for member in di.ref.pt.get_allmember():
-        pooled_item = di.ref.pl_item.get_by_category(ItemID.SACREDWEAPON)
-        member.equipments.equip_on_pool(EquipSlot.WEAPON, list(pooled_item.items())[-1])
-        pooled_item = di.ref.pl_item.get_by_category(ItemID.HOLYGUARD)
-        member.equipments.equip_on_pool(EquipSlot.GUARDER, list(pooled_item.items())[-1])
-        pooled_item = di.ref.pl_item.get_by_category(ItemID.HISPDAMULET)
-        member.equipments.equip_on_pool(EquipSlot.ACCESSORY_1, list(pooled_item.items())[-1])
-        pooled_item = di.ref.pl_item.get_by_category(ItemID.HILCKAMULET)
-        member.equipments.equip_on_pool(EquipSlot.ACCESSORY_2, list(pooled_item.items())[-1])
-        member.equipments.equip_on_consume(EquipSlot.CONSUME_1, ItemID.HEALPOT)
-        member.equipments.equip_on_consume(EquipSlot.CONSUME_2, ItemID.MAGICPOT)
+    # for member in di.ref.pt.get_allmember():
+    #     pooled_item = di.ref.pl_item.get_by_category(ItemID.SACREDWEAPON)
+    #     member.equipments.equip_on_pool(EquipSlot.WEAPON, list(pooled_item.items())[-1])
+    #     pooled_item = di.ref.pl_item.get_by_category(ItemID.HOLYGUARD)
+    #     member.equipments.equip_on_pool(EquipSlot.GUARDER, list(pooled_item.items())[-1])
+    #     pooled_item = di.ref.pl_item.get_by_category(ItemID.HISPDAMULET)
+    #     member.equipments.equip_on_pool(EquipSlot.ACCESSORY_1, list(pooled_item.items())[-1])
+    #     pooled_item = di.ref.pl_item.get_by_category(ItemID.HILCKAMULET)
+    #     member.equipments.equip_on_pool(EquipSlot.ACCESSORY_2, list(pooled_item.items())[-1])
+    #     member.equipments.equip_on_consume(EquipSlot.CONSUME_1, ItemID.HEALPOT)
+    #     member.equipments.equip_on_consume(EquipSlot.CONSUME_2, ItemID.MAGICPOT)
 
-    from skill.skill_protocol import SkillID
+    # from skill.skill_protocol import SkillID
 
-    # di.ref.hero.skills.learn_skill(SkillID.SACRED_ARROW)
-    pt.get_member(1).skills.learn_skill(SkillID.SACRED_ARROW)
-    # di.ref.mem2.skills.learn_skill(SkillID.HEALING_HAND)
-    pt.get_member(2).skills.learn_skill(SkillID.HEALING_HAND)
-    pt.get_member(2).skills.learn_skill(SkillID.ANGEL_STAIR)
-    pt.get_member(2).skills.learn_skill(SkillID.BLIZZARD)
-    pt.get_member(2).skills.learn_skill(SkillID.FIRE_BOLT)
-    pt.get_member(2).skills.learn_skill(SkillID.CURSE_PAIN)
+    # # di.ref.hero.skills.learn_skill(SkillID.SACRED_ARROW)
+    # pt.get_member(1).skills.learn_skill(SkillID.SACRED_ARROW)
+    # # di.ref.mem2.skills.learn_skill(SkillID.HEALING_HAND)
+    # pt.get_member(2).skills.learn_skill(SkillID.HEALING_HAND)
+    # pt.get_member(2).skills.learn_skill(SkillID.ANGEL_STAIR)
+    # pt.get_member(2).skills.learn_skill(SkillID.BLIZZARD)
+    # pt.get_member(2).skills.learn_skill(SkillID.FIRE_BOLT)
+    # pt.get_member(2).skills.learn_skill(SkillID.CURSE_PAIN)

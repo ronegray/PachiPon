@@ -28,7 +28,8 @@ class ResourcePath:  # (StrEnum):
 
     # FONT_BASIC  = "gameutils/base/text/k8x12S.bdf"
     # FONT_LARGE  = "gameutils/base/text/umplus_j10r.bdf"
-    FONT_BASIC = f"{app_root_path}/assets/font/k8x12S.bdf"
+    # FONT_BASIC = f"{app_root_path}/assets/font/k8x12S.bdf"
+    FONT_BASIC = f"{app_root_path}/assets/font/k8x12.bdf"
     # FONT_LARGE = "assets/font/umplus_j10r.bdf"
     # FONT_BASIC = "assets/font/umplus_j10r.bdf"
     FONT_LARGE = f"{app_root_path}/assets/font/umplus_j12r.bdf"

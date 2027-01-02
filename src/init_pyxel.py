@@ -50,6 +50,7 @@ def ipa() -> None:
 
     # フォント管理クラス初期化
     FontManager.initialize()
+    FontManager._fontdata["basic"].height = 9  # 無理やりフォント高を調整
 
     # サウンド管理クラス初期化
     sndmgr = SoundManager()
