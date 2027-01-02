@@ -12,6 +12,8 @@ from scene.scene_base import BaseScene
 from scene.scene_battle import SceneBattle
 from command.command_base import CommandPackage
 from menu.menu_battle import MenuBattle
+from entity.character import Character
+from skill.skill_protocol import SkillDef
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -82,6 +84,12 @@ class SceneBattleMenu(BaseScene):
                     self.message_window,
                     sel_cmd_dict=self.command_package.selected_args,
                 )
+                # 最終コマンド更新は常時
+                if isinstance(self.ctx.actor, Character):
+                    self.ctx.actor.last_command["action"] = self.command_package.last_action
+                    skill_def = self.command_package.selected_args.get("skillinfo", None)
+                    if isinstance(skill_def, SkillDef):
+                        self.ctx.actor.last_command["skill_id"] = skill_def.def_id
                 di.ref.scnmgr.previous_scene(False)
 
     def draw(self):

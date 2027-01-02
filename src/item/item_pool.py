@@ -41,9 +41,9 @@ class ItemPool:
 
     def destroy(self, iid: int) -> None:
         """アイテムを破棄し、IDを再利用可能にする"""
-        print(f"削除前 {len(self._items)}")
+        logger.debug(f"削除前 {len(self._items)}")
         self._items.pop(iid, None)
-        print(f"削除後 {len(self._items)}")
+        logger.debug(f"削除後 {len(self._items)}")
         self._free.append(iid)
 
     def get(self, iid: int) -> PoolEntry | None:

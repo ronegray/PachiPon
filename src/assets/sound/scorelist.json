@@ -1,9 +1,10 @@
 {
-    "title": "assets/sound/title.txt",
-    "field": "assets/sound/field.txt",
-    "battle": "assets/sound/battle.txt",
-    "defeat": "assets/sound/defeat.txt",
-    "shop": "assets/sound/shop.txt",
-    "event_slow": "assets/sound/event_slow.txt",
-    "event_normal": "assets/sound/event_normal.txt"
+    "title": "title.txt",
+    "field": "field.txt",
+    "battle": "battle.txt",
+    "defeat": "defeat.txt",
+    "shop": "shop.txt",
+    "event_slow": "event_slow.txt",
+    "event_normal": "event_normal.txt",
+    "event_hard": "event_normal.txt"
 }

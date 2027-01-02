@@ -6,6 +6,7 @@
 - 設定の保存・呼び出し
 """
 
+import logging
 from dataclasses import dataclass, field
 import pyxel as px
 from gameutils.input_protocol import (
@@ -15,9 +16,12 @@ from gameutils.input_protocol import (
     is_action_name,
     InputHandler,
 )
-from gameutils.libconfig import ResourcePath
+
+# from gameutils.libconfig import ResourcePath
 from gameutils.base.file.file_system import check_file, write_json, read_json
 
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 # 入力関連定数
 _ANALOG_THRESHOLD_XY = 0x3FFF  # アナログレバー閾値
@@ -220,14 +224,16 @@ def _resolve_bind_map(
     return {action: section.get(action, default) for action, default in defaults.items()}
 
 
-def initialize_input(fps: int = 30) -> None:
+_config_file_path: str
+
+
+def initialize_input(fps: int = 30, confpath: str = "") -> None:
     """入力機能の初期化"""
     # FPS設定
-    global _GAME_FPS
+    global _GAME_FPS, _config_file_path
     _GAME_FPS = fps
+    _config_file_path = confpath
     # 一括バインド
-    # _bind_all_actions("pad")
-    # _bind_all_actions("kbd")
     for target in ("pad", "kbd"):
         _bind_all_actions(target, _resolve_bind_map(target, None))
 
@@ -243,12 +249,12 @@ def keybind(
         case "pad":
             # rust>pyxel-platform>key.rsより
             if key_code < px.GAMEPAD1_AXIS_LEFTX:
-                print(f"Warning: {action_name} to {key_code} is not a valid Pad code.")
+                logger.debug(f"Warning: {action_name} to {key_code} is not a valid Pad code.")
                 return False
             target_bindings = _bindings_pad
         case "kbd":
             if key_code >= px.MOUSE_POS_X:
-                print(f"Warning: {action_name} to {key_code} is not a valid keyboard code.")
+                logger.debug(f"Warning: {action_name} to {key_code} is not a valid keyboard code.")
                 return False
             target_bindings = _bindings_kbd
 
@@ -436,16 +442,18 @@ def _generate_handler(key_code: int, input_sign: int = 1) -> InputHandler:
 def save_keyconfig():
     """jsonファイルとして設定を保存"""
     key_config_data = {"pad": get_keymap("pad"), "kbd": get_keymap("kbd")}
-    path = check_file(ResourcePath.CONFIG_KEYS, "w")
+    # path = check_file(ResourcePath.CONFIG_KEYS, "w")
+    path = check_file(_config_file_path, "w")
     if path is not None:
         write_json(path, key_config_data)
 
 
 def load_keyconfig():
     """jsonファイルからキーコードのマッピングを呼び出し、判定関数を再生成"""
-    path = check_file(ResourcePath.CONFIG_KEYS, "r")
+    # path = check_file(ResourcePath.CONFIG_KEYS, "r")
+    path = check_file(_config_file_path, "r")
     if path is None:
-        initialize_input(_GAME_FPS)
+        initialize_input(_GAME_FPS, _config_file_path)
         return
 
     try:
@@ -454,8 +462,8 @@ def load_keyconfig():
             _bind_all_actions(target, _resolve_bind_map(target, loaded_data))
     except Exception:
         # ファイルが壊れていた場合はデフォルト設定のまま進行
-        print("設定ファイルが破損しているため、デフォルト値を使用します。")
-        initialize_input(_GAME_FPS)
+        logger.debug("設定ファイルが破損しているため、デフォルト値を使用します。")
+        initialize_input(_GAME_FPS, _config_file_path)
 
 
 def _sec_to_frames(seconds):

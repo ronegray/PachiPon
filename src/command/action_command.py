@@ -31,7 +31,10 @@ class learn_skill(CommandBaseAction):
         item_def: ItemDef = self.kwargs["sel_cmd_dict"]["item_def"]
 
         # ファーストメッセージ
-        yield [f"{item_def.name} を 使用した", "習得スキルを選択してください"]
+        # yield [f"{item_def.name} を 使用した", "習得スキルを選択してください"]
+        self.display_info.message = [f"{item_def.name} を 使用した", "習得スキルを選択してください"]
+        self.display_info.is_change = True
+        yield [SeqSubCmd.WAIT, 0]
 
         # 習得対象スキルリストの生成
         self.skill_list = []

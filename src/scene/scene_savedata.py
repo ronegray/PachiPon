@@ -1,10 +1,13 @@
+import logging
 from datetime import datetime
 from pathlib import Path
 import pyxel as px
 from gameutils.base.file.file_system import get_filelist, read_json, check_file, write_json
 from gameutils.base.input.input_system import is_pressed
 from gameutils.lib.window.window_base import Window
-from assets.asset_map import AssetID, AssetMap
+
+# from assets.asset_map import AssetID, AssetMap
+from data_map import DataMap, DataID
 import service_locater as di
 from const import SoundID
 from helper import upper_str, upper_int_spaced, upper_int_zeroed, format_leftright
@@ -13,6 +16,9 @@ from entity.party import Party
 from entity.player_sprite import PlayerSprite
 from field_map import MapGraph
 from scene.scene_base import BaseScene
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 
 class SceneBaseSavedata(BaseScene):
@@ -103,7 +109,8 @@ class SceneBaseSavedata(BaseScene):
         """初期化"""
         self.situation = "system"
         # データファイルの中身を読み込んで辞書化
-        savedata_pathlist = get_filelist(AssetMap.get_assetpath(AssetID.SAVEDATA_DIR))
+        # savedata_pathlist = get_filelist(AssetMap.get_assetpath(AssetID.SAVEDATA_DIR))
+        savedata_pathlist = get_filelist(DataMap.get_datapath(DataID.SAVEDATA_DIR))
         if savedata_pathlist is None:
             return
 
@@ -245,9 +252,9 @@ class SceneDataLoad(SceneBaseSavedata):
         di.ref.cmdmgr.clear_commands()
         # アイテムデータの復旧
         di.ref.pl_stack.load_stack(savedata["pl_stack"], savedata.get("ver", 0))
-        print(di.ref.pl_stack._stacks)
+        logger.debug(di.ref.pl_stack._stacks)
         di.ref.pl_item.load_item(savedata["pl_item"])
-        print(di.ref.pl_item._items)
+        logger.debug(di.ref.pl_item._items)
         # マップデータの初期化
         map = MapGraph()
         di.register(di.ServiceKey.MAPGRAPH, map)
@@ -316,9 +323,9 @@ class SceneDataSave(SceneBaseSavedata):
 
         # 情報作成時＝データ内容変更時と捉えて、データ内容をファイルに出力
         savefilename = (
-            AssetMap.get_assetpath(AssetID.SAVEDATA_DIR)
-            + AssetMap.get_assetpath(AssetID.SAVEDATA_FILE)
-            + str(slot_no)
+            # AssetMap.get_assetpath(AssetID.SAVEDATA_DIR)
+            # + AssetMap.get_assetpath(AssetID.SAVEDATA_FILE)
+            DataMap.get_datapath(DataID.SAVEDATA_DIR) + f"savedata.{slot_no}"
         )
         path = check_file(savefilename, "w")
         if path is None:

@@ -22,7 +22,11 @@ class FlagID(IntEnum):
 
 class FlagManager:
     def __init__(self) -> None:
-        self._flags: set[FlagID] = set()
+        self._flags: set[FlagID]  # = set()
+        self.init_flag()
+
+    def init_flag(self) -> None:
+        self._flags = set()
 
     def set_flag(self, flag: FlagID) -> None:
         self._flags.add(flag)

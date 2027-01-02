@@ -102,7 +102,7 @@ class MenuNameEntry(Menu):
         """入力名前文字列の末尾に追加"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         match selected_item.item_label:
             case "ED":

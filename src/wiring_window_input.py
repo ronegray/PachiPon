@@ -16,8 +16,6 @@ input_system は window パッケージを知らない。両者の存在を知�
 呼び出しタイミング:
 - ゲーム起動時、load_keyconfig()（または initialize_input()）の直後に1回呼べば良い。
   以降、キーコンフィグ画面でのリバインドがあっても再配線は不要。
-
-# NOTE: 実際のパッケージ構成に合わせて import パスを調整すること。
 """
 
 from typing import get_args

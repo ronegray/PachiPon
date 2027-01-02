@@ -17,11 +17,12 @@ from gameutils.lib.window.window_base import (
     RsltDiscard,
 )
 from const import SoundID
-
+import service_locater as di
 from entity.entity_context import EntityContext
 from skill.skill_protocol import SkillDef, SkillTargetType
 from command.command_base import CommandPackage, CommandBaseAction
 from .helper_build_list import generate_item_list, set_actor_name, change_target_item
+
 
 # ロギング設定
 logger = logging.getLogger(__name__)
@@ -65,21 +66,35 @@ class MenuSelectSkillBattle(Menu):
             sub_size = (self.width, info_height)
         self.windows["sub"] = Window("basic", *sub_pos, *sub_size, "sub")
 
+        # 戦闘コマンド記憶のセット
+        if di.ref.conf.is_memory_cursor:
+            if self.item_count > 0:
+                logger.debug(f"items={self.menu_items}")
+                logger.debug(f"last={self.ctx.actor.last_command}")  # type: ignore
+                for r, menu_row in enumerate(self.menu_items):
+                    for c, menu_col in enumerate(menu_row):
+                        if (
+                            menu_col.action_args[0].def_id
+                            == self.ctx.actor.last_command["skill_id"]  # type: ignore
+                        ):
+                            self.cursor_position[0] = c
+                            self.cursor_position[1] = r
+
         self.target_item: dict
         change_target_item(self)
 
-        # フィールド時は利用者名前ウインドウ
-        if self.ctx.situation == "field":
-            namewindow_height = Window._chip_size + 16
-            self.windows["sub2"] = Window(
-                "basic",
-                menu_pos[0],
-                menu_pos[1] - namewindow_height,
-                self.width,
-                namewindow_height,
-                "sub",
-            )
-            self.windows["sub2"].set_message([self.ctx.actor.param.name])
+        # # フィールド時は利用者名前ウインドウ
+        # if self.ctx.situation == "field":
+        #     namewindow_height = Window._chip_size + 16
+        #     self.windows["sub2"] = Window(
+        #         "basic",
+        #         menu_pos[0],
+        #         menu_pos[1] - namewindow_height,
+        #         self.width,
+        #         namewindow_height,
+        #         "sub",
+        #     )
+        #     self.windows["sub2"].set_message([self.ctx.actor.param.name])
 
     def move_cursor(self) -> bool:
         """カーソル移動時に詳細ウインドウの内容を書き換える"""
@@ -95,7 +110,7 @@ class MenuSelectSkillBattle(Menu):
             selected_item = self.menu_items[pos_y][pos_x]
         except IndexError:
             return RsltContinue()
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if self.item_count == 0:
             return RsltContinue()
@@ -232,7 +247,7 @@ class MenuSelectSkillField(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if selected_item.menu_action is None:
             return RsltContinue()

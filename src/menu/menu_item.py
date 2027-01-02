@@ -50,14 +50,14 @@ class MenuSelectItemCategory(Menu):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if selected_item.menu_action is None:
             errmsg = f"メニューアクション関数が定義されていません：{selected_item.item_label}"
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
 
         result = selected_item.menu_action(*selected_item.action_args)
         return result
@@ -215,7 +215,7 @@ class MenuUseItem(MenuItemBase):
         self.inventory_count = len(filtereddict)
         for key, val in filtereddict.items():
             if val > 0:
-                print(key, val)
+                logger.debug(key, val)
         if self.inventory_count <= 0:
             self.item_list = [[[{"id": "該当なし", "action": "None", "args": [""]}]]]
         else:
@@ -255,7 +255,7 @@ class MenuUseItem(MenuItemBase):
         """選択メニュー項目の処理を実行"""
         pos_x, pos_y = self.cursor_position
         selected_item = self.menu_items[pos_y][pos_x]
-        logger.info(selected_item)
+        logger.debug(selected_item)
 
         if self.inventory_count == 0:
             return RsltContinue()
@@ -264,7 +264,7 @@ class MenuUseItem(MenuItemBase):
             logger.critical(errmsg, exc_info=True)
             raise ValueError(errmsg)
 
-        logger.info(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
+        logger.debug(f"選択メニュー実行：{self.menu_items[self.cursor_position[1]][0].item_label}")
         result = selected_item.menu_action(*selected_item.action_args)
 
         return result
@@ -309,14 +309,12 @@ class UseItemField(CommandBaseAction):
         pl_stack: StackPool = self.kwargs["sel_cmd_dict"]["source"]
 
         from command.item_commands import item_info_package, use_item
-        # from command.effect_command import efx_screen_flash
 
         yield from use_item(
             item_info_package(
                 command=self,
                 item_def=self.item_def,
                 consume=lambda: pl_stack.remove(self.item_def.def_id),
-                # after_effects=[lambda dsp=self.display_info: efx_screen_flash(dsp, px.COLOR_WHITE)],
             )
         )
         return

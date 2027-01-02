@@ -9,7 +9,7 @@
 import logging
 from dataclasses import asdict
 import pyxel as px
-from assets.asset_map import AssetID, AssetMap
+from data_map import DataID, DataMap
 from gameutils.base.file.file_system import check_file, write_json
 from gameutils.base.input.input_system import get_keymap
 from gameutils.base.text.text_manager import shadowed_text
@@ -19,7 +19,7 @@ import service_locater as di
 from menu.menu_config import MenuSelectConfigTarget
 from config import (
     CONF_VOLUME,
-    CONF_DISP_SIZE,
+    # CONF_DISP_SIZE,
     CONF_TEXT_SPEED,
     ASSIGNABLE_KEY_ACTIONS,
     KEYNAME_MAP,
@@ -85,9 +85,9 @@ class SceneConfig(BaseScene):
         # 設定
         self.config_info.append(f"ＢＧＭ音量　：{CONF_VOLUME[di.ref.conf.vol_bgm]['label']}")
         self.config_info.append(f"効果音音量　：{CONF_VOLUME[di.ref.conf.vol_se]['label']}")
-        self.config_info.append(
-            f"画面サイズ　：{CONF_DISP_SIZE[di.ref.conf.display_size]['label']}"
-        )
+        # self.config_info.append(
+        #     f"画面サイズ　：{CONF_DISP_SIZE[di.ref.conf.display_size]['label']}"
+        # )
         fulsc = "する" if di.ref.conf.is_fullscreen else "しない"
         self.config_info.append(f"全画面表示　：{fulsc}")
         self.config_info.append(f"文字送り待ち：{CONF_TEXT_SPEED[di.ref.conf.text_speed]['label']}")
@@ -100,7 +100,7 @@ class SceneConfig(BaseScene):
         keyassign = self.build_keyassign_matrix()
 
         # 情報作成時＝データ内容変更時と捉えて、データ内容をファイルに出力
-        path = check_file(AssetMap.get_assetpath(AssetID.SYSCONFIG), "w")
+        path = check_file(DataMap.get_datapath(DataID.SYSCONFIG), "w")
         if path is None:
             raise SystemError("コンフィグファイルが出力出来ません")
         write_json(path, asdict(di.ref.conf))

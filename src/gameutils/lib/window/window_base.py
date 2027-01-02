@@ -308,13 +308,6 @@ class Window:
 
     def drawText(self, x: int, y: int, text_list: list, col: int = px.COLOR_WHITE):
         for i, data in enumerate(text_list):
-            # px.text(
-            #     x,
-            #     y + (i * int(self.fontdata.height * 1.5)),
-            #     data[0],
-            #     col=col,
-            #     font=self.font,
-            # )
             draw_text(
                 x,
                 y + (i * int(self.fontdata.height * 1.5)),
@@ -341,13 +334,6 @@ class Window:
         pos_y = self.y + self._chip_size + offset_y
         if self.window_mode == "page":
             text = "" if not self.message_list else self.message_list[0]
-            # px.text(
-            #     pos_x,
-            #     pos_y + (0 * int(self.fontdata.height * 1.5)),
-            #     text,
-            #     px.COLOR_WHITE,
-            #     font=self.font,
-            # )
             draw_text(
                 pos_x,
                 pos_y + (0 * int(self.fontdata.height * 1.5)),
@@ -358,13 +344,6 @@ class Window:
             )
         else:
             for i, text in enumerate(self.message_list):
-                # px.text(
-                #     pos_x,
-                #     pos_y + (i * int(self.fontdata.height * 1.5)),
-                #     text,
-                #     px.COLOR_WHITE,
-                #     font=self.font,
-                # )
                 draw_text(
                     pos_x,
                     pos_y + (i * int(self.fontdata.height * 1.5)),

@@ -429,23 +429,33 @@ class Party:
             dices = 2
         return dices
 
-    def pt_reduce_negative(self, negative_list: list) -> list:
-        """パーティー単位の抑止対象マイナス効果"""
-        reduce_negative = []
-        targets = 0
+    # def pt_reduce_negative(self, negative_list: list) -> list:
+    #     """パーティー単位の抑止対象マイナス効果"""
+    #     reduce_negative = []
+    #     targets = 0
+    #     if self.get_pt_efx("reduce_negative1"):
+    #         di.ref.pt.remove_pt_efx("reduce_negative1")
+    #         targets = 1
+    #     if self.get_pt_efx("reduce_negative2"):
+    #         di.ref.pt.remove_pt_efx("reduce_negative2")
+    #         targets = min(2, len(negative_list))
+    #     idx = [i for i in range(len(negative_list))]
+    #     while targets > 0:
+    #         target = px.rndi(0, len(idx) - 1)
+    #         idx.pop(target)
+    #         reduce_negative.append(negative_list.pop(target))
+    #         targets -= 1
+    #     return reduce_negative
+    def pt_reduce_negative_count(self) -> int:
+        """次のランダムイベントから抑止するマイナス効果の数を取得"""
+        result = 0
         if self.get_pt_efx("reduce_negative1"):
             di.ref.pt.remove_pt_efx("reduce_negative1")
-            targets = 1
+            result = 1
         if self.get_pt_efx("reduce_negative2"):
             di.ref.pt.remove_pt_efx("reduce_negative2")
-            targets = min(2, len(negative_list))
-        idx = [i for i in range(len(negative_list))]
-        while targets > 0:
-            target = px.rndi(0, len(idx) - 1)
-            idx.pop(target)
-            reduce_negative.append(negative_list.pop(target))
-            targets -= 1
-        return reduce_negative
+            result = 2
+        return result
 
     def earn_gold(self, gold: int) -> int:
         """獲得ゴールドをPTに加算し総額を取得"""

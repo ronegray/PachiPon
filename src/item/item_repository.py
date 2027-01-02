@@ -53,7 +53,7 @@ class ItemRepository:
                         is_percent=details.get("is_percent", False),
                     )
                 else:
-                    print(f"Warning: ItemID.{item_name} is not defined in ItemID enum.")
+                    logger.debug(f"Warning: ItemID.{item_name} is not defined in ItemID enum.")
 
     def get_def(self, def_id: ItemID) -> ItemDef:
         """指定されたIDのアイテム定義を取得する"""

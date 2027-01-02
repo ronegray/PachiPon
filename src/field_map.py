@@ -274,7 +274,7 @@ class MapGraph:
         self.load_mapdata()
 
     def load_mapimage(self) -> None:
-        """マップ画像データの遅延ロード（pyxpalロード後に実行）"""
+        """画像データの遅延ロード（pyxpalロード後に実行）"""
         self.map_img = px.Image.from_image(AssetMap.get_assetpath(AssetID.IMAGE_MAP))
         self.map_img_width = self.map_img.width
         self.map_img_height = self.map_img.height

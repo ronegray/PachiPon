@@ -49,7 +49,7 @@ class DiceRollEffect:
         self._final_positions: list[list[float]] = []  # 確定後のスナップ先
 
     def load_diceimage(self) -> None:
-        """マップ画像データの遅延ロード（pyxpalロード後に実行）"""
+        """画像データの遅延ロード（pyxpalロード後に実行）"""
         self.dice_img = px.Image.from_image(AssetMap.get_assetpath(AssetID.IMAGE_DICE))
 
     def _make_final_positions(self, count: int) -> list[list[float]]:

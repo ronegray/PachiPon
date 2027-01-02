@@ -31,6 +31,7 @@ class Character(EntityBase):
         super().__init__(param, sprite, chara_id)
         self.sprite_type = sprite_type
         self.equipments: Equips = Equips(self.chara_id)  # Equipmentsを初期化
+        self.last_command: dict[str, str | int] = {"action": "", "skill_id": SkillID.DUMMY}
 
         # 経験値テーブルデータが無い場合は読み込み
         if not Character._exp_table:

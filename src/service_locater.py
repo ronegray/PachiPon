@@ -63,12 +63,12 @@ def register(key: ServiceKey, instance: Any) -> None:
     if _service_container.get(key):
         logger.warning(f"キーとインスタンスは登録済です:{key, type(instance)}")
     _service_container[key] = instance
-    logger.info(f"サービス登録:{key.name, type(instance)}")
+    logger.debug(f"サービス登録:{key.name, type(instance)}")
 
 
 def show() -> dict:
     """登録済サービスコンテナ情報を参照"""
-    logger.info(_service_container)
+    logger.debug(_service_container)
     return _service_container
 
 
