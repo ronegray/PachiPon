@@ -215,7 +215,7 @@ class MenuUseItem(MenuItemBase):
         self.inventory_count = len(filtereddict)
         for key, val in filtereddict.items():
             if val > 0:
-                print(key, val)
+                logger.debug(key, val)
         if self.inventory_count <= 0:
             self.item_list = [[[{"id": "該当なし", "action": "None", "args": [""]}]]]
         else:

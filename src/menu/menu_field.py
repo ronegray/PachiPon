@@ -78,7 +78,7 @@ class MenuField(Menu):
 
     def equip_item(self):
         """装備選択メニューを開く"""
-        print("equip_item")
+        logger.debug("equip_item")
         from menu.menu_equip import MenuSelectEquipSlot
 
         return RsltPush(MenuSelectEquipSlot, self)

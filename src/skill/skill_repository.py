@@ -49,7 +49,7 @@ class SkillRepository:
                     is_percent=details.get("is_percent", False),
                 )
             else:
-                print(f"Warning: EffectID.{efx_name} is not defined in EffectID enum.")
+                logger.debug(f"Warning: EffectID.{efx_name} is not defined in EffectID enum.")
 
     @classmethod
     def get_def(cls, def_id: SkillID) -> SkillDef | None:

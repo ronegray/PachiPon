@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 from pathlib import Path
 import pyxel as px
@@ -15,6 +16,9 @@ from entity.party import Party
 from entity.player_sprite import PlayerSprite
 from field_map import MapGraph
 from scene.scene_base import BaseScene
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 
 class SceneBaseSavedata(BaseScene):
@@ -248,9 +252,9 @@ class SceneDataLoad(SceneBaseSavedata):
         di.ref.cmdmgr.clear_commands()
         # アイテムデータの復旧
         di.ref.pl_stack.load_stack(savedata["pl_stack"], savedata.get("ver", 0))
-        print(di.ref.pl_stack._stacks)
+        logger.debug(di.ref.pl_stack._stacks)
         di.ref.pl_item.load_item(savedata["pl_item"])
-        print(di.ref.pl_item._items)
+        logger.debug(di.ref.pl_item._items)
         # マップデータの初期化
         map = MapGraph()
         di.register(di.ServiceKey.MAPGRAPH, map)

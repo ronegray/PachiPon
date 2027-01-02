@@ -100,7 +100,7 @@ class MusicScoreLibrary:
         """譜面一覧を読み込み、譜面"""
         path = check_file(ResourcePath.SCORE_LIST)
         if path is None:
-            print("譜面ファイル一覧が見つからない為、BGMは再生されません")
+            logger.debug("譜面ファイル一覧が見つからない為、BGMは再生されません")
             return False
         self._score_list = read_json(path)
         return True
@@ -110,7 +110,7 @@ class MusicScoreLibrary:
         score_file = self._score_list.get(score_name, "dummy")
         path = check_file(f"{ResourcePath.SCORE_PATH}/{score_file}")
         if path is None:
-            print("譜面ファイルが見つからない為、このシーンのBGMは再生されません")
+            logger.debug("譜面ファイルが見つからない為、このシーンのBGMは再生されません")
             self._score_book[score_name] = []
             return False
         score = read_string(path)
@@ -155,7 +155,7 @@ class SoundManager:
     def set_basegain_factor(self, factor_level: float = 0.7, seq_ch: tuple = BGM_CHANNELS):
         """音量コンフィグ定義値factor_level(1.0~0.0)をベースに音量係数を設定"""
         if factor_level < 0.0 or factor_level > 1.0:
-            print(
+            logger.debug(
                 f"範囲外のfactor_level({factor_level})が指定された為、デフォルト値0.7を設定します"
             )
             factor_level = 0.7

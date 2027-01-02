@@ -1,7 +1,11 @@
+import logging
 from dataclasses import dataclass, asdict
 from enum import IntEnum
 from gameutils.base.file.file_system import check_file, read_json, write_json
 import pyxel as px
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 
 class ToneNameIndex(IntEnum):
@@ -132,7 +136,7 @@ class ToneManager:
             tone = px.tones[tone_index]
             param = ToneManager._tone_params[ToneNameIndex(chache_index)]
         except (IndexError, ValueError):
-            print(
+            logger.debug(
                 f"指定したインデックス値が不正です\n pyxel.tones={len(px.tones)}, cache={len(ToneManager._tone_params)}"
             )
             return
@@ -203,7 +207,9 @@ class ToneManager:
         # gainのデータチェック
         if gain > GAIN_MAX:
             gain = GAIN_MAX
-            print(f"gain値の最大値({GAIN_MAX})を越える値が指定された為、最大値にクリップされました")
+            logger.debug(
+                f"gain値の最大値({GAIN_MAX})を越える値が指定された為、最大値にクリップされました"
+            )
         # toneパラメタの反映（既存インデックス指定時はオブジェクト上書き）
         ToneManager._tone_params[tone_index] = ToneParam(
             mode=mode, gain=gain, sample_bits=sample_bits, wavetable=wavetable

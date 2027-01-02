@@ -6,6 +6,7 @@
 - 設定の保存・呼び出し
 """
 
+import logging
 from dataclasses import dataclass, field
 import pyxel as px
 from gameutils.input_protocol import (
@@ -19,6 +20,8 @@ from gameutils.input_protocol import (
 # from gameutils.libconfig import ResourcePath
 from gameutils.base.file.file_system import check_file, write_json, read_json
 
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 # 入力関連定数
 _ANALOG_THRESHOLD_XY = 0x3FFF  # アナログレバー閾値
@@ -246,12 +249,12 @@ def keybind(
         case "pad":
             # rust>pyxel-platform>key.rsより
             if key_code < px.GAMEPAD1_AXIS_LEFTX:
-                print(f"Warning: {action_name} to {key_code} is not a valid Pad code.")
+                logger.debug(f"Warning: {action_name} to {key_code} is not a valid Pad code.")
                 return False
             target_bindings = _bindings_pad
         case "kbd":
             if key_code >= px.MOUSE_POS_X:
-                print(f"Warning: {action_name} to {key_code} is not a valid keyboard code.")
+                logger.debug(f"Warning: {action_name} to {key_code} is not a valid keyboard code.")
                 return False
             target_bindings = _bindings_kbd
 
@@ -459,7 +462,7 @@ def load_keyconfig():
             _bind_all_actions(target, _resolve_bind_map(target, loaded_data))
     except Exception:
         # ファイルが壊れていた場合はデフォルト設定のまま進行
-        print("設定ファイルが破損しているため、デフォルト値を使用します。")
+        logger.debug("設定ファイルが破損しているため、デフォルト値を使用します。")
         initialize_input(_GAME_FPS, _config_file_path)
 
 

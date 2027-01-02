@@ -8,6 +8,7 @@
   - ウインドウとメニューのキー操作を外部から上書き可能(自作inputモジュールを想定)
 """
 
+import logging
 from gameutils.lib.window.window_base import (
     Window,
     Menu,
@@ -18,6 +19,9 @@ from gameutils.lib.window.window_base import (
     RsltReplace,
 )
 from gameutils.lib.window.window_protocol import WindowAction
+
+# ロギング設定
+logger = logging.getLogger(__name__)
 
 
 class WindowManager:
@@ -96,7 +100,7 @@ class WindowManager:
                                     *exec_result.args_key,
                                 )
                 case _:
-                    print(action)
+                    logger.debug(action)
                     action = WindowAction.NOTHING
         return action
 
